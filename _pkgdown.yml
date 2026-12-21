@@ -67,6 +67,7 @@ reference:
     contents:
       - index_fisher
       - index_geks
+      - index_geks_jevons
       - index_laspeyres
       - index_paasche
   - title: "Concordance and reference tables"

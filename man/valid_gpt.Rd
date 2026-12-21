@@ -4,18 +4,52 @@
 \alias{valid_gpt}
 \title{Gap Pattern Test}
 \usage{
-valid_gpt(placeholder = "placeholder")
+valid_gpt(
+  data,
+  price = "price",
+  price_level = "price_level",
+  item = "item",
+  n_iteration = 1000,
+  sensitivity_weights = NULL,
+  gpc_weight = NULL
+)
 }
 \arguments{
-\item{placeholder}{placeholder}
+\item{data}{Data frame, data table or tibble containing at least three
+columns identifying item, price and price level}
+
+\item{price}{column containing item-level price quotes}
+
+\item{price_level}{column containing the price level}
+
+\item{item}{item identifier}
+
+\item{n_iteration}{number of permutation replicates (A)}
+
+\item{sensitivity_weights}{optional weights to be used in the calculation of the sensitivity index}
+
+\item{gpc_weight}{optional weights to be used in the calculation of the gap pattern coefficient}
 }
 \description{
 \code{valid_gpt()} calculates the gap pattern test
 }
 \details{
-The gap pattern test is .... see
+The gap pattern test assesses how unusual the observed value of the gap pattern test,
+obtained through \code{valid_gpc()}, is under the null hypothesis of no systematic relationship
+between price-level sensitivity and missingness.  A \verb{Gap Pattern Coefficient} of G = 0
+idicates the absence of a systematic relationship between price-level sensitivity
+and missingness in the observed dataset and a \verb{Gap Pattern Test p-value} indicates
+whether the null hypothesis of G = 0 can be rejected or not;  see
 \insertCite{auergap;textual}{OECDsppps},
 for more information.
+
+The test calculates A permutation replicates (\mjseqn{G^(a)}) of the gap pattern coefficient (\mjseqn{G}) by permuting the
+observed missingness measure across items.The p-value of the test is then obtained as
+\mjdeqn{p = \frac{K+1}{A+1}}{p = \frac{K+1}{A+1}}
+where
+\mjdeqn{K = \sum_{a=1}^{A}1(\lvert G^(a)\rvert) \ge (\lvert G \rvert)}{K = \sum_{a=1}^{A}1(\lvert G^(a)\rvert) \ge (\lvert G \rvert)}
+
+See \insertCite{auergap;textual}{OECDsppps} for more information.
 }
 \references{
 \insertAllCited{}

@@ -17,11 +17,11 @@ valid_gpc(
 \item{data}{Data frame, data table or tibble containing at least three
 columns identifying item, price and price level}
 
-\item{price}{column containing item-level price quotes}
+\item{price}{contains the item-level price quotes}
 
-\item{price_level}{column containing the price level}
+\item{price_level}{contains the estimated price level; typically the CPD estimates}
 
-\item{item}{item identifier}
+\item{item}{contains the item identifier; typically the product}
 
 \item{sensitivity_weights}{optional weights to be used in the calculation of the sensitivity index}
 
@@ -32,7 +32,9 @@ columns identifying item, price and price level}
 }
 \details{
 The gap pattern coefficient is an indicator of the relationship between item-level missingness and
-the sensitivity of item prices to overall price levels; see
+the sensitivity of item prices to overall price levels. A \verb{Gap Pattern Coefficient} of G = 0
+idicates the absence of a systematic relationship between price-level sensitivity
+and missingness in the observed dataset;  see
 \insertCite{auergap;textual}{OECDsppps},
 for more information.
 }

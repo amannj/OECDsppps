@@ -427,14 +427,15 @@ index_geks <- function(data,
 #' suppressPackageStartupMessages(library(dplyr))
 #' suppressPackageStartupMessages(library(tidyr))
 #' suppressPackageStartupMessages(library(tibble))
-#' tibble(product = c("item_1", "item_2", "item_3"),
-#'        region_1 = c(5, 7, 3),
-#'        region_2 = c(5, 8, NA),
-#'        region_3 = c(NA, 8, 6),
-#'        region_4 = c(5, NA, 8)) %>%
+#' tibble(
+#'   product = c("item_1", "item_2", "item_3"),
+#'   region_1 = c(5, 7, 3),
+#'   region_2 = c(5, 8, NA),
+#'   region_3 = c(NA, 8, 6),
+#'   region_4 = c(5, NA, 8)
+#' ) %>%
 #'   pivot_longer(!product, names_to = "region", values_to = "price") %>%
 #'   index_geks_jevons()
-#'
 #'
 #' @importFrom dplyr select
 #' @importFrom dplyr mutate
@@ -444,6 +445,7 @@ index_geks <- function(data,
 #' @importFrom tidyr pivot_wider
 #' @importFrom tidyselect everything
 #' @importFrom stats setNames
+#' @importFrom purrr map2
 #'
 #' @export
 #'
@@ -451,33 +453,32 @@ index_geks_jevons <- function(data,
                               region = "region",
                               product = "product",
                               price = "price") {
-
   # Generate data frame for index calculation
   price_data <- data %>%
     select({{ region }}, {{ product }}, {{ price }}) %>%
     pivot_wider(names_from = {{ region }}, values_from = {{ price }}) %>%
-    select(- {{ product }})
+    select(-{{ product }})
 
   # Calculate the Jevons index
 
   jevons_list <- list()
 
   for (i in 1:ncol(price_data)) {
-
     base_region <- price_data[[i]]
 
     price_relatives_df <- price_data %>%
       mutate(across(everything(), ~ .x / base_region))
 
-    jevons_index <- map2(.x = price_relatives_df %>%
-                           summarise(across(everything(), ~ prod(.x, na.rm = TRUE))),
-                         .y = price_relatives_df %>%
-                           summarise(across(everything(), ~ sum(!is.na(.x)))),
-                         ~ .x ^ (1/.y)) %>%
+    jevons_index <- purrr::map2(
+      .x = price_relatives_df %>%
+        summarise(across(everything(), ~ prod(.x, na.rm = TRUE))),
+      .y = price_relatives_df %>%
+        summarise(across(everything(), ~ sum(!is.na(.x)))),
+      ~ .x^(1 / .y)
+    ) %>%
       bind_rows()
 
     jevons_list[[i]] <- jevons_index
-
   }
 
   jevons_matrix <- jevons_list %>%
@@ -501,12 +502,11 @@ index_geks_jevons <- function(data,
   }
 
   geks_jevons_df <- map(.x = geks_results, ~ .x %>%
-                          as_tibble) %>%
+    as_tibble()) %>%
     bind_cols() %>%
     setNames(colnames(jevons_matrix)) %>%
     mutate(base_region = rownames(jevons_matrix)) %>%
     pivot_longer(!base_region, names_to = "region", values_to = "geks_jevons_index")
 
   return(geks_jevons_df)
-
 }

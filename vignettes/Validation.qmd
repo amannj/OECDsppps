@@ -28,7 +28,6 @@ library(dplyr)
 library(tidyr)
 library(gt)
 library(ggplot2)
-library(OECDsppps)
 library(purrr)
 ```
 
@@ -47,59 +46,8 @@ library(purrr)
 
 ------------------------------------------------------------------------
 
-# Gap Pattern {#sec-gappattern}
 
-An important aspect of raw data validation is assessing the mechanism underlying missing price quotes, distinguishing between observations that are missing at random and those that are systematically absent, as this distinction directly affects the validity and potential bias of the resulting subnational PPP estimates.[^1]
 
-[^1]: This assessment is particularly important when deriving PPPs from existing price microdata, where products are not necessarily observed in every region, rather than from dedicated PPP surveys based on a predefined list of comparable items. While randomly missing observations primarily reduce estimation efficiency, systematically missing observations may bias the estimated price levels. GEKS estimates are also more sensitive to missing observations than CPD estimates, making diagnostic tools for assessing data completeness particularly valuable when applying the GEKS methodology [@auergap].
-
-This is demonstrated below with a complete price matrix, where both the CPD as well as the GEKS method produce identical results. The results are identical to the CPD and GEKS results in Table 1 [@auergap]:
-
-```{r}
-#| message: false
-#| warning: false
-# Complete price matric
-complete <- tibble(product = rep(c('Goods', 'Services', 'Housing'), each =4),
-                    region = rep(c('A', 'B', 'C', 'D'), 3),
-                    price = c(5,5,6,5,7,8,8,9,3,4,6,8))
-
-# CPD result
-cpd <- estim_cpd(complete) 
-cpd[4,2]/cpd[1,2]
-
-# GEKS result
-#index_geks(complete) this won't run
-```
-
-For non-randomly missing price matrix, both CPD and GEKS produce biased estimates.[^2] The results are again identical to the CPD and GEKS results in Table 1 [@auergap]:
-
-[^2]: See @auergap for a more extensive discussion on the direction and magnitude of the various biases resulting from randomly and non-randomly missing data and index calculation methods.
-
-```{r}
-# Non-randomly missing price matrix
-nrm <- tibble(product = rep(c('Goods', 'Services', 'Housing'), each =4),
-                    region = rep(c('A', 'B', 'C', 'D'), 3),
-                    price = c(NA,5,NA,5,7,8,8,9,3,4,6,8))
-
-# CPD result
-cpd <- estim_cpd(nrm) 
-cpd[4,2]/cpd[1,2]
-
-# GEKS result
-#index_geks(nrm) this won't run
-```
-
-To test whether in the price microdata, price quotes are missing non-randomly, the gap pattern coefficient ...
-
-```{r}
-#valid_gpc(complete)
-```
-
-The gap patern test ...
-
-```{r}
-#valid_gpt(complete)
-```
 
 # Intra-regional validation {#sec-intraregional}
 
@@ -590,7 +538,113 @@ valid_pls(
   ))
 ```
 
-<br> <br>
+
+
+# Gap Pattern {#sec-gappattern}
+
+An important aspect of raw data validation is assessing the mechanism underlying missing price quotes, distinguishing between observations that are missing at random and those that are systematically absent, as this distinction directly affects the validity and potential bias of the resulting subnational PPP estimates.[^1]
+
+[^1]: This assessment is particularly important when deriving PPPs from existing price microdata, where products are not necessarily observed in every region, rather than from dedicated PPP surveys based on a predefined list of comparable items. While randomly missing observations primarily reduce estimation efficiency, systematically missing observations may bias the estimated price levels. GEKS estimates are also more sensitive to missing observations than CPD estimates, making diagnostic tools for assessing data completeness particularly valuable when applying the GEKS methodology [@auergap].
+
+This is demonstrated below with a complete price matrix, where both the CPD as well as the GEKS method produce identical results. The results are identical to the CPD and GEKS results in Table 1 [@auergap]:
+
+```{r}
+#| message: false
+#| warning: false
+# Complete price matric
+complete <- tibble(
+  product = rep(c("Goods", "Services", "Housing"), each = 4),
+  region = rep(c("A", "B", "C", "D"), 3),
+  price = c(5, 5, 6, 5, 7, 8, 8, 9, 3, 4, 6, 8),
+  weight = 1 / 3
+)
+
+# CPD result
+cpd <- estim_cpd(complete)
+cpd[4, 2] / cpd[1, 2]
+
+# GEKS result
+geks <- index_geks(complete, ppp_bh = "price", exp_wght = "weight")
+## P_AD
+geks[4, ]
+# GEKS-Jevons
+round((
+  geks[1, 3] * geks[4, 3] *
+    geks[2, 3] * geks[8, 3] *
+    geks[3, 3] * geks[12, 3] *
+    geks[4, 3] * geks[16, 3])^(1 / 4), 2)
+```
+
+For non-randomly missing price matrix, both CPD and GEKS produce biased estimates.[^2] The results are again identical to the ones in @auergap; see the CPD in Table 1 and "MNAR neg." in Table 2[@auergap]:
+
+[^2]: See @auergap for a more extensive discussion on the direction and magnitude of the various biases resulting from randomly and non-randomly missing data and index calculation methods.
+
+```{r}
+# Non-randomly missing price matrix
+nrm <- tibble(
+  product = rep(c("Goods", "Services", "Housing"), each = 4),
+  region = rep(c("A", "B", "C", "D"), 3),
+  price = c(NA, 5, NA, 5, 7, 8, 8, 9, 3, 4, 6, 8),
+  weight = 1 / 3
+)
+
+# CPD result (Table 1)
+cpd <- estim_cpd(nrm)
+cpd[4, 2] / cpd[1, 2]
+
+# GEKS result (Table 2, column "MNAR neg.")
+geks <- nrm |>
+  filter(product != "Goods") |>
+  mutate(weight = 1 / 2) |>
+  index_geks(, ppp_bh = "price", exp_wght = "weight")
+## P_AD
+geks[4, ]
+```
+
+To test whether in the price microdata, price quotes are missing non-randomly, the gap pattern coefficient can be computed for the three items Goods, Services, and Housing for the four units, A, B, C, and D. Variable `price_level` is computed via the CPD.
+
+```{r}
+# Take complete price quotes
+complete |>
+  # Calculate price levels based on CPD
+  left_join(estim_cpd(complete) |> rename("price_level" = sPPP)) -> complete_test
+
+# Get Gap Pattern Coefficient
+valid_gpc(complete_test,
+  item = "product",
+  price = "price",
+  price_level = "price_level"
+)
+
+valid_gpt(complete_test,
+  item = "product",
+  price = "price",
+  price_level = "price_level"
+)
+```
+
+Incomplete price matrix --> Bug?
+
+```{r}
+# Take complete price quotes
+nrm |>
+  # Calculate price levels based on CPD
+  left_join(estim_cpd(complete) |> rename("price_level" = sPPP)) -> nrm_test
+
+# Run Gap Pattern Test
+valid_gpc(nrm_test,
+  item = "product",
+  price = "price",
+  price_level = "price_level"
+)
+
+valid_gpt(nrm_test,
+  item = "product",
+  price = "price",
+  price_level = "price_level"
+)
+```
+
 
 ------------------------------------------------------------------------
 

@@ -709,15 +709,17 @@ valid_dikhanov <- function(data,
 #' `valid_gpc()` calculates the gap pattern coefficient
 #'
 #' The gap pattern coefficient is an indicator of the relationship between item-level missingness and
-#' the sensitivity of item prices to overall price levels; see
+#' the sensitivity of item prices to overall price levels. A `Gap Pattern Coefficient` of G = 0
+#' idicates the absence of a systematic relationship between price-level sensitivity
+#'  and missingness in the observed dataset;  see
 #' \insertCite{auergap;textual}{OECDsppps},
 #' for more information.
 #'
 #' @param data Data frame, data table or tibble containing at least three
 #'  columns identifying item, price and price level
-#' @param price column containing item-level price quotes
-#' @param price_level column containing the price level
-#' @param item item identifier
+#' @param price contains the item-level price quotes
+#' @param price_level contains the estimated price level; typically the CPD estimates
+#' @param item contains the item identifier; typically the product
 #' @param sensitivity_weights optional weights to be used in the calculation of the sensitivity index
 #' @param gpc_weight optional weights to be used in the calculation of the gap pattern coefficient
 #'
@@ -735,58 +737,65 @@ valid_gpc <- function(data,
                       price_level = "price_level",
                       item = "item",
                       sensitivity_weights = NULL,
-                      gpc_weight = NULL){
-
+                      gpc_weight = NULL) {
   # Price level sensitivity
   if (is.null(sensitivity_weights)) {
-
     sensitivity_index_df <- data %>%
-      mutate(log_price = log( .data[[price]] ),
-             log_price_level = log( .data[[price_level]] )) %>%
+      mutate(
+        log_price = log(.data[[price]]),
+        log_price_level = log(.data[[price_level]])
+      ) %>%
       group_by(.data[[item]]) %>%
-      summarise(kendall_tau = safe_kendall_b(log_price, log_price_level),
-                sd_price = stats::sd(log_price, na.rm = TRUE),
-                sensitivity_index = (kendall_tau * sd_price))
-
+      summarise(
+        kendall_tau = safe_kendall_b(log_price, log_price_level),
+        sd_price = stats::sd(log_price, na.rm = TRUE),
+        sensitivity_index = (kendall_tau * sd_price)
+      )
   } else {
-
     sensitivity_index_df <- data %>%
-      mutate(log_price = log( .data[[price]] ),
-             log_price_level = log( .data[[price_level]] )) %>%
+      mutate(
+        log_price = log(.data[[price]]),
+        log_price_level = log(.data[[price_level]])
+      ) %>%
       group_by(.data[[item]]) %>%
-      summarise(kendall_tau = safe_weighted_kendall_b(log_price, log_price_level, .data[[sensitivity_weights]]),
-                sd_price = safe_weighted_sd(log_price, .data[[sensitivity_weights]]),
-                sensitivity_index = (kendall_tau * sd_price))
+      summarise(
+        kendall_tau = safe_weighted_kendall_b(log_price, log_price_level, .data[[sensitivity_weights]]),
+        sd_price = safe_weighted_sd(log_price, .data[[sensitivity_weights]]),
+        sensitivity_index = (kendall_tau * sd_price)
+      )
   }
 
   # Gap pattern coefficient
   if (is.null(gpc_weight)) {
-
-    gap_pattern_coefficient_df <- data %>%
+    gap_pattern_coefficient <- data %>%
       group_by(.data[[item]]) %>%
-      summarise(n_obs = n(),
-                n_missing = sum(is.na(.data[[price]]))) %>%
+      summarise(
+        n_obs = n(),
+        n_missing = sum(is.na(.data[[price]]))
+      ) %>%
       left_join(sensitivity_index_df[, c({{ item }}, "sensitivity_index")]) %>%
-      summarise(gap_pattern_coefficient = safe_kendall_b(sensitivity_index, n_missing))
-
+      summarise(gap_pattern_coefficient = safe_kendall_b(sensitivity_index, n_missing)) |>
+      pull(gap_pattern_coefficient)
   } else {
-
-    gap_pattern_coefficient_df <- data %>%
+    gap_pattern_coefficient <- data %>%
       group_by(.data[[item]]) %>%
-      summarise(n_obs = n(),
-                n_missing = sum(is.na(.data[[price]]))) %>%
+      summarise(
+        n_obs = n(),
+        n_missing = sum(is.na(.data[[price]]))
+      ) %>%
       left_join(sensitivity_index_df[, c({{ item }}, "sensitivity_index")]) %>%
       left_join(data[, c({{ item }}, {{ gpc_weight }})]) %>%
-      summarise(gap_pattern_coefficient = safe_weighted_kendall_b(sensitivity_index, n_missing, .data[[gpc_weight]]))
-
+      summarise(gap_pattern_coefficient = safe_weighted_kendall_b(sensitivity_index, n_missing, .data[[gpc_weight]])) |>
+      pull(gap_pattern_coefficient)
   }
 
   # Output
   return(
-    list(`Sensitivity Index` = sensitivity_index_df,
-         `Gap Pattern Coefficient` = gap_pattern_coefficient_df)
+    list(
+      `Sensitivity Index` = sensitivity_index_df,
+      `Gap Pattern Coefficient` = if (is.na(gap_pattern_coefficient)) 0
+    )
   )
-
 }
 
 
@@ -794,15 +803,20 @@ valid_gpc <- function(data,
 #'
 #' `valid_gpt()` calculates the gap pattern test
 #'
-#' The gap pattern test assesses how unusual the observed value of the gap pattern test
-#' (obtained through `valid_gpc()`) is under the null hypothesis of no systematic relationship
-#' between price-level sensitivity and missingness.
+#' The gap pattern test assesses how unusual the observed value of the gap pattern test,
+#' obtained through `valid_gpc()`, is under the null hypothesis of no systematic relationship
+#' between price-level sensitivity and missingness.  A `Gap Pattern Coefficient` of G = 0
+#' idicates the absence of a systematic relationship between price-level sensitivity
+#'  and missingness in the observed dataset and a `Gap Pattern Test p-value` indicates
+#'  whether the null hypothesis of G = 0 can be rejected or not;  see
+#' \insertCite{auergap;textual}{OECDsppps},
+#' for more information.
 #'
 #' The test calculates A permutation replicates (\mjseqn{G^(a)}) of the gap pattern coefficient (\mjseqn{G}) by permuting the
 #' observed missingness measure across items.The p-value of the test is then obtained as
-#' \mjdeqn{p = \frac{K+1}{A+1}}
+#' \mjdeqn{p = \frac{K+1}{A+1}}{p = \frac{K+1}{A+1}}
 #' where
-#' \mjdeqn{K = \sum_{a=1}^{A}1(\lvert G^(a)\rvert) \ge (\lvert G\rvert)}) }
+#' \mjdeqn{K = \sum_{a=1}^{A}1(\lvert G^(a)\rvert) \ge (\lvert G \rvert)}{K = \sum_{a=1}^{A}1(\lvert G^(a)\rvert) \ge (\lvert G \rvert)}
 #'
 #' See \insertCite{auergap;textual}{OECDsppps} for more information.
 #'
@@ -827,53 +841,61 @@ valid_gpt <- function(data,
                       n_iteration = 1000,
                       sensitivity_weights = NULL,
                       gpc_weight = NULL) {
-
-  # Price level sensitivity
+  # Gap pattern coefficient
   if (is.null(sensitivity_weights)) {
-
     sensitivity_index_df <- data %>%
-      mutate(log_price = log( .data[[price]] ),
-             log_price_level = log( .data[[price_level]] )) %>%
+      mutate(
+        log_price = log(.data[[price]]),
+        log_price_level = log(.data[[price_level]])
+      ) %>%
       group_by(.data[[item]]) %>%
-      summarise(kendall_tau = safe_kendall_b(log_price, log_price_level),
-                sd_price = stats::sd(log_price, na.rm = TRUE),
-                sensitivity_index = (kendall_tau * sd_price))
-
+      summarise(
+        kendall_tau = safe_kendall_b(log_price, log_price_level),
+        sd_price = stats::sd(log_price, na.rm = TRUE),
+        sensitivity_index = (kendall_tau * sd_price)
+      )
   } else {
-
     sensitivity_index_df <- data %>%
-      mutate(log_price = log( .data[[price]] ),
-             log_price_level = log( .data[[price_level]] )) %>%
+      mutate(
+        log_price = log(.data[[price]]),
+        log_price_level = log(.data[[price_level]])
+      ) %>%
       group_by(.data[[item]]) %>%
-      summarise(kendall_tau = safe_weighted_kendall_b(log_price, log_price_level, .data[[sensitivity_weights]]),
-                sd_price = safe_weighted_sd(log_price, .data[[sensitivity_weights]]),
-                sensitivity_index = (kendall_tau * sd_price))
+      summarise(
+        kendall_tau = safe_weighted_kendall_b(log_price, log_price_level, .data[[sensitivity_weights]]),
+        sd_price = safe_weighted_sd(log_price, .data[[sensitivity_weights]]),
+        sensitivity_index = (kendall_tau * sd_price)
+      )
   }
 
   # True gap pattern coefficient
   if (is.null(gpc_weight)) {
-
     gap_pattern_coefficient_df <- data %>%
       group_by(.data[[item]]) %>%
-      summarise(n_obs = n(),
-                n_missing = sum(is.na(.data[[price]]))) %>%
-      left_join(sensitivity_index_df[, c({{ item }}, "sensitivity_index")]) %>%
-      {gpt_data <<- .} %>%
+      summarise(
+        n_obs = n(),
+        n_missing = sum(is.na(.data[[price]]))
+      ) %>%
+      left_join(sensitivity_index_df[, c({{ item }}, "sensitivity_index")], by = {{ item }}) %>%
+      {
+        gpt_data <<- .
+      } %>%
       summarise(gap_pattern_coefficient = safe_kendall_b(sensitivity_index, n_missing)) %>%
       pull(gap_pattern_coefficient)
-
   } else {
-
     gap_pattern_coefficient_df <- data %>%
       group_by(.data[[item]]) %>%
-      summarise(n_obs = n(),
-                n_missing = sum(is.na(.data[[price]]))) %>%
+      summarise(
+        n_obs = n(),
+        n_missing = sum(is.na(.data[[price]]))
+      ) %>%
       left_join(sensitivity_index_df[, c({{ item }}, "sensitivity_index")]) %>%
-      left_join(data[, c({{ item }}, {{ gpc_weight }})]) %>%
-      {gpt_data <<- .} %>%
+      left_join(data[, c({{ item }}, by = {{ gpc_weight }})]) %>%
+      {
+        gpt_data <<- .
+      } %>%
       summarise(gap_pattern_coefficient = safe_weighted_kendall_b(sensitivity_index, n_missing, .data[[gpc_weight]])) %>%
       pull(gap_pattern_coefficient)
-
   }
 
   # Bootstrap replicates
@@ -889,15 +911,14 @@ valid_gpt <- function(data,
         summarise(gap_pattern_coefficient = safe_weighted_kendall_b(sensitivity_index, n_missing, .data[[gpc_weight]])) %>%
         pull(gap_pattern_coefficient)
     }
-  }
-  )
+  })
 
-  p_value_gpt <-(sum(abs(gpc_replicates) > abs(gap_pattern_coefficient_df)) + 1) / (n_iteration + 1)
+  p_value_gpt <- (sum(abs(gpc_replicates) > abs(gap_pattern_coefficient_df)) + 1) / (n_iteration + 1)
 
   return(
     list(
-      `Gap pattern coefficient` = gap_pattern_coefficient_df,
-      `P-value: Gap pattern test` = p_value_gpt
+      `Gap pattern coefficient` = if (is.na(gap_pattern_coefficient_df)) 0,
+      `Gap Pattern Test p-value` = if (is.na(p_value_gpt)) 1
     )
   )
 }
