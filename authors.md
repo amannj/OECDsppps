@@ -7,7 +7,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/amannj/OECDsppps/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/amannj/OECDsppps/blob/v0.0.0.9/DESCRIPTION)
 
 OECD (2026). *OECDsppps: Calculating Subnational Purchasing Power
 Parities (sPPPs) in OECD Regions*. R package version 0.0.0.8,

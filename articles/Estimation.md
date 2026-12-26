@@ -306,7 +306,7 @@ df2[, cpd(
 #> stats::lm(formula = cpd_mod, data = pdata, singular.ok = FALSE)
 #> 
 #> Coefficients:
-#>     pi.1      pi.2     lnP.1  
+#>    lnv.1     lnv.2     lnP.1  
 #>  3.27554   3.19680  -0.05898
 exp(-0.05898)
 #> [1] 0.9427256
@@ -811,26 +811,31 @@ for (i in seq_along(regions_v)) {
     base = c(regions_v[i])
   )]
 }
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
-#> Warning: Base region not found -> reset to base='region_1'
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Unexpected settings -> type not supported
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Unexpected settings -> type not supported
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Unexpected settings -> type not supported
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Unexpected settings -> type not supported
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Base region not found -> reset to base=region_1
+#> Warning: Unexpected settings -> type not supported
+#> Warning: Base region not found -> reset to base=region_1
 
 
 indices_pricelevels_df <- do.call(cbind, laspeyres_pl) %>%
