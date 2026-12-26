@@ -25,7 +25,7 @@ prices of the individual item-level price quotes. Correspond to the
 \code{valid_ratio_xr()} in  \pkg{OECDsppps} calculates the exchange rate ratio (XR-ratio), which is a region-country's XR-price
 Variability can be compared to highlight products in countries/regions
 that are most variable (high XR-ratio) across countries;
-\insertCite{@see @worldbankMeasuringRealSize2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+\insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
 }
 \details{
 The \strong{XR-ratio} uses the exchange-rate-converted prices to calculate the \emph{standardised price ratio (SPR)}

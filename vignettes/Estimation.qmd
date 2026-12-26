@@ -825,7 +825,8 @@ The two steps above can be linked within one pipeline using the
 
 Basic heading level sPPPs can be obtained from item-level price data by
 first grouping the data by basic heading with `group_by()`, then
-applying `estim_cpd()` to each basic heading with `group_modify()`.
+applying `estim_cpd()` to each basic heading with `group_modify()`. 
+Use option `.keep = T` in `group_modify()` to keep the grouping variables.
 
 ```{r}
 sampledata_prices %>%
@@ -837,7 +838,7 @@ sampledata_prices %>%
       price = "price",
       output = "sPPP"
     )
-  }) %>%
+  }) |>
   ungroup() %>%
   head() %>%
   gt() %>%

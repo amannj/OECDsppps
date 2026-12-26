@@ -4,7 +4,7 @@
 #' `estim_cpd` in  \pkg{OECDsppps} estimates subnational PPPs building on the
 #' regional extension of the Country-Product-Dummy (CPD) method \insertCite{summers1973international;textual}{OECDsppps},
 #' see *Details* and
-#' \insertCite{worldbankMeasuringRealSize2013;textual}{OECDsppps},
+#' \insertCite{worldbank2013;textual}{OECDsppps},
 #' for more information.
 #'
 #' The CPD method is a regression-based approach for estimating price parities.
@@ -373,7 +373,6 @@ estim_index_link <- function(data_sppps,
                              weights = "weight",
                              complete_sppp = NA,
                              complete_sppp_message = "short") {
-
   if (complete_sppp_message == "full") {
     old_opts <- options(warning.length = 8170)
     on.exit(options(old_opts), add = TRUE)

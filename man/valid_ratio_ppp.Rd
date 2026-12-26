@@ -30,7 +30,7 @@ prices of the individual item-level price quotes. Correspond to the
 \loadmathjax
 \code{valid_ratio_ppp()} in  \pkg{OECDsppps} calculates the PPP-ratio, which shows the variation
 coefficient representing variability across products and across country-regions;
-\insertCite{@see @worldbankMeasuringRealSize2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+\insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
 }
 \details{
 The country variation coefficient (row measure) represents the standard

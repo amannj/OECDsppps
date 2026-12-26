@@ -27,7 +27,7 @@ region, product, subnational PPPs, and expenditure weights.}
 \description{
 \loadmathjax
 \code{valid_pls()} in  \pkg{OECDsppps} calculates the Paasche-Laspeyres spread (PLS),
-\insertCite{@see @worldbankMeasuringRealSize2013, @icpGuideCompilationSubnational2021 and @hillLinkingRegionsInternational2011;textual}{OECDsppps},
+\insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @hillLinkingRegionsInternational2011;textual}{OECDsppps},
 which corresponds to the upper and lower price and quantity relatives to determine whether the
 large values in the PLS are caused by PPPs or expenditure outliers. Basic headings
 with large upper or lower quantity or price relatives should be further examined.

@@ -4,13 +4,13 @@
 #' `valid_pot` creates the "Price Observation Table";
 #' by calculating two *individual price outlier statistics* for the
 #' individual item-level price quotes,  the *ratio-to-average price test* and the *t-value test*;
-#' \insertCite{@see @worldbankMeasuringRealSize2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+#' \insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
 #'  All item-level price
 #' quotes that do not pass the two tests are flagged in columns
 #' `Ratio-to-average price test FLAG` and `T-value test FLAG`, respectively.
 #' The item-level price quotes should be based on the
 #' **reference quantity price**;
-#' see *Details* and \insertCite{@worldbankMeasuringRealSize2013;textual}{OECDsppps},
+#' see *Details* and \insertCite{@worldbank2013;textual}{OECDsppps},
 #' Table 9.1a. for more information.
 #'
 #' **Reference quantity price:** Scales the observed price to the quantity
@@ -37,6 +37,8 @@
 #' @param price_quote Column containing the individual item-level price quotes,
 #' which should be based on the
 #' "reference quantity price"; see *Details* for more information.
+#' @param t_value Critical value of T-value test; default is 2.
+#' @param rta Critical value of ratio-to-average test; default is 0.5.
 #' @references
 #'   \insertAllCited{}
 #'
@@ -54,7 +56,9 @@
 #' @importFrom dplyr mutate
 #' @export
 valid_pot <- function(data,
-                      price_quote = "Reference quantity price") {
+                      price_quote = "Reference quantity price",
+                      t_value = 2,
+                      rta = 0.5) {
   data |>
     # Calculate individual price outlier statistics
     mutate(
@@ -63,8 +67,8 @@ valid_pot <- function(data,
     ) |>
     # Add flags for selection rules
     mutate(
-      `Ratio-to-average price test FLAG` = ifelse(`Ratio-to-average price test` < 0.5 | `Ratio-to-average price test` > 1.5, TRUE, FALSE),
-      `T-value test FLAG` = ifelse(`T-value test` > 2 | `T-value test` < -2, TRUE, FALSE)
+      `Ratio-to-average price test FLAG` = ifelse(`Ratio-to-average price test` < rta | `Ratio-to-average price test` > 1.5, TRUE, FALSE),
+      `T-value test FLAG` = ifelse(`T-value test` > t_value | `T-value test` < -t_value, TRUE, FALSE)
     )
 }
 
@@ -81,7 +85,7 @@ valid_pot <- function(data,
 #'  All item-level price
 #' quotes that do not pass the two tests are flagged in columns
 #' `Max-min ratio FLAG` and`Coefficient of variation FLAG`, respectively;
-#' \insertCite{@see @worldbankMeasuringRealSize2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+#' \insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
 #'
 #' **Reference quantity price:** Scales the observed price to the quantity
 #' that *should* be surveyed. It is defined as:
@@ -163,7 +167,7 @@ valid_apt <- function(data,
 #' `valid_ratio_xr()` in  \pkg{OECDsppps} calculates the exchange rate ratio (XR-ratio), which is a region-country's XR-price
 #' Variability can be compared to highlight products in countries/regions
 #' that are most variable (high XR-ratio) across countries;
-#' \insertCite{@see @worldbankMeasuringRealSize2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+#' \insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
 #'
 #' The **XR-ratio** uses the exchange-rate-converted prices to calculate the *standardised price ratio (SPR)*
 #' For product \mjseqn{1} and country-region \mjseqn{A}, the SPR is defined as:
@@ -210,7 +214,7 @@ valid_ratio_xr <- function(data,
 #' \loadmathjax
 #' `valid_ratio_ppp()` in  \pkg{OECDsppps} calculates the PPP-ratio, which shows the variation
 #' coefficient representing variability across products and across country-regions;
-#' \insertCite{@see @worldbankMeasuringRealSize2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+#' \insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
 #'
 #' The country variation coefficient (row measure) represents the standard
 #' deviation of product PPPs within  country-regions, thereby identifying
@@ -309,7 +313,7 @@ valid_ratio_ppp <- function(data,
 #'
 #' \loadmathjax
 #' `valid_est()` in  \pkg{OECDsppps} creates the "Expenditure Shares Table"
-#' \insertCite{@see @worldbankMeasuringRealSize2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+#' \insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
 #' The function calculates the:
 #' - `Nobs` - Number of data points by by group as specified by `group_by()`
 #' - `Maximum`- Highest expenditure share based on expenditure shares by group as specified by `group_by()`
@@ -379,7 +383,7 @@ valid_est <- function(data,
 #'
 #' \loadmathjax
 #' `valid_pls()` in  \pkg{OECDsppps} calculates the Paasche-Laspeyres spread (PLS),
-#' \insertCite{@see @worldbankMeasuringRealSize2013, @icpGuideCompilationSubnational2021 and @hillLinkingRegionsInternational2011;textual}{OECDsppps},
+#' \insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @hillLinkingRegionsInternational2011;textual}{OECDsppps},
 #' which corresponds to the upper and lower price and quantity relatives to determine whether the
 #' large values in the PLS are caused by PPPs or expenditure outliers. Basic headings
 #' with large upper or lower quantity or price relatives should be further examined.
@@ -542,7 +546,7 @@ valid_outlier_plot <- function(data,
 #' Dikhanov Table
 #'
 #' `valid_dikhanov()` generates the Dikhanov tables for all selected basic headings;
-#' \insertCite{@see @worldbankMeasuringRealSize2013 and @icpGuideCompilationSubnational2021;textual}{OECDsppps}.
+#' \insertCite{@see @worldbank2013 and @icpGuideCompilationSubnational2021;textual}{OECDsppps}.
 #'
 #' The Dikhanov tables consist of:
 #'
@@ -702,4 +706,280 @@ valid_dikhanov <- function(data,
   names(dikhanov_table_list) <- product_heading_comparison
 
   print(dikhanov_table_list)
+}
+
+#' Gap Pattern Coefficient
+#'
+#' `valid_gpc()` calculates the gap pattern coefficient
+#'
+#' The gap pattern coefficient is an indicator of the relationship between item-level missingness and
+#' the sensitivity of item prices to overall price levels. A `Gap Pattern Coefficient` of G = 0
+#' idicates the absence of a systematic relationship between price-level sensitivity
+#'  and missingness in the observed dataset.
+#'
+#' See \insertCite{auergap;textual}{OECDsppps} for more information.
+#'
+#' @param data Data frame, data table or tibble containing at least three
+#'  columns identifying item, price and price level
+#' @param price contains the item-level price quotes
+#' @param price_level contains the estimated price level; typically the CPD estimates
+#' @param item contains the item identifier; typically the product
+#' @param sensitivity_weights optional weights to be used in the calculation of the sensitivity index
+#' @param gpc_weight optional weights to be used in the calculation of the gap pattern coefficient
+#'
+#' @importFrom dplyr mutate
+#' @importFrom dplyr group_by
+#' @importFrom dplyr summarise
+#' @importFrom dplyr left_join
+#'
+#' @references
+#'   \insertAllCited{}
+#'
+#' @examples
+#'
+#' suppressPackageStartupMessages(library(dplyr))
+#' suppressPackageStartupMessages(library(tibble))
+#' library(OECDsppps)
+#' complete_prices <- tibble(
+#'   product = rep(c("Goods", "Services", "Housing"), each = 4),
+#'   region = rep(c("A", "B", "C", "D"), 3),
+#'   price = c(5, 5, 6, 5, 7, 8, 8, 9, 3, 4, 6, 8),
+#'   weight = 1 / 3
+#' )
+#' # Take complete price quotes
+#' complete_gpt <- complete_prices |>
+#'   # Calculate price levels based on CPD
+#'   left_join(estim_cpd(complete_prices) |> rename("price_level" = sPPP))
+#'
+#' # Gap Pattern Coefficient
+#' valid_gpc(complete_gpt,
+#'   item = "product",
+#'   price = "price",
+#'   price_level = "price_level"
+#' )
+#'
+#' @export
+valid_gpc <- function(data,
+                      price = "price",
+                      price_level = "price_level",
+                      item = "item",
+                      sensitivity_weights = NULL,
+                      gpc_weight = NULL) {
+  # Price level sensitivity
+  if (is.null(sensitivity_weights)) {
+    sensitivity_index_df <- data %>%
+      mutate(
+        log_price = log(.data[[price]]),
+        log_price_level = log(.data[[price_level]])
+      ) %>%
+      group_by(.data[[item]]) %>%
+      summarise(
+        kendall_tau = safe_kendall_b(log_price, log_price_level),
+        sd_price = stats::sd(log_price, na.rm = TRUE),
+        sensitivity_index = (kendall_tau * sd_price)
+      )
+  } else {
+    sensitivity_index_df <- data %>%
+      mutate(
+        log_price = log(.data[[price]]),
+        log_price_level = log(.data[[price_level]])
+      ) %>%
+      group_by(.data[[item]]) %>%
+      summarise(
+        kendall_tau = safe_weighted_kendall_b(log_price, log_price_level, .data[[sensitivity_weights]]),
+        sd_price = safe_weighted_sd(log_price, .data[[sensitivity_weights]]),
+        sensitivity_index = (kendall_tau * sd_price)
+      )
+  }
+
+  # Gap pattern coefficient
+  if (is.null(gpc_weight)) {
+    gap_pattern_coefficient_df <- data %>%
+      group_by(.data[[item]]) %>%
+      summarise(
+        n_obs = n(),
+        n_missing = sum(is.na(.data[[price]]))
+      ) %>%
+      left_join(sensitivity_index_df[, c({{ item }}, "sensitivity_index")]) %>%
+      summarise(gap_pattern_coefficient = safe_kendall_b(sensitivity_index, n_missing))
+  } else {
+    gap_pattern_coefficient_df <- data %>%
+      group_by(.data[[item]]) %>%
+      summarise(
+        n_obs = n(),
+        n_missing = sum(is.na(.data[[price]]))
+      ) %>%
+      left_join(sensitivity_index_df[, c({{ item }}, "sensitivity_index")]) %>%
+      left_join(data[, c({{ item }}, {{ gpc_weight }})]) %>%
+      summarise(gap_pattern_coefficient = safe_weighted_kendall_b(sensitivity_index, n_missing, .data[[gpc_weight]]))
+  }
+
+  # Output
+  return(
+    list(
+      `Sensitivity Index` = sensitivity_index_df,
+      `Gap Pattern Coefficient` = if (is.na(gap_pattern_coefficient_df)) {
+        0
+      } else {
+        gap_pattern_coefficient_df
+      }
+    )
+  )
+}
+
+
+#' Gap Pattern Test
+#'
+#' `valid_gpt()` calculates the gap pattern test
+#'
+#' The gap pattern test assesses how unusual the observed value of the gap pattern test,
+#' obtained through `valid_gpc()`, is under the null hypothesis of no systematic relationship
+#' between price-level sensitivity and missingness.  A `Gap Pattern Coefficient` of G = 0
+#' idicates the absence of a systematic relationship between price-level sensitivity
+#'  and missingness in the observed dataset and a `Gap Pattern Test p-value` indicates
+#'  whether the null hypothesis of G = 0 can be rejected or not;  see
+#' \insertCite{auergap;textual}{OECDsppps},
+#' for more information.
+#'
+#' The test calculates A permutation replicates (\mjseqn{G^{(a)}}) of the gap pattern coefficient (\mjseqn{G}) by permuting the
+#' observed missingness measure across items.The p-value of the test is then obtained as
+#' \mjdeqn{p = \frac{K+1}{A+1}}{p = \frac{K+1}{A+1}}
+#' where
+#' \mjdeqn{K = \sum_{a=1}^{A}1(\lvert G^{(a)}\rvert) \ge (\lvert G \rvert)}{K = \sum_{a=1}^{A}1(\lvert G^{(a)}\rvert) \ge (\lvert G \rvert)}
+#'
+#' See \insertCite{auergap;textual}{OECDsppps} for more information.
+#'
+#' @param data Data frame, data table or tibble containing at least three
+#'  columns identifying item, price and price level
+#' @param price contains the item-level price quotes
+#' @param price_level contains the estimated price level; typically the CPD estimates
+#' @param item contains the item identifier; typically the product
+#' @param n_iteration number of permutation replicates (A); default is 1000
+#' @param sensitivity_weights optional weights to be used in the calculation of the sensitivity index
+#' @param gpc_weight optional weights to be used in the calculation of the gap pattern coefficient
+#'
+#' @examples
+#'
+#' suppressPackageStartupMessages(library(dplyr))
+#' suppressPackageStartupMessages(library(tibble))
+#' suppressPackageStartupMessages(library(purrr))
+#' library(OECDsppps)
+#' nrmissing_prices <- tibble(
+#'   product = rep(c("Goods", "Services", "Housing"), each = 4),
+#'   region = rep(c("A", "B", "C", "D"), 3),
+#'   price = c(5, 6, NA, 5, 7, 8, 8, 9, 3, 4, 6, 8),
+#'   weight = 1 / 3
+#' )
+#' # Take complete price quotes
+#' nrmissing_gpt <- nrmissing_prices |>
+#'   # Calculate price levels based on CPD
+#'   left_join(estim_cpd(nrmissing_prices) |> rename("price_level" = sPPP))
+#'
+#' # Gap Pattern Coefficient
+#' valid_gpt(nrmissing_gpt,
+#'   item = "product",
+#'   price = "price",
+#'   price_level = "price_level"
+#' )
+#'
+#' @references
+#'   \insertAllCited{}
+#'
+#' @export
+#'
+valid_gpt <- function(data,
+                      price = "price",
+                      price_level = "price_level",
+                      item = "item",
+                      n_iteration = 1000,
+                      sensitivity_weights = NULL,
+                      gpc_weight = NULL) {
+  # Gap pattern coefficient
+  if (is.null(sensitivity_weights)) {
+    sensitivity_index_df <- data %>%
+      mutate(
+        log_price = log(.data[[price]]),
+        log_price_level = log(.data[[price_level]])
+      ) %>%
+      group_by(.data[[item]]) %>%
+      summarise(
+        kendall_tau = safe_kendall_b(log_price, log_price_level),
+        sd_price = stats::sd(log_price, na.rm = TRUE),
+        sensitivity_index = (kendall_tau * sd_price)
+      )
+  } else {
+    sensitivity_index_df <- data %>%
+      mutate(
+        log_price = log(.data[[price]]),
+        log_price_level = log(.data[[price_level]])
+      ) %>%
+      group_by(.data[[item]]) %>%
+      summarise(
+        kendall_tau = safe_weighted_kendall_b(log_price, log_price_level, .data[[sensitivity_weights]]),
+        sd_price = safe_weighted_sd(log_price, .data[[sensitivity_weights]]),
+        sensitivity_index = (kendall_tau * sd_price)
+      )
+  }
+
+  # True gap pattern coefficient
+  if (is.null(gpc_weight)) {
+    gap_pattern_coefficient_df <- data %>%
+      group_by(.data[[item]]) %>%
+      summarise(
+        n_obs = n(),
+        n_missing = sum(is.na(.data[[price]]))
+      ) %>%
+      left_join(sensitivity_index_df[, c({{ item }}, "sensitivity_index")], by = {{ item }}) %>%
+      {
+        gpt_data <<- .
+      } %>%
+      summarise(gap_pattern_coefficient = safe_kendall_b(sensitivity_index, n_missing)) %>%
+      pull(gap_pattern_coefficient)
+  } else {
+    gap_pattern_coefficient_df <- data %>%
+      group_by(.data[[item]]) %>%
+      summarise(
+        n_obs = n(),
+        n_missing = sum(is.na(.data[[price]]))
+      ) %>%
+      left_join(sensitivity_index_df[, c({{ item }}, "sensitivity_index")]) %>%
+      left_join(data[, c({{ item }}, by = {{ gpc_weight }})]) %>%
+      {
+        gpt_data <<- .
+      } %>%
+      summarise(gap_pattern_coefficient = safe_weighted_kendall_b(sensitivity_index, n_missing, .data[[gpc_weight]])) %>%
+      pull(gap_pattern_coefficient)
+  }
+
+  # Bootstrap replicates
+  gpc_replicates <- map_dbl(1:n_iteration, ~ {
+    if (is.null(gpc_weight)) {
+      gpt_data %>%
+        mutate(n_missing = sample(n_missing)) %>%
+        summarise(gap_pattern_coefficient = safe_kendall_b(sensitivity_index, n_missing)) %>%
+        pull(gap_pattern_coefficient)
+    } else {
+      gpt_data %>%
+        mutate(n_missing = sample(n_missing)) %>%
+        summarise(gap_pattern_coefficient = safe_weighted_kendall_b(sensitivity_index, n_missing, .data[[gpc_weight]])) %>%
+        pull(gap_pattern_coefficient)
+    }
+  })
+
+  p_value_gpt <- (sum(abs(gpc_replicates) > abs(gap_pattern_coefficient_df)) + 1) / (n_iteration + 1)
+
+  return(
+    list(
+      `Gap Pattern Coefficient` = if (is.na(gap_pattern_coefficient_df)) {
+        0
+      } else {
+        gap_pattern_coefficient_df
+      },
+      `Gap Pattern Coefficient p-value` = if (is.na(p_value_gpt)) {
+        0
+      } else {
+        p_value_gpt
+      }
+    )
+  )
 }

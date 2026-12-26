@@ -55,6 +55,8 @@ reference:
       - valid_pot
       - valid_ratio_ppp
       - valid_ratio_xr
+      - valid_gpc
+      - valid_gpt
   - title: "Estimation at basic-heading level"
     desc: "Functions for estimating price indices at basic-heading level"
     contents:
@@ -65,6 +67,7 @@ reference:
     contents:
       - index_fisher
       - index_geks
+      - index_geks_jevons
       - index_laspeyres
       - index_paasche
   - title: "Concordance and reference tables"

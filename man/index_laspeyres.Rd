@@ -35,7 +35,7 @@ the function increases the length of the warning message, so that all problemati
 \code{index_laspeyres()} in \pkg{OECDsppps} calculates the complete matrix of Laspeyres indices. It
 returns a data frame containing the base region, region, and the respective indices;
 see \emph{Details} and
-\insertCite{worldbankMeasuringRealSize2013;textual}{OECDsppps},
+\insertCite{worldbank2013;textual}{OECDsppps},
 for more information.
 }
 \details{

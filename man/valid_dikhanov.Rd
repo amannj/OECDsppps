@@ -36,7 +36,7 @@ the Dikhanov tables will be computed}
 }
 \description{
 \code{valid_dikhanov()} generates the Dikhanov tables for all selected basic headings;
-\insertCite{@see @worldbankMeasuringRealSize2013 and @icpGuideCompilationSubnational2021;textual}{OECDsppps}.
+\insertCite{@see @worldbank2013 and @icpGuideCompilationSubnational2021;textual}{OECDsppps}.
 }
 \details{
 The Dikhanov tables consist of:
