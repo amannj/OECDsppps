@@ -36,7 +36,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OECDsppps</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,7 +77,7 @@
 
 
 
-      <small class="dont-index">Source: <a href="https://github.com/amannj/OECDsppps/blob/v0.0.0.9/vignettes/Validation.qmd" class="external-link"><code>vignettes/Validation.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/amannj/OECDsppps/blob/master/vignettes/Validation.qmd" class="external-link"><code>vignettes/Validation.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -93,12 +93,11 @@
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyr.tidyverse.org" class="external-link">tidyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://gt.rstudio.com" class="external-link">gt</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/amannj/OECDsppps" class="external-link">OECDsppps</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://purrr.tidyverse.org/" class="external-link">purrr</a></span><span class="op">)</span></span></code></pre></div>
 </div>
 <section class="section level2"><h2 class="unnumbered" id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
-<p><strong>Data validation</strong> is carried out to confirm the validity of price statistics at various levels of aggregation, from the initial item-level price quotes to the basic-heading level and upwards, as well as comparing household expenditure weights across regions. The process aligns with current recommendations; see <span class="citation" data-cites="icp2021">ICP (<a href="#ref-icp2021" role="doc-biblioref">2021</a>)</span>, <span class="citation" data-cites="worldbank2013">Bank (<a href="#ref-worldbank2013" role="doc-biblioref">2013</a>)</span> and <span class="citation" data-cites="europeanunionEurostatOECDMethodologicalManual2024">European Union/OECD (<a href="#ref-europeanunionEurostatOECDMethodologicalManual2024" role="doc-biblioref">2024</a>)</span> for more information.</p>
+<p><strong>Data validation</strong> is carried out to confirm the validity of price statistics at various levels of aggregation, from the initial item-level price quotes to the basic-heading level and upwards, as well as comparing household expenditure weights across regions. The process aligns with current recommendations; see <span class="citation" data-cites="icp2021">ICP (<a href="#ref-icp2021" role="doc-biblioref">2021</a>)</span>, <span class="citation" data-cites="worldbank2013">World Bank (<a href="#ref-worldbank2013" role="doc-biblioref">2013</a>)</span> and <span class="citation" data-cites="europeanunionEurostatOECDMethodologicalManual2024">European Union/OECD (<a href="#ref-europeanunionEurostatOECDMethodologicalManual2024" role="doc-biblioref">2024</a>)</span> for more information.</p>
 <p><strong>The validation steps</strong> are:</p>
 <ol type="1">
 <li>
@@ -122,8 +121,8 @@
 <section class="level2" data-number="1.1"><h3 data-number="1.1" id="individual-price-outlier-statistics">
 <span class="header-section-number">1.1</span> Individual price outlier statistics<a class="anchor" aria-label="anchor" href="#individual-price-outlier-statistics"></a>
 </h3>
-<p>For each product, a <em>Price Observation Table</em> is obtained, containing a characterisation of the individual product as well as two <em>individual price outlier statistics</em>, the <em>ratio-to-average price test</em> and the <em>t-value test</em>; see <span class="citation" data-cites="worldbank2013">Bank (<a href="#ref-worldbank2013" role="doc-biblioref">2013</a>)</span>, Table 9.1a for an extensive example.</p>
-<p><strong>Ratio-to-average price test:</strong> The ratio of an individual price observation <span class="math inline">\(i\)</span>, <span class="math inline">\(P_{i}\)</span>, of a specific product <span class="math inline">\(j\)</span> and the observed average price for the product, <span class="math inline">\(\mu_j\)</span>. An observed price passes this test if the ratio is between 0.5 and 1.5. This simple check flags potential outlier values without relying on standard deviation, which can itself be distorted by outliers <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">Bank 2013, 251</a>)</span>.</p>
+<p>For each product, a <em>Price Observation Table</em> is obtained, containing a characterisation of the individual product as well as two <em>individual price outlier statistics</em>, the <em>ratio-to-average price test</em> and the <em>t-value test</em>; see <span class="citation" data-cites="worldbank2013">World Bank (<a href="#ref-worldbank2013" role="doc-biblioref">2013</a>)</span>, Table 9.1a for an extensive example.</p>
+<p><strong>Ratio-to-average price test:</strong> The ratio of an individual price observation <span class="math inline">\(i\)</span>, <span class="math inline">\(P_{i}\)</span>, of a specific product <span class="math inline">\(j\)</span> and the observed average price for the product, <span class="math inline">\(\mu_j\)</span>. An observed price passes this test if the ratio is between 0.5 and 1.5. This simple check flags potential outlier values without relying on standard deviation, which can itself be distorted by outliers <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">World Bank 2013, 251</a>)</span>.</p>
 <p><span class="math display">\[ratio-to-average = p_{ij}/\mu_j\]</span></p>
 <p><strong>T-value test:</strong> The ratio of the deviation of an individual price observation from the average reference quantity price for the product and the standard deviation of the product. To pass the test, the ratio must be 2.0 or less in absolute terms; any value greater than 2.0 is suspect because it falls outside the 95% confidence interval.</p>
 <p><span class="math display">\[t-val = (p_{ij} - \mu_{P_j}) / \sigma_{P_j}\]</span></p>
@@ -151,23 +150,23 @@
 <span>    decimals <span class="op">=</span> <span class="fl">2</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
 <div class="cell-output-display">
-<div id="gdvvafmfwd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gdvvafmfwd table {
+<div id="agswonxime" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#agswonxime table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gdvvafmfwd thead, #gdvvafmfwd tbody, #gdvvafmfwd tfoot, #gdvvafmfwd tr, #gdvvafmfwd td, #gdvvafmfwd th {
+#agswonxime thead, #agswonxime tbody, #agswonxime tfoot, #agswonxime tr, #agswonxime td, #agswonxime th {
   border-style: none;
 }
 
-#gdvvafmfwd p {
+#agswonxime p {
   margin: 0;
   padding: 0;
 }
 
-#gdvvafmfwd .gt_table {
+#agswonxime .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -193,12 +192,12 @@
   border-left-color: #D3D3D3;
 }
 
-#gdvvafmfwd .gt_caption {
+#agswonxime .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gdvvafmfwd .gt_title {
+#agswonxime .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -210,7 +209,7 @@
   border-bottom-width: 0;
 }
 
-#gdvvafmfwd .gt_subtitle {
+#agswonxime .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -222,7 +221,7 @@
   border-top-width: 0;
 }
 
-#gdvvafmfwd .gt_heading {
+#agswonxime .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -234,13 +233,13 @@
   border-right-color: #D3D3D3;
 }
 
-#gdvvafmfwd .gt_bottom_border {
+#agswonxime .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gdvvafmfwd .gt_col_headings {
+#agswonxime .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -255,7 +254,7 @@
   border-right-color: #D3D3D3;
 }
 
-#gdvvafmfwd .gt_col_heading {
+#agswonxime .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -275,7 +274,7 @@
   overflow-x: hidden;
 }
 
-#gdvvafmfwd .gt_column_spanner_outer {
+#agswonxime .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -287,15 +286,15 @@
   padding-right: 4px;
 }
 
-#gdvvafmfwd .gt_column_spanner_outer:first-child {
+#agswonxime .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gdvvafmfwd .gt_column_spanner_outer:last-child {
+#agswonxime .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gdvvafmfwd .gt_column_spanner {
+#agswonxime .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -307,11 +306,11 @@
   width: 100%;
 }
 
-#gdvvafmfwd .gt_spanner_row {
+#agswonxime .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gdvvafmfwd .gt_group_heading {
+#agswonxime .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -337,7 +336,7 @@
   text-align: left;
 }
 
-#gdvvafmfwd .gt_empty_group_heading {
+#agswonxime .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -352,15 +351,15 @@
   vertical-align: middle;
 }
 
-#gdvvafmfwd .gt_from_md > :first-child {
+#agswonxime .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gdvvafmfwd .gt_from_md > :last-child {
+#agswonxime .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gdvvafmfwd .gt_row {
+#agswonxime .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -379,7 +378,7 @@
   overflow-x: hidden;
 }
 
-#gdvvafmfwd .gt_stub {
+#agswonxime .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -392,7 +391,7 @@
   padding-right: 5px;
 }
 
-#gdvvafmfwd .gt_stub_row_group {
+#agswonxime .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -406,15 +405,15 @@
   vertical-align: top;
 }
 
-#gdvvafmfwd .gt_row_group_first td {
+#agswonxime .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gdvvafmfwd .gt_row_group_first th {
+#agswonxime .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gdvvafmfwd .gt_summary_row {
+#agswonxime .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -424,16 +423,16 @@
   padding-right: 5px;
 }
 
-#gdvvafmfwd .gt_first_summary_row {
+#agswonxime .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gdvvafmfwd .gt_first_summary_row.thick {
+#agswonxime .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gdvvafmfwd .gt_last_summary_row {
+#agswonxime .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -443,7 +442,7 @@
   border-bottom-color: #D3D3D3;
 }
 
-#gdvvafmfwd .gt_grand_summary_row {
+#agswonxime .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -453,7 +452,7 @@
   padding-right: 5px;
 }
 
-#gdvvafmfwd .gt_first_grand_summary_row {
+#agswonxime .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -463,7 +462,7 @@
   border-top-color: #D3D3D3;
 }
 
-#gdvvafmfwd .gt_last_grand_summary_row_top {
+#agswonxime .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -473,11 +472,11 @@
   border-bottom-color: #D3D3D3;
 }
 
-#gdvvafmfwd .gt_striped {
+#agswonxime .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gdvvafmfwd .gt_table_body {
+#agswonxime .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -486,7 +485,7 @@
   border-bottom-color: #D3D3D3;
 }
 
-#gdvvafmfwd .gt_footnotes {
+#agswonxime .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -500,7 +499,7 @@
   border-right-color: #D3D3D3;
 }
 
-#gdvvafmfwd .gt_footnote {
+#agswonxime .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -509,7 +508,7 @@
   padding-right: 5px;
 }
 
-#gdvvafmfwd .gt_sourcenotes {
+#agswonxime .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -523,7 +522,7 @@
   border-right-color: #D3D3D3;
 }
 
-#gdvvafmfwd .gt_sourcenote {
+#agswonxime .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -531,72 +530,72 @@
   padding-right: 5px;
 }
 
-#gdvvafmfwd .gt_left {
+#agswonxime .gt_left {
   text-align: left;
 }
 
-#gdvvafmfwd .gt_center {
+#agswonxime .gt_center {
   text-align: center;
 }
 
-#gdvvafmfwd .gt_right {
+#agswonxime .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gdvvafmfwd .gt_font_normal {
+#agswonxime .gt_font_normal {
   font-weight: normal;
 }
 
-#gdvvafmfwd .gt_font_bold {
+#agswonxime .gt_font_bold {
   font-weight: bold;
 }
 
-#gdvvafmfwd .gt_font_italic {
+#agswonxime .gt_font_italic {
   font-style: italic;
 }
 
-#gdvvafmfwd .gt_super {
+#agswonxime .gt_super {
   font-size: 65%;
 }
 
-#gdvvafmfwd .gt_footnote_marks {
+#agswonxime .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gdvvafmfwd .gt_asterisk {
+#agswonxime .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gdvvafmfwd .gt_indent_1 {
+#agswonxime .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gdvvafmfwd .gt_indent_2 {
+#agswonxime .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gdvvafmfwd .gt_indent_3 {
+#agswonxime .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gdvvafmfwd .gt_indent_4 {
+#agswonxime .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gdvvafmfwd .gt_indent_5 {
+#agswonxime .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gdvvafmfwd .katex-display {
+#agswonxime .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gdvvafmfwd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#agswonxime div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -688,7 +687,7 @@
 <hr></section><section class="level2" data-number="1.2"><h3 data-number="1.2" id="aggregate-price-statistics">
 <span class="header-section-number">1.2</span> Aggregate price statistics<a class="anchor" aria-label="anchor" href="#aggregate-price-statistics"></a>
 </h3>
-<p>This stage involves identifying extreme values among the average prices of the products listed in the <em>Average Price Table</em>. An extreme value is defined as an individual price or average price that for a given test scores a value that falls outside a predetermined critical value and is built on two <em>average price outlier statistics</em>, which are summarised in the Average Price Table; see <span class="citation" data-cites="worldbank2013">Bank (<a href="#ref-worldbank2013" role="doc-biblioref">2013</a>)</span>, tables 9.2a and 9.2b for an extensive example. The two statistics contained in this table are the <em>max-min ratio test</em> and the <em>coefficient to variation</em> test.</p>
+<p>This stage involves identifying extreme values among the average prices of the products listed in the <em>Average Price Table</em>. An extreme value is defined as an individual price or average price that for a given test scores a value that falls outside a predetermined critical value and is built on two <em>average price outlier statistics</em>, which are summarised in the Average Price Table; see <span class="citation" data-cites="worldbank2013">World Bank (<a href="#ref-worldbank2013" role="doc-biblioref">2013</a>)</span>, tables 9.2a and 9.2b for an extensive example. The two statistics contained in this table are the <em>max-min ratio test</em> and the <em>coefficient to variation</em> test.</p>
 <p><strong>Max-min ratio test:</strong> The ratio between the maximal and minimal observed price for product <span class="math inline">\(j\)</span>. Products where the maximal observed price is more than twice as big as the minimum are flagged</p>
 <p><span class="math display">\[max-min~ratio = max(p_j)/min(p_j)\]</span></p>
 <p><strong>Coefficient-of-variation test:</strong> The standard deviation for the product expressed as a percentage of the average price for the product. Products with a coefficient of variation greater than 20% will be flagged.</p>
@@ -712,23 +711,23 @@
 <span>    decimals <span class="op">=</span> <span class="fl">2</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
 <div class="cell-output-display">
-<div id="szfrubcvrt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#szfrubcvrt table {
+<div id="ztxoulclls" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ztxoulclls table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#szfrubcvrt thead, #szfrubcvrt tbody, #szfrubcvrt tfoot, #szfrubcvrt tr, #szfrubcvrt td, #szfrubcvrt th {
+#ztxoulclls thead, #ztxoulclls tbody, #ztxoulclls tfoot, #ztxoulclls tr, #ztxoulclls td, #ztxoulclls th {
   border-style: none;
 }
 
-#szfrubcvrt p {
+#ztxoulclls p {
   margin: 0;
   padding: 0;
 }
 
-#szfrubcvrt .gt_table {
+#ztxoulclls .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -754,12 +753,12 @@
   border-left-color: #D3D3D3;
 }
 
-#szfrubcvrt .gt_caption {
+#ztxoulclls .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#szfrubcvrt .gt_title {
+#ztxoulclls .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -771,7 +770,7 @@
   border-bottom-width: 0;
 }
 
-#szfrubcvrt .gt_subtitle {
+#ztxoulclls .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -783,7 +782,7 @@
   border-top-width: 0;
 }
 
-#szfrubcvrt .gt_heading {
+#ztxoulclls .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -795,13 +794,13 @@
   border-right-color: #D3D3D3;
 }
 
-#szfrubcvrt .gt_bottom_border {
+#ztxoulclls .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#szfrubcvrt .gt_col_headings {
+#ztxoulclls .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -816,7 +815,7 @@
   border-right-color: #D3D3D3;
 }
 
-#szfrubcvrt .gt_col_heading {
+#ztxoulclls .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -836,7 +835,7 @@
   overflow-x: hidden;
 }
 
-#szfrubcvrt .gt_column_spanner_outer {
+#ztxoulclls .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -848,15 +847,15 @@
   padding-right: 4px;
 }
 
-#szfrubcvrt .gt_column_spanner_outer:first-child {
+#ztxoulclls .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#szfrubcvrt .gt_column_spanner_outer:last-child {
+#ztxoulclls .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#szfrubcvrt .gt_column_spanner {
+#ztxoulclls .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -868,11 +867,11 @@
   width: 100%;
 }
 
-#szfrubcvrt .gt_spanner_row {
+#ztxoulclls .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#szfrubcvrt .gt_group_heading {
+#ztxoulclls .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -898,7 +897,7 @@
   text-align: left;
 }
 
-#szfrubcvrt .gt_empty_group_heading {
+#ztxoulclls .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -913,15 +912,15 @@
   vertical-align: middle;
 }
 
-#szfrubcvrt .gt_from_md > :first-child {
+#ztxoulclls .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#szfrubcvrt .gt_from_md > :last-child {
+#ztxoulclls .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#szfrubcvrt .gt_row {
+#ztxoulclls .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -940,7 +939,7 @@
   overflow-x: hidden;
 }
 
-#szfrubcvrt .gt_stub {
+#ztxoulclls .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -953,7 +952,7 @@
   padding-right: 5px;
 }
 
-#szfrubcvrt .gt_stub_row_group {
+#ztxoulclls .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -967,15 +966,15 @@
   vertical-align: top;
 }
 
-#szfrubcvrt .gt_row_group_first td {
+#ztxoulclls .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#szfrubcvrt .gt_row_group_first th {
+#ztxoulclls .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#szfrubcvrt .gt_summary_row {
+#ztxoulclls .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -985,16 +984,16 @@
   padding-right: 5px;
 }
 
-#szfrubcvrt .gt_first_summary_row {
+#ztxoulclls .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#szfrubcvrt .gt_first_summary_row.thick {
+#ztxoulclls .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#szfrubcvrt .gt_last_summary_row {
+#ztxoulclls .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1004,7 +1003,7 @@
   border-bottom-color: #D3D3D3;
 }
 
-#szfrubcvrt .gt_grand_summary_row {
+#ztxoulclls .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1014,7 +1013,7 @@
   padding-right: 5px;
 }
 
-#szfrubcvrt .gt_first_grand_summary_row {
+#ztxoulclls .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1024,7 +1023,7 @@
   border-top-color: #D3D3D3;
 }
 
-#szfrubcvrt .gt_last_grand_summary_row_top {
+#ztxoulclls .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1034,11 +1033,11 @@
   border-bottom-color: #D3D3D3;
 }
 
-#szfrubcvrt .gt_striped {
+#ztxoulclls .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#szfrubcvrt .gt_table_body {
+#ztxoulclls .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1047,7 +1046,7 @@
   border-bottom-color: #D3D3D3;
 }
 
-#szfrubcvrt .gt_footnotes {
+#ztxoulclls .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1061,7 +1060,7 @@
   border-right-color: #D3D3D3;
 }
 
-#szfrubcvrt .gt_footnote {
+#ztxoulclls .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1070,7 +1069,7 @@
   padding-right: 5px;
 }
 
-#szfrubcvrt .gt_sourcenotes {
+#ztxoulclls .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1084,7 +1083,7 @@
   border-right-color: #D3D3D3;
 }
 
-#szfrubcvrt .gt_sourcenote {
+#ztxoulclls .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1092,72 +1091,72 @@
   padding-right: 5px;
 }
 
-#szfrubcvrt .gt_left {
+#ztxoulclls .gt_left {
   text-align: left;
 }
 
-#szfrubcvrt .gt_center {
+#ztxoulclls .gt_center {
   text-align: center;
 }
 
-#szfrubcvrt .gt_right {
+#ztxoulclls .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#szfrubcvrt .gt_font_normal {
+#ztxoulclls .gt_font_normal {
   font-weight: normal;
 }
 
-#szfrubcvrt .gt_font_bold {
+#ztxoulclls .gt_font_bold {
   font-weight: bold;
 }
 
-#szfrubcvrt .gt_font_italic {
+#ztxoulclls .gt_font_italic {
   font-style: italic;
 }
 
-#szfrubcvrt .gt_super {
+#ztxoulclls .gt_super {
   font-size: 65%;
 }
 
-#szfrubcvrt .gt_footnote_marks {
+#ztxoulclls .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#szfrubcvrt .gt_asterisk {
+#ztxoulclls .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#szfrubcvrt .gt_indent_1 {
+#ztxoulclls .gt_indent_1 {
   text-indent: 5px;
 }
 
-#szfrubcvrt .gt_indent_2 {
+#ztxoulclls .gt_indent_2 {
   text-indent: 10px;
 }
 
-#szfrubcvrt .gt_indent_3 {
+#ztxoulclls .gt_indent_3 {
   text-indent: 15px;
 }
 
-#szfrubcvrt .gt_indent_4 {
+#ztxoulclls .gt_indent_4 {
   text-indent: 20px;
 }
 
-#szfrubcvrt .gt_indent_5 {
+#ztxoulclls .gt_indent_5 {
   text-indent: 25px;
 }
 
-#szfrubcvrt .katex-display {
+#ztxoulclls .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#szfrubcvrt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ztxoulclls div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1240,23 +1239,23 @@
 <span>    decimals <span class="op">=</span> <span class="fl">1</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
 <div class="cell-output-display">
-<div id="saogzhltdv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#saogzhltdv table {
+<div id="svkirjlour" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#svkirjlour table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#saogzhltdv thead, #saogzhltdv tbody, #saogzhltdv tfoot, #saogzhltdv tr, #saogzhltdv td, #saogzhltdv th {
+#svkirjlour thead, #svkirjlour tbody, #svkirjlour tfoot, #svkirjlour tr, #svkirjlour td, #svkirjlour th {
   border-style: none;
 }
 
-#saogzhltdv p {
+#svkirjlour p {
   margin: 0;
   padding: 0;
 }
 
-#saogzhltdv .gt_table {
+#svkirjlour .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1282,12 +1281,12 @@
   border-left-color: #D3D3D3;
 }
 
-#saogzhltdv .gt_caption {
+#svkirjlour .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#saogzhltdv .gt_title {
+#svkirjlour .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1299,7 +1298,7 @@
   border-bottom-width: 0;
 }
 
-#saogzhltdv .gt_subtitle {
+#svkirjlour .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1311,7 +1310,7 @@
   border-top-width: 0;
 }
 
-#saogzhltdv .gt_heading {
+#svkirjlour .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1323,13 +1322,13 @@
   border-right-color: #D3D3D3;
 }
 
-#saogzhltdv .gt_bottom_border {
+#svkirjlour .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#saogzhltdv .gt_col_headings {
+#svkirjlour .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1344,7 +1343,7 @@
   border-right-color: #D3D3D3;
 }
 
-#saogzhltdv .gt_col_heading {
+#svkirjlour .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1364,7 +1363,7 @@
   overflow-x: hidden;
 }
 
-#saogzhltdv .gt_column_spanner_outer {
+#svkirjlour .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1376,15 +1375,15 @@
   padding-right: 4px;
 }
 
-#saogzhltdv .gt_column_spanner_outer:first-child {
+#svkirjlour .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#saogzhltdv .gt_column_spanner_outer:last-child {
+#svkirjlour .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#saogzhltdv .gt_column_spanner {
+#svkirjlour .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1396,11 +1395,11 @@
   width: 100%;
 }
 
-#saogzhltdv .gt_spanner_row {
+#svkirjlour .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#saogzhltdv .gt_group_heading {
+#svkirjlour .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1426,7 +1425,7 @@
   text-align: left;
 }
 
-#saogzhltdv .gt_empty_group_heading {
+#svkirjlour .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1441,15 +1440,15 @@
   vertical-align: middle;
 }
 
-#saogzhltdv .gt_from_md > :first-child {
+#svkirjlour .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#saogzhltdv .gt_from_md > :last-child {
+#svkirjlour .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#saogzhltdv .gt_row {
+#svkirjlour .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1468,7 +1467,7 @@
   overflow-x: hidden;
 }
 
-#saogzhltdv .gt_stub {
+#svkirjlour .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1481,7 +1480,7 @@
   padding-right: 5px;
 }
 
-#saogzhltdv .gt_stub_row_group {
+#svkirjlour .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1495,15 +1494,15 @@
   vertical-align: top;
 }
 
-#saogzhltdv .gt_row_group_first td {
+#svkirjlour .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#saogzhltdv .gt_row_group_first th {
+#svkirjlour .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#saogzhltdv .gt_summary_row {
+#svkirjlour .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1513,16 +1512,16 @@
   padding-right: 5px;
 }
 
-#saogzhltdv .gt_first_summary_row {
+#svkirjlour .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#saogzhltdv .gt_first_summary_row.thick {
+#svkirjlour .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#saogzhltdv .gt_last_summary_row {
+#svkirjlour .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1532,7 +1531,7 @@
   border-bottom-color: #D3D3D3;
 }
 
-#saogzhltdv .gt_grand_summary_row {
+#svkirjlour .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1542,7 +1541,7 @@
   padding-right: 5px;
 }
 
-#saogzhltdv .gt_first_grand_summary_row {
+#svkirjlour .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1552,7 +1551,7 @@
   border-top-color: #D3D3D3;
 }
 
-#saogzhltdv .gt_last_grand_summary_row_top {
+#svkirjlour .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1562,11 +1561,11 @@
   border-bottom-color: #D3D3D3;
 }
 
-#saogzhltdv .gt_striped {
+#svkirjlour .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#saogzhltdv .gt_table_body {
+#svkirjlour .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1575,7 +1574,7 @@
   border-bottom-color: #D3D3D3;
 }
 
-#saogzhltdv .gt_footnotes {
+#svkirjlour .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1589,7 +1588,7 @@
   border-right-color: #D3D3D3;
 }
 
-#saogzhltdv .gt_footnote {
+#svkirjlour .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1598,7 +1597,7 @@
   padding-right: 5px;
 }
 
-#saogzhltdv .gt_sourcenotes {
+#svkirjlour .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1612,7 +1611,7 @@
   border-right-color: #D3D3D3;
 }
 
-#saogzhltdv .gt_sourcenote {
+#svkirjlour .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1620,72 +1619,72 @@
   padding-right: 5px;
 }
 
-#saogzhltdv .gt_left {
+#svkirjlour .gt_left {
   text-align: left;
 }
 
-#saogzhltdv .gt_center {
+#svkirjlour .gt_center {
   text-align: center;
 }
 
-#saogzhltdv .gt_right {
+#svkirjlour .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#saogzhltdv .gt_font_normal {
+#svkirjlour .gt_font_normal {
   font-weight: normal;
 }
 
-#saogzhltdv .gt_font_bold {
+#svkirjlour .gt_font_bold {
   font-weight: bold;
 }
 
-#saogzhltdv .gt_font_italic {
+#svkirjlour .gt_font_italic {
   font-style: italic;
 }
 
-#saogzhltdv .gt_super {
+#svkirjlour .gt_super {
   font-size: 65%;
 }
 
-#saogzhltdv .gt_footnote_marks {
+#svkirjlour .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#saogzhltdv .gt_asterisk {
+#svkirjlour .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#saogzhltdv .gt_indent_1 {
+#svkirjlour .gt_indent_1 {
   text-indent: 5px;
 }
 
-#saogzhltdv .gt_indent_2 {
+#svkirjlour .gt_indent_2 {
   text-indent: 10px;
 }
 
-#saogzhltdv .gt_indent_3 {
+#svkirjlour .gt_indent_3 {
   text-indent: 15px;
 }
 
-#saogzhltdv .gt_indent_4 {
+#svkirjlour .gt_indent_4 {
   text-indent: 20px;
 }
 
-#saogzhltdv .gt_indent_5 {
+#svkirjlour .gt_indent_5 {
   text-indent: 25px;
 }
 
-#saogzhltdv .katex-display {
+#svkirjlour .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#saogzhltdv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#svkirjlour div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1776,7 +1775,7 @@
 <p>This is achieved by comparing the average prices of identical products across multiple countries and identifying extreme values using the cross-country <em>standardised price ratio (SPR)</em>.</p>
 <p>For product <span class="math inline">\(1\)</span> and country–region <span class="math inline">\(A\)</span>, the SPR is defined as:</p>
 <p><span class="math display">\[SPR_{1A} = \mu^*_{1A} / \left( \prod_{n = A,\dots, N} \mu^*_{1n}  \right)^{\frac{1}{N}} \times 100,\]</span></p>
-<p>where <span class="math inline">\(\mu^*_{1A}\)</span> represents the <strong>average converted price</strong> of product <span class="math inline">\(1\)</span> in country–region <span class="math inline">\(A\)</span>, and <span class="math inline">\(N\)</span> is the total number of country–regions. Two conversions are applied to make country–region prices comparable across countries: exchange rates and Purchasing Power Parities (PPPs) <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">Bank 2013, 258</a>)</span>:</p>
+<p>where <span class="math inline">\(\mu^*_{1A}\)</span> represents the <strong>average converted price</strong> of product <span class="math inline">\(1\)</span> in country–region <span class="math inline">\(A\)</span>, and <span class="math inline">\(N\)</span> is the total number of country–regions. Two conversions are applied to make country–region prices comparable across countries: exchange rates and Purchasing Power Parities (PPPs) <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">World Bank 2013, 258</a>)</span>:</p>
 <ol type="1">
 <li>SPRs derived from exchange rate–converted prices are referred to as <strong>XR-ratios</strong>.</li>
 <li>SPRs based on PPP-converted prices are referred to as <strong>PPP-ratios</strong>.</li>
@@ -1785,7 +1784,7 @@
 <section class="level2" data-number="2.1"><h3 data-number="2.1" id="the-xr-ratio">
 <span class="header-section-number">2.1</span> The XR-ratio<a class="anchor" aria-label="anchor" href="#the-xr-ratio"></a>
 </h3>
-<p>The function <code><a href="../reference/valid_ratio_xr.html">valid_ratio_xr()</a></code> computes the XR-ratio table, where a country–region’s XR price for a given product is divided by the geometric mean of that product’s price; see Table 9.3a in <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">Bank 2013, 257</a>)</span>.</p>
+<p>The function <code><a href="../reference/valid_ratio_xr.html">valid_ratio_xr()</a></code> computes the XR-ratio table, where a country–region’s XR price for a given product is divided by the geometric mean of that product’s price; see Table 9.3a in <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">World Bank 2013, 257</a>)</span>.</p>
 <p>In the resulting table, the degree of variability can be examined to identify products and country–region combinations with the highest XR ratios, that is, those showing the greatest variation across countries.</p>
 <hr>
 <p><strong>Example using CPI microdata</strong></p>
@@ -1843,23 +1842,23 @@
 <span>    decimals <span class="op">=</span> <span class="fl">1</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
 <div class="cell-output-display">
-<div id="oynicxfags" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#oynicxfags table {
+<div id="nyiyjiqejp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#nyiyjiqejp table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#oynicxfags thead, #oynicxfags tbody, #oynicxfags tfoot, #oynicxfags tr, #oynicxfags td, #oynicxfags th {
+#nyiyjiqejp thead, #nyiyjiqejp tbody, #nyiyjiqejp tfoot, #nyiyjiqejp tr, #nyiyjiqejp td, #nyiyjiqejp th {
   border-style: none;
 }
 
-#oynicxfags p {
+#nyiyjiqejp p {
   margin: 0;
   padding: 0;
 }
 
-#oynicxfags .gt_table {
+#nyiyjiqejp .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1885,12 +1884,12 @@
   border-left-color: #D3D3D3;
 }
 
-#oynicxfags .gt_caption {
+#nyiyjiqejp .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#oynicxfags .gt_title {
+#nyiyjiqejp .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1902,7 +1901,7 @@
   border-bottom-width: 0;
 }
 
-#oynicxfags .gt_subtitle {
+#nyiyjiqejp .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1914,7 +1913,7 @@
   border-top-width: 0;
 }
 
-#oynicxfags .gt_heading {
+#nyiyjiqejp .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1926,13 +1925,13 @@
   border-right-color: #D3D3D3;
 }
 
-#oynicxfags .gt_bottom_border {
+#nyiyjiqejp .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#oynicxfags .gt_col_headings {
+#nyiyjiqejp .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1947,7 +1946,7 @@
   border-right-color: #D3D3D3;
 }
 
-#oynicxfags .gt_col_heading {
+#nyiyjiqejp .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1967,7 +1966,7 @@
   overflow-x: hidden;
 }
 
-#oynicxfags .gt_column_spanner_outer {
+#nyiyjiqejp .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1979,15 +1978,15 @@
   padding-right: 4px;
 }
 
-#oynicxfags .gt_column_spanner_outer:first-child {
+#nyiyjiqejp .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#oynicxfags .gt_column_spanner_outer:last-child {
+#nyiyjiqejp .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#oynicxfags .gt_column_spanner {
+#nyiyjiqejp .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1999,11 +1998,11 @@
   width: 100%;
 }
 
-#oynicxfags .gt_spanner_row {
+#nyiyjiqejp .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#oynicxfags .gt_group_heading {
+#nyiyjiqejp .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2029,7 +2028,7 @@
   text-align: left;
 }
 
-#oynicxfags .gt_empty_group_heading {
+#nyiyjiqejp .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2044,15 +2043,15 @@
   vertical-align: middle;
 }
 
-#oynicxfags .gt_from_md > :first-child {
+#nyiyjiqejp .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#oynicxfags .gt_from_md > :last-child {
+#nyiyjiqejp .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#oynicxfags .gt_row {
+#nyiyjiqejp .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2071,7 +2070,7 @@
   overflow-x: hidden;
 }
 
-#oynicxfags .gt_stub {
+#nyiyjiqejp .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2084,7 +2083,7 @@
   padding-right: 5px;
 }
 
-#oynicxfags .gt_stub_row_group {
+#nyiyjiqejp .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2098,15 +2097,15 @@
   vertical-align: top;
 }
 
-#oynicxfags .gt_row_group_first td {
+#nyiyjiqejp .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#oynicxfags .gt_row_group_first th {
+#nyiyjiqejp .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#oynicxfags .gt_summary_row {
+#nyiyjiqejp .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2116,16 +2115,16 @@
   padding-right: 5px;
 }
 
-#oynicxfags .gt_first_summary_row {
+#nyiyjiqejp .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#oynicxfags .gt_first_summary_row.thick {
+#nyiyjiqejp .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#oynicxfags .gt_last_summary_row {
+#nyiyjiqejp .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2135,7 +2134,7 @@
   border-bottom-color: #D3D3D3;
 }
 
-#oynicxfags .gt_grand_summary_row {
+#nyiyjiqejp .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2145,7 +2144,7 @@
   padding-right: 5px;
 }
 
-#oynicxfags .gt_first_grand_summary_row {
+#nyiyjiqejp .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2155,7 +2154,7 @@
   border-top-color: #D3D3D3;
 }
 
-#oynicxfags .gt_last_grand_summary_row_top {
+#nyiyjiqejp .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2165,11 +2164,11 @@
   border-bottom-color: #D3D3D3;
 }
 
-#oynicxfags .gt_striped {
+#nyiyjiqejp .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#oynicxfags .gt_table_body {
+#nyiyjiqejp .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2178,7 +2177,7 @@
   border-bottom-color: #D3D3D3;
 }
 
-#oynicxfags .gt_footnotes {
+#nyiyjiqejp .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2192,7 +2191,7 @@
   border-right-color: #D3D3D3;
 }
 
-#oynicxfags .gt_footnote {
+#nyiyjiqejp .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2201,7 +2200,7 @@
   padding-right: 5px;
 }
 
-#oynicxfags .gt_sourcenotes {
+#nyiyjiqejp .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2215,7 +2214,7 @@
   border-right-color: #D3D3D3;
 }
 
-#oynicxfags .gt_sourcenote {
+#nyiyjiqejp .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2223,72 +2222,72 @@
   padding-right: 5px;
 }
 
-#oynicxfags .gt_left {
+#nyiyjiqejp .gt_left {
   text-align: left;
 }
 
-#oynicxfags .gt_center {
+#nyiyjiqejp .gt_center {
   text-align: center;
 }
 
-#oynicxfags .gt_right {
+#nyiyjiqejp .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#oynicxfags .gt_font_normal {
+#nyiyjiqejp .gt_font_normal {
   font-weight: normal;
 }
 
-#oynicxfags .gt_font_bold {
+#nyiyjiqejp .gt_font_bold {
   font-weight: bold;
 }
 
-#oynicxfags .gt_font_italic {
+#nyiyjiqejp .gt_font_italic {
   font-style: italic;
 }
 
-#oynicxfags .gt_super {
+#nyiyjiqejp .gt_super {
   font-size: 65%;
 }
 
-#oynicxfags .gt_footnote_marks {
+#nyiyjiqejp .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#oynicxfags .gt_asterisk {
+#nyiyjiqejp .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#oynicxfags .gt_indent_1 {
+#nyiyjiqejp .gt_indent_1 {
   text-indent: 5px;
 }
 
-#oynicxfags .gt_indent_2 {
+#nyiyjiqejp .gt_indent_2 {
   text-indent: 10px;
 }
 
-#oynicxfags .gt_indent_3 {
+#nyiyjiqejp .gt_indent_3 {
   text-indent: 15px;
 }
 
-#oynicxfags .gt_indent_4 {
+#nyiyjiqejp .gt_indent_4 {
   text-indent: 20px;
 }
 
-#oynicxfags .gt_indent_5 {
+#nyiyjiqejp .gt_indent_5 {
   text-indent: 25px;
 }
 
-#oynicxfags .katex-display {
+#nyiyjiqejp .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#oynicxfags div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#nyiyjiqejp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2357,7 +2356,7 @@
 <span class="header-section-number">2.2</span> The PPP-ratio<a class="anchor" aria-label="anchor" href="#the-ppp-ratio"></a>
 </h3>
 <p>The next stage of data validation employs Purchasing Power Parities (PPPs) to convert national product prices into a common currency, enabling comparison through PPP-ratios.</p>
-<p>This procedure is implemented using the <code><a href="../reference/valid_ratio_ppp.html">valid_ratio_ppp()</a></code> function, which calculates the PPP-ratio; see Table 9.3b in <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">Bank 2013, 258</a>)</span>. The coefficient of variation is used to assess variability across products and countries; coefficients exceeding 33% are considered extreme and may indicate the need for further verification of the underlying data.</p>
+<p>This procedure is implemented using the <code><a href="../reference/valid_ratio_ppp.html">valid_ratio_ppp()</a></code> function, which calculates the PPP-ratio; see Table 9.3b in <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">World Bank 2013, 258</a>)</span>. The coefficient of variation is used to assess variability across products and countries; coefficients exceeding 33% are considered extreme and may indicate the need for further verification of the underlying data.</p>
 <p>Within each block, PPP-ratios—computed as the PPP-converted price divided by the geometric mean of the product price—reflect the degree of variability both across country-regions and across products.</p>
 <p>The country variation coefficient (row measure) represents the standard deviation of product PPPs within country-regions, thereby identifying countries exhibiting the greatest price variability. Conversely, the product variation coefficient (column measure) represents the standard deviation of PPP-ratios across country-regions, highlighting products with the most significant cross-country variation.</p>
 <hr>
@@ -2942,12 +2941,12 @@
 <section class="level2" data-number="4.1"><h3 data-number="4.1" id="dikhanov-tables-for-validation-at-basic-heading-level">
 <span class="header-section-number">4.1</span> Dikhanov tables for validation at basic-heading level<a class="anchor" aria-label="anchor" href="#dikhanov-tables-for-validation-at-basic-heading-level"></a>
 </h3>
-<p>This step ensures that prices are consistent not only within basic headings but also at the aggregate level <em>across</em> basic headings. This can, for example, help address cross-country measurement inconsistency. This is done using Dikhanov tables <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">Bank 2013, 261–67</a>)</span>, which consist of:</p>
+<p>This step ensures that prices are consistent not only within basic headings but also at the aggregate level <em>across</em> basic headings. This can, for example, help address cross-country measurement inconsistency. This is done using Dikhanov tables <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">World Bank 2013, 261–67</a>)</span>, which consist of:</p>
 <ul>
 <li>Summary information (PPPs, SDs, price level) by region for the aggregate;</li>
 <li>CPD residuals and product variation coefficients for products within basic headings.</li>
 </ul>
-<p>The Dikhanov table facilitates the comparisons of PPPs across basic headings; plausible variations in PPPs are expected across regions. Such variations would indicate that, say, alcoholic beverages in region A are x% higher than in region B. The CPD residuals help ensure that the aggregate PPP variations are not driven by certain basic headings, or isolated products therein, but are more reflective of common price-level differences across regions. Extreme values can be identified based on CPD residuals and PPP ratio threshold values described in <strong>?@tbl-thresholds</strong>; see also <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">Bank 2013, 261</a>)</span>.</p>
+<p>The Dikhanov table facilitates the comparisons of PPPs across basic headings; plausible variations in PPPs are expected across regions. Such variations would indicate that, say, alcoholic beverages in region A are x% higher than in region B. The CPD residuals help ensure that the aggregate PPP variations are not driven by certain basic headings, or isolated products therein, but are more reflective of common price-level differences across regions. Extreme values can be identified based on CPD residuals and PPP ratio threshold values described in <strong>?@tbl-thresholds</strong>; see also <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">World Bank 2013, 261</a>)</span>.</p>
 <table class="table caption-top">
 <caption>Threshold values: CPD residuals and PPP-ratios</caption>
 <colgroup>
@@ -2986,7 +2985,7 @@
 <p>The example below produce a Dikhanov table with <code><a href="../reference/valid_dikhanov.html">valid_dikhanov()</a></code> for products with product classification provided by argument <code>product_heading</code> for two generic product groups (“headings”) specified via argument <code>product_heading_comparison</code>. Note that if <code>product_heading_comparison</code> were to be left empty, the default option would produce Dikhanov tables for all headings contained in the provided data frame <code>sampledata_prices</code>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/valid_dikhanov.html">valid_dikhanov</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">gt_dikhanov</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/valid_dikhanov.html">valid_dikhanov</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">sampledata_prices</span>,</span>
 <span>  region <span class="op">=</span> <span class="st">"region"</span>,</span>
 <span>  product <span class="op">=</span> <span class="st">"product"</span>,</span>
@@ -3025,7 +3024,7 @@
 </section><section class="level2" data-number="4.2"><h3 data-number="4.2" id="visual-validation-at-basic-heading-level">
 <span class="header-section-number">4.2</span> Visual validation at basic-heading level<a class="anchor" aria-label="anchor" href="#visual-validation-at-basic-heading-level"></a>
 </h3>
-<p>This section introduces visual tools to examines the basic heading PPPs <em>within</em> and <em>across</em> regions. This helps identify the regions or headings which may require further review of the underlying data <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">Bank 2013, 279</a>)</span>.</p>
+<p>This section introduces visual tools to examines the basic heading PPPs <em>within</em> and <em>across</em> regions. This helps identify the regions or headings which may require further review of the underlying data <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">World Bank 2013, 279</a>)</span>.</p>
 <section class="level3" data-number="4.2.1"><h4 data-number="4.2.1" id="within-country-validation">
 <span class="header-section-number">4.2.1</span> Within country validation<a class="anchor" aria-label="anchor" href="#within-country-validation"></a>
 </h4>
@@ -3106,7 +3105,7 @@
 </section></section></section><section class="section level2" data-number="5"><h2 data-number="5" id="sec-exweights">
 <span class="header-section-number">5</span> Expenditure weights validation<a class="anchor" aria-label="anchor" href="#sec-exweights"></a>
 </h2>
-<p>In line with <span class="citation" data-cites="worldbank2013">Bank (<a href="#ref-worldbank2013" role="doc-biblioref">2013, 285</a>)</span>, within-country basic-heading expenditures and shares are reviewed for the following:</p>
+<p>In line with <span class="citation" data-cites="worldbank2013">World Bank (<a href="#ref-worldbank2013" role="doc-biblioref">2013, 285</a>)</span>, within-country basic-heading expenditures and shares are reviewed for the following:</p>
 <ul>
 <li>Completeness – ensuring that, with few exceptions, expenditures are recorded for every basic heading.</li>
 <li>Plausibility – comparing per capita values and expenditure shares across basic headings.</li>
@@ -3114,7 +3113,7 @@
 </ul>
 <p>The review process includes the following checks:</p>
 <ul>
-<li>Calculating total and per capita expenditure values, deriving expenditure shares, and comparing these shares across countries, using Table 10.1 as a reference <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">Bank 2013, 286</a>)</span>.</li>
+<li>Calculating total and per capita expenditure values, deriving expenditure shares, and comparing these shares across countries, using Table 10.1 as a reference <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">World Bank 2013, 286</a>)</span>.</li>
 <li>Comparing minimum, maximum, and median values at the basic-heading level to identify potential anomalies or inconsistencies.</li>
 </ul>
 <p>Function <code><a href="../reference/valid_est.html">valid_est()</a></code> can be used to check for outliers in the household expenditure shares. The function calculates the median, maximum, and minimum expenditure shares for each basic heading across regions and identifies potential outliers based on the max-median and median-min ratios.</p>
@@ -3666,7 +3665,7 @@
 </section><section class="section level2" data-number="6"><h2 data-number="6" id="sec-beyondbh">
 <span class="header-section-number">6</span> Validation beyond basic-heading level<a class="anchor" aria-label="anchor" href="#sec-beyondbh"></a>
 </h2>
-<p>This step of validation concerns the joint validation of PPPs and expenditure weights <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">Bank 2013, 287</a>)</span>. The objective is to check whether there is a problem with the basic-headings PPPs and expenditures, or, in case the data are valid, there is an estimation issue.</p>
+<p>This step of validation concerns the joint validation of PPPs and expenditure weights <span class="citation" data-cites="worldbank2013">(<a href="#ref-worldbank2013" role="doc-biblioref">World Bank 2013, 287</a>)</span>. The objective is to check whether there is a problem with the basic-headings PPPs and expenditures, or, in case the data are valid, there is an estimation issue.</p>
 <p>The Paasche-Laspeyres spread (PLS) corresponds to the upper and lower price and quantity relatives <span class="citation" data-cites="hillLinkingRegionsInternational2011">(<a href="#ref-hillLinkingRegionsInternational2011" role="doc-biblioref">Hill 2011</a>)</span>. The PLS is used to determine whether the large values in the PLS are caused by PPPs or expenditure outliers. Basic headings with large upper or lower quantity or price relatives should be further examined.</p>
 <p>The Paasche-Laspeyres spread is calculated as</p>
 <p><span class="math display">\[PLS_{jk}^S = \frac{max(P_P^{jk}, P_L^{jk})}{min(P_P^{jk}, P_L^{jk})}\]</span></p>
@@ -4226,12 +4225,165 @@
 </div>
 </div>
 </div>
-<p><br><br></p>
+</section><section class="section level2" data-number="7"><h2 data-number="7" id="sec-gappattern">
+<span class="header-section-number">7</span> Gap Pattern Test<a class="anchor" aria-label="anchor" href="#sec-gappattern"></a>
+</h2>
+<p>An important aspect of raw data validation is assessing the mechanism underlying missing price quotes, distinguishing between observations that are missing at random and those that are systematically absent, as this distinction directly affects the validity and potential bias of the resulting subnational PPP estimates.<a class="footnote-ref" role="doc-noteref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;This assessment is particularly important when deriving PPPs from existing price microdata, where products are not necessarily observed in every region, rather than from dedicated PPP surveys based on a predefined list of comparable items. While randomly missing observations primarily reduce estimation efficiency, systematically missing observations may bias the estimated price levels. GEKS estimates are also more sensitive to missing observations than CPD estimates, making diagnostic tools for assessing data completeness particularly valuable when applying the GEKS methodology &lt;span class=&quot;citation&quot; data-cites=&quot;auergap&quot;&gt;(&lt;a href=&quot;#ref-auergap&quot; role=&quot;doc-biblioref&quot;&gt;Auer 2026&lt;/a&gt;)&lt;/span&gt;.&lt;/p&gt;"><sup>1</sup></a></p>
+<p>This is demonstrated below with a complete price matrix, where both the CPD as well as the GEKS method produce identical results. The results are identical to the CPD and GEKS results in Table 1 <span class="citation" data-cites="auergap">(<a href="#ref-auergap" role="doc-biblioref">Auer 2026</a>)</span>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Complete price matric</span></span>
+<span><span class="va">complete_prices</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
+<span>  product <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Goods"</span>, <span class="st">"Services"</span>, <span class="st">"Housing"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">4</span><span class="op">)</span>,</span>
+<span>  region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span>,</span>
+<span>  price <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">5</span>, <span class="fl">6</span>, <span class="fl">5</span>, <span class="fl">7</span>, <span class="fl">8</span>, <span class="fl">8</span>, <span class="fl">9</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">6</span>, <span class="fl">8</span><span class="op">)</span>,</span>
+<span>  weight <span class="op">=</span> <span class="fl">1</span> <span class="op">/</span> <span class="fl">3</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># CPD result</span></span>
+<span><span class="va">cpd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estim_cpd.html">estim_cpd</a></span><span class="op">(</span><span class="va">complete_prices</span><span class="op">)</span></span>
+<span><span class="va">cpd</span><span class="op">[</span><span class="fl">4</span>, <span class="fl">2</span><span class="op">]</span> <span class="op">/</span> <span class="va">cpd</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">]</span></span>
+<span><span class="co">#&gt;       sPPP</span></span>
+<span><span class="co">#&gt; 1 1.507895</span></span>
+<span></span>
+<span><span class="co"># GEKS result</span></span>
+<span><span class="va">geks</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/index_geks.html">index_geks</a></span><span class="op">(</span><span class="va">complete_prices</span>, ppp_bh <span class="op">=</span> <span class="st">"price"</span>, exp_wght <span class="op">=</span> <span class="st">"weight"</span><span class="op">)</span></span>
+<span><span class="co">## P_AD</span></span>
+<span><span class="va">geks</span><span class="op">[</span><span class="fl">4</span>, <span class="op">]</span></span>
+<span><span class="co">#&gt; # A tibble: 1 × 3</span></span>
+<span><span class="co">#&gt;   base_region region geks_index</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;       &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 A           D            1.51</span></span>
+<span><span class="co"># GEKS-Jevons</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="op">(</span></span>
+<span>  <span class="va">geks</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">3</span><span class="op">]</span> <span class="op">*</span> <span class="va">geks</span><span class="op">[</span><span class="fl">4</span>, <span class="fl">3</span><span class="op">]</span> <span class="op">*</span></span>
+<span>    <span class="va">geks</span><span class="op">[</span><span class="fl">2</span>, <span class="fl">3</span><span class="op">]</span> <span class="op">*</span> <span class="va">geks</span><span class="op">[</span><span class="fl">8</span>, <span class="fl">3</span><span class="op">]</span> <span class="op">*</span></span>
+<span>    <span class="va">geks</span><span class="op">[</span><span class="fl">3</span>, <span class="fl">3</span><span class="op">]</span> <span class="op">*</span> <span class="va">geks</span><span class="op">[</span><span class="fl">12</span>, <span class="fl">3</span><span class="op">]</span> <span class="op">*</span></span>
+<span>    <span class="va">geks</span><span class="op">[</span><span class="fl">4</span>, <span class="fl">3</span><span class="op">]</span> <span class="op">*</span> <span class="va">geks</span><span class="op">[</span><span class="fl">16</span>, <span class="fl">3</span><span class="op">]</span><span class="op">)</span><span class="op">^</span><span class="op">(</span><span class="fl">1</span> <span class="op">/</span> <span class="fl">4</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   geks_index</span></span>
+<span><span class="co">#&gt; 1       1.51</span></span></code></pre></div>
+</div>
+<p>To test whether in the price microdata, price quotes are missing non-randomly, the gap pattern coefficient can be computed for the three items Goods, Services, and Housing for the four units, A, B, C, and D. Variable <code>price_level</code> is computed via the CPD.</p>
+<p>The gap pattern coefficient and test for a complete price matrix returns a coefficient of <span class="math inline">\(G = 0\)</span>, and the gap pattern test fails to reject <span class="math inline">\(H_0\)</span>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Take complete price quotes</span></span>
+<span><span class="va">complete_gpt</span> <span class="op">&lt;-</span> <span class="va">complete_prices</span> <span class="op">|&gt;</span></span>
+<span>  <span class="co"># Calculate price levels based on CPD</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="fu"><a href="../reference/estim_cpd.html">estim_cpd</a></span><span class="op">(</span><span class="va">complete_prices</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html" class="external-link">rename</a></span><span class="op">(</span><span class="st">"price_level"</span> <span class="op">=</span> <span class="va">sPPP</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Variable `region` encoded to factor.</span></span>
+<span><span class="co">#&gt; Variable `product` encoded to factor.</span></span>
+<span><span class="co">#&gt; Joining with `by = join_by(region)`</span></span>
+<span></span>
+<span><span class="co"># Gap Pattern Coefficient</span></span>
+<span><span class="fu"><a href="../reference/valid_gpc.html">valid_gpc</a></span><span class="op">(</span><span class="va">complete_gpt</span>,</span>
+<span>  item <span class="op">=</span> <span class="st">"product"</span>,</span>
+<span>  price <span class="op">=</span> <span class="st">"price"</span>,</span>
+<span>  price_level <span class="op">=</span> <span class="st">"price_level"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt; Joining with `by = join_by(product)`</span></span>
+<span><span class="co">#&gt; $`Sensitivity Index`</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 4</span></span>
+<span><span class="co">#&gt;   product  kendall_tau sd_price sensitivity_index</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;          &lt;dbl&gt;    &lt;dbl&gt;             &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Goods          0.236   0.0912            0.0215</span></span>
+<span><span class="co">#&gt; 2 Housing        1       0.433             0.433 </span></span>
+<span><span class="co">#&gt; 3 Services       0.913   0.103             0.0938</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $`Gap Pattern Coefficient`</span></span>
+<span><span class="co">#&gt; [1] 0</span></span>
+<span></span>
+<span><span class="co"># Gap Pattern Test</span></span>
+<span><span class="fu"><a href="../reference/valid_gpt.html">valid_gpt</a></span><span class="op">(</span><span class="va">complete_gpt</span>,</span>
+<span>  item <span class="op">=</span> <span class="st">"product"</span>,</span>
+<span>  price <span class="op">=</span> <span class="st">"price"</span>,</span>
+<span>  price_level <span class="op">=</span> <span class="st">"price_level"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt; $`Gap Pattern Coefficient`</span></span>
+<span><span class="co">#&gt; [1] 0</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $`Gap Pattern Coefficient p-value`</span></span>
+<span><span class="co">#&gt; [1] 0</span></span></code></pre></div>
+</div>
+<p>For non-randomly missing price matrix, both CPD and GEKS produce biased estimates.<a class="footnote-ref" role="doc-noteref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;See &lt;span class=&quot;citation&quot; data-cites=&quot;auergap&quot;&gt;Auer (&lt;a href=&quot;#ref-auergap&quot; role=&quot;doc-biblioref&quot;&gt;2026&lt;/a&gt;)&lt;/span&gt; for a more extensive discussion on the direction and magnitude of the various biases resulting from randomly and non-randomly missing data and index calculation methods.&lt;/p&gt;"><sup>2</sup></a></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Non-randomly missing price matrix</span></span>
+<span><span class="va">nrmissing_prices</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
+<span>  product <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Goods"</span>, <span class="st">"Services"</span>, <span class="st">"Housing"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">4</span><span class="op">)</span>,</span>
+<span>  region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span>,</span>
+<span>  price <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">6</span>, <span class="cn">NA</span>, <span class="fl">5</span>, <span class="fl">7</span>, <span class="fl">8</span>, <span class="fl">8</span>, <span class="fl">9</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">6</span>, <span class="fl">8</span><span class="op">)</span>,</span>
+<span>  weight <span class="op">=</span> <span class="fl">1</span> <span class="op">/</span> <span class="fl">3</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># CPD result (Table 1)</span></span>
+<span><span class="va">cpd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estim_cpd.html">estim_cpd</a></span><span class="op">(</span><span class="va">nrmissing_prices</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Variable `region` encoded to factor.</span></span>
+<span><span class="co">#&gt; Variable `product` encoded to factor.</span></span>
+<span><span class="va">cpd</span><span class="op">[</span><span class="fl">4</span>, <span class="fl">2</span><span class="op">]</span> <span class="op">/</span> <span class="va">cpd</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">]</span></span>
+<span><span class="co">#&gt;       sPPP</span></span>
+<span><span class="co">#&gt; 1 1.507895</span></span>
+<span></span>
+<span><span class="co"># GEKS result (Table 2, column "MNAR neg.")</span></span>
+<span><span class="va">geks</span> <span class="op">&lt;-</span> <span class="va">nrmissing_prices</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">product</span> <span class="op">!=</span> <span class="st">"Goods"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>weight <span class="op">=</span> <span class="fl">1</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/index_geks.html">index_geks</a></span><span class="op">(</span>, ppp_bh <span class="op">=</span> <span class="st">"price"</span>, exp_wght <span class="op">=</span> <span class="st">"weight"</span><span class="op">)</span></span>
+<span><span class="co">## P_AD</span></span>
+<span><span class="va">geks</span><span class="op">[</span><span class="fl">4</span>, <span class="op">]</span></span>
+<span><span class="co">#&gt; # A tibble: 1 × 3</span></span>
+<span><span class="co">#&gt;   base_region region geks_index</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;       &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 A           D            1.85</span></span></code></pre></div>
+</div>
+<p>The gap pattern coefficient in this case is <span class="math inline">\(G = -0.816\)</span>, and is statistically significant as indicated by the <code><a href="../reference/valid_gpt.html">valid_gpt()</a></code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Take complete price quotes</span></span>
+<span><span class="va">nrmissing_gpt</span> <span class="op">&lt;-</span> <span class="va">nrmissing_prices</span> <span class="op">|&gt;</span></span>
+<span>  <span class="co"># Calculate price levels based on CPD</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="fu"><a href="../reference/estim_cpd.html">estim_cpd</a></span><span class="op">(</span><span class="va">nrmissing_prices</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html" class="external-link">rename</a></span><span class="op">(</span><span class="st">"price_level"</span> <span class="op">=</span> <span class="va">sPPP</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Variable `region` encoded to factor.</span></span>
+<span><span class="co">#&gt; Variable `product` encoded to factor.</span></span>
+<span><span class="co">#&gt; Joining with `by = join_by(region)`</span></span>
+<span></span>
+<span><span class="co"># Run Gap Pattern Test</span></span>
+<span><span class="fu"><a href="../reference/valid_gpc.html">valid_gpc</a></span><span class="op">(</span><span class="va">nrmissing_gpt</span>,</span>
+<span>  item <span class="op">=</span> <span class="st">"product"</span>,</span>
+<span>  price <span class="op">=</span> <span class="st">"price"</span>,</span>
+<span>  price_level <span class="op">=</span> <span class="st">"price_level"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt; Joining with `by = join_by(product)`</span></span>
+<span><span class="co">#&gt; $`Sensitivity Index`</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 4</span></span>
+<span><span class="co">#&gt;   product  kendall_tau sd_price sensitivity_index</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;          &lt;dbl&gt;    &lt;dbl&gt;             &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Goods          0        0.105            0     </span></span>
+<span><span class="co">#&gt; 2 Housing        1        0.433            0.433 </span></span>
+<span><span class="co">#&gt; 3 Services       0.913    0.103            0.0938</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $`Gap Pattern Coefficient`</span></span>
+<span><span class="co">#&gt; # A tibble: 1 × 1</span></span>
+<span><span class="co">#&gt;   gap_pattern_coefficient</span></span>
+<span><span class="co">#&gt;                     &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1                  -0.816</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/valid_gpt.html">valid_gpt</a></span><span class="op">(</span><span class="va">nrmissing_gpt</span>,</span>
+<span>  item <span class="op">=</span> <span class="st">"product"</span>,</span>
+<span>  price <span class="op">=</span> <span class="st">"price"</span>,</span>
+<span>  price_level <span class="op">=</span> <span class="st">"price_level"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt; $`Gap Pattern Coefficient`</span></span>
+<span><span class="co">#&gt; [1] -0.8164966</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $`Gap Pattern Coefficient p-value`</span></span>
+<span><span class="co">#&gt; [1] 0.000999001</span></span></code></pre></div>
+</div>
 <hr></section><section class="section level2"><h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-worldbank2013" class="csl-entry" role="listitem">
-Bank, World. 2013. <em>Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP)</em>. World Bank. <a href="https://thedocs.worldbank.org/en/doc/927971487091799574-0050022017/original/ICPBookeBookFINAL.pdf" class="external-link">https://thedocs.worldbank.org/en/doc/927971487091799574-0050022017/original/ICPBookeBookFINAL.pdf</a>.
+<div id="ref-auergap" class="csl-entry" role="listitem">
+Auer, Ludwig von. 2026. <em>The <span>Gap</span> <span>Pattern</span> <span>Coefficient</span>: <span>Diagnosing</span> <span>Missing</span>-<span>Data</span> <span>Bias</span> in <span>Multilateral</span> <span>Price</span> <span>Level</span> <span>Measurement</span></em>. (Trier). <a href="https://www.uni-trier.de/fileadmin/fb4/prof/VWL/EWF/Research_Papers/2026-09.pdf" class="external-link">https://www.uni-trier.de/fileadmin/fb4/prof/VWL/EWF/Research_Papers/2026-09.pdf</a>.
 </div>
 <div id="ref-europeanunionEurostatOECDMethodologicalManual2024" class="csl-entry" role="listitem">
 European Union/OECD. 2024. <em>Eurostat-<span>OECD Methodological Manual</span> on <span>Purchasing Power Parities</span> (2023 Edition)</em>. OECD Publishing, Paris. <a href="https://doi.org/10.2785/384854" class="external-link">https://doi.org/10.2785/384854</a>.
@@ -4241,6 +4393,9 @@ Hill, Robert J. 2011. <em>Linking the <span>Regions</span> in the <span>Internat
 </div>
 <div id="ref-icp2021" class="csl-entry" role="listitem">
 ICP. 2021. <em>A Guide to the Compilation of Subnational Purchasing Power Parities (PPPs)</em>. <a href="https://thedocs.worldbank.org/en/doc/5064f2288436664bc8f9811c8a5b8c55-0050022021/original/Guide-Subnational-PPPs.pdf" class="external-link">https://thedocs.worldbank.org/en/doc/5064f2288436664bc8f9811c8a5b8c55-0050022021/original/Guide-Subnational-PPPs.pdf</a>.
+</div>
+<div id="ref-worldbank2013" class="csl-entry" role="listitem">
+World Bank. 2013. <em>Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP)</em>. <span>World Bank</span>. <a href="https://doi.org/10.1596/978-0-8213-9728-2" class="external-link">https://doi.org/10.1596/978-0-8213-9728-2</a>.
 </div>
 </div>
 </section><script id="quarto-html-after-body" type="application/javascript">

@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OECDsppps</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,16 +43,115 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/amannj/OECDsppps/blob/v0.0.0.9/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/amannj/OECDsppps/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.0.1" id="version-0001">Version <code>0.0.0.1</code>
-<a class="anchor" aria-label="anchor" href="#version-0001"></a></h2>
-<p>Initial validation</p>
+<h2 class="pkg-version" data-toc-text="0.0.0.9" id="version-0009">Version <code>0.0.0.9</code>
+<a class="anchor" aria-label="anchor" href="#version-0009"></a></h2>
+<p>Introducing the “Gap Pattern” tests (<a href="https://www.uni-trier.de/fileadmin/fb4/prof/VWL/EWF/Research_Papers/2026-09.pdf" class="external-link">Auer, 2026</a>).</p>
 <div class="section level4">
-<h4 id="additions-0-0-0-1">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-1"></a></h4>
-<ul><li>Validation vignette sections: <em>Intra-regional validation</em>, <em>Inter-regional validation</em> and <em>Validation of alternative data sources</em>
+<h4 id="additions-0-0-0-9">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-9"></a></h4>
+<ul><li>The “Gap Pattern Coefficient” and “Gap Pattern Test” (<a href="https://www.uni-trier.de/fileadmin/fb4/prof/VWL/EWF/Research_Papers/2026-09.pdf" class="external-link">Auer, 2026</a>) are implemented via the functions <code><a href="../reference/valid_gpc.html">valid_gpc()</a></code> and <code><a href="../reference/valid_gpt.html">valid_gpt()</a></code>, respectively; a detailed discussion of the testing suit is provided in <a href="https://amannj.github.io/OECDsppps/articles/Validation.html#sec-gappattern">Validation &gt;&gt; Gap Pattern Test</a>.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="bugs-and-other-fixes-0-0-0-9">Bugs and other fixes<a class="anchor" aria-label="anchor" href="#bugs-and-other-fixes-0-0-0-9"></a></h4>
+<ul><li><p>Options to set cutoffs in <code><a href="../reference/valid_pot.html">valid_pot()</a></code> (<a href="https://github.com/amannj/OECDsppps/issues/15" class="external-link">#15</a>), updated references (<a href="https://github.com/amannj/OECDsppps/issues/14" class="external-link">#14</a>), explanation on how to use <code><a href="https://dplyr.tidyverse.org/reference/group_map.html" class="external-link">group_modify()</a></code> with <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code> updated references (<a href="https://github.com/amannj/OECDsppps/issues/12" class="external-link">#12</a>)</p></li>
+<li><p>Improved documentation and vignette</p></li>
+</ul><hr></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.0.8" id="version-0008">Version <code>0.0.0.8</code>
+<a class="anchor" aria-label="anchor" href="#version-0008"></a></h2>
+<p>Big housekeeping: Streamline documentation, vignettes, simplify and harmonise function names and parameters, grammar, etc.</p>
+<div class="section level4">
+<h4 id="additions-0-0-0-8">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-8"></a></h4>
+<ul><li>Added numbers of observations to <code><a href="../reference/valid_est.html">valid_est()</a></code>
+</li>
+<li>Add sample data sets <code><a href="../reference/sampledata_prices.html">sampledata_prices()</a></code>, <code><a href="../reference/sampledata_weights.html">sampledata_weights()</a></code> and <code><a href="../reference/sampledata_multi_period.html">sampledata_multi_period()</a></code>
+</li>
+<li>Add lifecycle with experimental badge</li>
+<li>Improved error messages and warning/error message handling for <code><a href="../reference/estim_index_link.html">estim_index_link()</a></code> and index functions</li>
+<li>COICO 2018 - COICOP 1999 correspondence table <code><a href="../reference/correspondence_coicop18_coicop99.html">correspondence_coicop18_coicop99()</a></code> and ECOICOP 2016 - COICO 2018 correspondence table <code><a href="../reference/correspondence_ecoicop16_coicop18.html">correspondence_ecoicop16_coicop18()</a></code>
+</li>
+</ul></div>
+<div class="section level4">
+<h4 id="bug-fixes-0-0-0-8">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-0-0-8"></a></h4>
+<ul><li>Fix <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code> in <a href="https://github.com/amannj/OECDsppps/issues/8" class="external-link">#8</a>
+</li>
+</ul><hr></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.0.7" id="version-0007">Version <code>0.0.0.7</code>
+<a class="anchor" aria-label="anchor" href="#version-0007"></a></h2>
+<p>Complete estimation and validation pipelines and improve visualisation</p>
+<div class="section level4">
+<h4 id="additions-0-0-0-7">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-7"></a></h4>
+<ul><li>Add functions <code><a href="../reference/valid_outlier_plot.html">valid_outlier_plot()</a></code>, <code><a href="../reference/valid_dikhanov.html">valid_dikhanov()</a></code> and <code><a href="../reference/estim_index_link.html">estim_index_link()</a></code> to complete the validation and estimation pipelines</li>
+<li>Rename functions <code><a href="../reference/valid_ratio_ppp.html">valid_ratio_ppp()</a></code> and <code><a href="../reference/valid_ratio_xr.html">valid_ratio_xr()</a></code> and fix naming inconsistencies</li>
+<li>Update <a href="https://amannj.github.io/OECDsppps/articles/Implementation.html">implementation</a> to describe complete sPPPs production pipeline describing the use of <code><a href="../reference/estim_index_link.html">estim_index_link()</a></code>
+</li>
+<li>Improve visualisation of package vignette</li>
+</ul><hr></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.0.6" id="version-0006">Version <code>0.0.0.6</code>
+<a class="anchor" aria-label="anchor" href="#version-0006"></a></h2>
+<p>Add index calculation functions, description of using <code>OECDsppps</code> in Python and SAS, better implementation description</p>
+<div class="section level4">
+<h4 id="additions-0-0-0-6">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-6"></a></h4>
+<ul><li>Add functions <code><a href="../reference/index_laspeyres.html">index_laspeyres()</a></code>, <code><a href="../reference/index_paasche.html">index_paasche()</a></code>, <code><a href="../reference/index_fisher.html">index_fisher()</a></code> and <code><a href="../reference/index_geks.html">index_geks()</a></code> for estimating subnational PPPs using Laspeyres, Paasche, Fischer and Gini-Éltetö-Köves-Szulc (GEKS) price indices</li>
+<li>Add <a href="https://amannj.github.io/OECDsppps/articles/altSoftware.html">description</a> data on using <code>OECDsppps</code> in Python and SAS</li>
+<li>Update <a href="https://amannj.github.io/OECDsppps/articles/Implementation.html">implementation</a> vignette</li>
+</ul><hr></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.0.5" id="version-0005">Version <code>0.0.0.5</code>
+<a class="anchor" aria-label="anchor" href="#version-0005"></a></h2>
+<p>Validate household expenditure data and add Laspeyres, Paasche, Fisher and GEKS index calculation</p>
+<div class="section level4">
+<h4 id="additions-0-0-0-5">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-5"></a></h4>
+<ul><li>Add function to validate household expenditure data <code><a href="../reference/valid_est.html">valid_est()</a></code>
+</li>
+<li>Add a snippet of UK <a href="https://www.ons.gov.uk/economy/regionalaccounts/grossdisposablehouseholdincome/datasets/regionalhouseholdfinalconsumptionexpenditureinternationalterritoriallevel1countriesandregionsandinternationalterritoriallevel2subregions" class="external-link">Regional household final consumption expenditure</a> data</li>
+</ul><hr></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.0.4" id="version-0004">Version <code>0.0.0.4</code>
+<a class="anchor" aria-label="anchor" href="#version-0004"></a></h2>
+<p>CPD regression update, checks for basic-heading CPD regression outputs and household expenditure weights, add OECD Territorial correspondence table and various bug fixes</p>
+<div class="section level4">
+<h4 id="additions-0-0-0-4">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-4"></a></h4>
+<ul><li>OECD Territorial correspondence table <code>oecd_tl</code>
+</li>
+<li>Option to run <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code> with price-region pair duplicates in raw data using option <code>weights = 'raw'</code>
+</li>
+<li>Validation checks for CPD regression output and household expenditure weights</li>
+</ul></div>
+<div class="section level4">
+<h4 id="bug-fixes-0-0-0-4">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-0-0-4"></a></h4>
+<ul><li>Fixed names in <code>ecoicop16_names</code>
+</li>
+<li>Fixed bugs in <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code> and <code>valid_PPPratio()</code>
+</li>
+</ul><hr></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.0.3" id="version-0003">Version <code>0.0.0.3</code>
+<a class="anchor" aria-label="anchor" href="#version-0003"></a></h2>
+<p>Completing estimation procedure for basic headings</p>
+<div class="section level4">
+<h4 id="additions-0-0-0-3">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-3"></a></h4>
+<ul><li>Add COICOP reference classification table <code>ecoicop16_names</code>
+</li>
+<li>Add option to output residuals for CPD regression <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code>
+</li>
+<li>Describe workflow to derive initial CPD regression results at basic-heading level in <a href="https://amannj.github.io/OECDsppps/articles/Implementation.html">vignettes/Implementation</a>
+</li>
+</ul></div>
+<div class="section level4">
+<h4 id="bug-fixes-0-0-0-3">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-0-0-3"></a></h4>
+<ul><li>Fixed bug(s) in <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code>
 </li>
 </ul><hr></div>
 </div>
@@ -77,97 +176,12 @@
 </ul><hr></div>
 </div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.0.3" id="version-0003">Version <code>0.0.0.3</code>
-<a class="anchor" aria-label="anchor" href="#version-0003"></a></h2>
-<p>Completing estimation procedure for basic headings</p>
+<h2 class="pkg-version" data-toc-text="0.0.0.1" id="version-0001">Version <code>0.0.0.1</code>
+<a class="anchor" aria-label="anchor" href="#version-0001"></a></h2>
+<p>Initial validation</p>
 <div class="section level4">
-<h4 id="additions-0-0-0-3">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-3"></a></h4>
-<ul><li>Add COICOP reference classification table <code>ecoicop16_names</code>
-</li>
-<li>Add option to output residuals for CPD regression <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code>
-</li>
-<li>Describe workflow to derive initial CPD regression results at basic-heading level in <a href="https://amannj.github.io/OECDsppps/articles/Implementation.html">vignettes/Implementation</a>
-</li>
-</ul></div>
-<div class="section level4">
-<h4 id="bug-fixes-0-0-0-3">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-0-0-3"></a></h4>
-<ul><li>Fixed bug(s) in <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code>
-</li>
-</ul><hr></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.0.4" id="version-0004">Version <code>0.0.0.4</code>
-<a class="anchor" aria-label="anchor" href="#version-0004"></a></h2>
-<p>CPD regression update, checks for basic-heading CPD regression outputs and household expenditure weights, add OECD Territorial correspondence table and various bug fixes</p>
-<div class="section level4">
-<h4 id="additions-0-0-0-4">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-4"></a></h4>
-<ul><li>OECD Territorial correspondence table <code>oecd_tl</code>
-</li>
-<li>Option to run <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code> with price-region pair duplicates in raw data using option <code>weights = 'raw'</code>
-</li>
-<li>Validation checks for CPD regression output and household expenditure weights</li>
-</ul></div>
-<div class="section level4">
-<h4 id="bug-fixes-0-0-0-4">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-0-0-4"></a></h4>
-<ul><li>Fixed names in <code>ecoicop16_names</code>
-</li>
-<li>Fixed bugs in <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code> and <code>valid_PPPratio()</code>
-</li>
-</ul><hr></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.0.5" id="version-0005">Version <code>0.0.0.5</code>
-<a class="anchor" aria-label="anchor" href="#version-0005"></a></h2>
-<p>Validate household expenditure data and add Laspeyres, Paasche, Fisher and GEKS index calculation</p>
-<div class="section level4">
-<h4 id="additions-0-0-0-5">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-5"></a></h4>
-<ul><li>Add function to validate household expenditure data <code><a href="../reference/valid_est.html">valid_est()</a></code>
-</li>
-<li>Add a snippet of UK <a href="https://www.ons.gov.uk/economy/regionalaccounts/grossdisposablehouseholdincome/datasets/regionalhouseholdfinalconsumptionexpenditureinternationalterritoriallevel1countriesandregionsandinternationalterritoriallevel2subregions" class="external-link">Regional household final consumption expenditure</a> data</li>
-</ul><hr></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.0.6" id="version-0006">Version <code>0.0.0.6</code>
-<a class="anchor" aria-label="anchor" href="#version-0006"></a></h2>
-<p>Add index calculation functions, description of using <code>OECDsppps</code> in Python and SAS, better implementation description</p>
-<div class="section level4">
-<h4 id="additions-0-0-0-6">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-6"></a></h4>
-<ul><li>Add functions <code><a href="../reference/index_laspeyres.html">index_laspeyres()</a></code>, <code><a href="../reference/index_paasche.html">index_paasche()</a></code>, <code><a href="../reference/index_fisher.html">index_fisher()</a></code> and <code><a href="../reference/index_geks.html">index_geks()</a></code> for estimating subnational PPPs using Laspeyres, Paasche, Fischer and Gini-Éltetö-Köves-Szulc (GEKS) price indices</li>
-<li>Add <a href="https://amannj.github.io/OECDsppps/articles/altSoftware.html">description</a> data on using <code>OECDsppps</code> in Python and SAS</li>
-<li>Update <a href="https://amannj.github.io/OECDsppps/articles/Implementation.html">implementation</a> vignette</li>
-</ul><hr></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.0.7" id="version-0007">Version <code>0.0.0.7</code>
-<a class="anchor" aria-label="anchor" href="#version-0007"></a></h2>
-<p>Complete estimation and validation pipelines and improve visualisation</p>
-<div class="section level4">
-<h4 id="additions-0-0-0-7">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-7"></a></h4>
-<ul><li>Add functions <code><a href="../reference/valid_outlier_plot.html">valid_outlier_plot()</a></code>, <code><a href="../reference/valid_dikhanov.html">valid_dikhanov()</a></code> and <code><a href="../reference/estim_index_link.html">estim_index_link()</a></code> to complete the validation and estimation pipelines</li>
-<li>Rename functions <code><a href="../reference/valid_ratio_ppp.html">valid_ratio_ppp()</a></code> and <code><a href="../reference/valid_ratio_xr.html">valid_ratio_xr()</a></code> and fix naming inconsistencies</li>
-<li>Update <a href="https://amannj.github.io/OECDsppps/articles/Implementation.html">implementation</a> to describe complete sPPPs production pipeline describing the use of <code><a href="../reference/estim_index_link.html">estim_index_link()</a></code>
-</li>
-<li>Improve visualisation of package vignette</li>
-</ul><hr></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.0.8" id="version-0008">Version <code>0.0.0.8</code>
-<a class="anchor" aria-label="anchor" href="#version-0008"></a></h2>
-<p>Big housekeeping: Streamline documentation, vignettes, simplify and harmonise function names and parameters, grammar, etc.</p>
-<div class="section level4">
-<h4 id="additions-0-0-0-8">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-8"></a></h4>
-<ul><li>Added numbers of observations to <code><a href="../reference/valid_est.html">valid_est()</a></code>
-</li>
-<li>Add sample data sets <code><a href="../reference/sampledata_prices.html">sampledata_prices()</a></code>, <code><a href="../reference/sampledata_weights.html">sampledata_weights()</a></code> and <code><a href="../reference/sampledata_multi_period.html">sampledata_multi_period()</a></code>
-</li>
-<li>Add lifecycle with experimental badge</li>
-<li>Improved error messages and warning/error message handling for <code><a href="../reference/estim_index_link.html">estim_index_link()</a></code> and index functions</li>
-<li>COICO 2018 - COICOP 1999 correspondence table <code><a href="../reference/correspondence_coicop18_coicop99.html">correspondence_coicop18_coicop99()</a></code> and ECOICOP 2016 - COICO 2018 correspondence table <code><a href="../reference/correspondence_ecoicop16_coicop18.html">correspondence_ecoicop16_coicop18()</a></code>
-</li>
-</ul></div>
-<div class="section level4">
-<h4 id="bug-fixes-0-0-0-8">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-0-0-8"></a></h4>
-<ul><li>Fix <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code> in <a href="https://github.com/amannj/OECDsppps/issues/8" class="external-link">#8</a>
+<h4 id="additions-0-0-0-1">Additions<a class="anchor" aria-label="anchor" href="#additions-0-0-0-1"></a></h4>
+<ul><li>Validation vignette sections: <em>Intra-regional validation</em>, <em>Inter-regional validation</em> and <em>Validation of alternative data sources</em>
 </li>
 </ul></div>
 </div>

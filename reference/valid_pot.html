@@ -17,7 +17,7 @@ quotes that do not pass the two tests are flagged in columns
 Ratio-to-average price test FLAG and T-value test FLAG, respectively.
 The item-level price quotes should be based on the
 reference quantity price;
-see Details and worldbankMeasuringRealSize2013)
+see Details and worldbank2013)
 ,
 Table 9.1a. for more information."><meta property="og:description" content="MathJax = {output: {font: &quot;mathjax-newcm&quot;, fontPath: &quot;../../mathjaxr/doc/mathjax/font&quot;,}};
 
@@ -31,7 +31,7 @@ quotes that do not pass the two tests are flagged in columns
 Ratio-to-average price test FLAG and T-value test FLAG, respectively.
 The item-level price quotes should be based on the
 reference quantity price;
-see Details and worldbankMeasuringRealSize2013)
+see Details and worldbank2013)
 ,
 Table 9.1a. for more information."><meta property="og:image" content="https://amannj.github.io/OECDsppps/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -41,7 +41,7 @@ Table 9.1a. for more information."><meta property="og:image" content="https://am
 
     <a class="navbar-brand me-2" href="../index.html">OECDsppps</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,7 +71,7 @@ Table 9.1a. for more information."><meta property="og:image" content="https://am
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>The "Price Observation Table"</h1>
-      <small class="dont-index">Source: <a href="https://github.com/amannj/OECDsppps/blob/v0.0.0.9/R/valid.R" class="external-link"><code>R/valid.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/amannj/OECDsppps/blob/master/R/valid.R" class="external-link"><code>R/valid.R</code></a></small>
       <div class="d-none name"><code>valid_pot.Rd</code></div>
     </div>
 
@@ -86,14 +86,19 @@ quotes that do not pass the two tests are flagged in columns
 <code>Ratio-to-average price test FLAG</code> and <code>T-value test FLAG</code>, respectively.
 The item-level price quotes should be based on the
 <strong>reference quantity price</strong>;
-see <em>Details</em> and worldbankMeasuringRealSize2013)
+see <em>Details</em> and worldbank2013)
 ,
 Table 9.1a. for more information.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">valid_pot</span><span class="op">(</span><span class="va">data</span>, price_quote <span class="op">=</span> <span class="st">"Reference quantity price"</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">valid_pot</span><span class="op">(</span></span>
+<span>  <span class="va">data</span>,</span>
+<span>  price_quote <span class="op">=</span> <span class="st">"Reference quantity price"</span>,</span>
+<span>  t_value <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  rta <span class="op">=</span> <span class="fl">0.5</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -109,6 +114,14 @@ individual item-level price quotes.</p></dd>
 <dd><p>Column containing the individual item-level price quotes,
 which should be based on the
 "reference quantity price"; see <em>Details</em> for more information.</p></dd>
+
+
+<dt id="arg-t-value">t_value<a class="anchor" aria-label="anchor" href="#arg-t-value"></a></dt>
+<dd><p>Critical value of T-value test; default is 2.</p></dd>
+
+
+<dt id="arg-rta">rta<a class="anchor" aria-label="anchor" href="#arg-rta"></a></dt>
+<dd><p>Critical value of ratio-to-average test; default is 0.5.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -140,10 +153,11 @@ OECD Publishing, Paris.
 “A Guide to the Compilation of Subnational Purchasing Power Parities (PPPs).”
 International Comparison Program.
 <a href="https://thedocs.worldbank.org/en/doc/5064f2288436664bc8f9811c8a5b8c55-0050022021/original/Guide-Subnational-PPPs.pdf" class="external-link">https://thedocs.worldbank.org/en/doc/5064f2288436664bc8f9811c8a5b8c55-0050022021/original/Guide-Subnational-PPPs.pdf</a>.<br><br> World Bank (2013).
-<em>Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program — ICP</em>.
-World Bank.
+<em>Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP)</em>.
+World Bank, Washington DC.
 <a href="https://doi.org/10.1596/978-0-8213-9728-2" class="external-link">doi:10.1596/978-0-8213-9728-2</a>
-.</p>
+.
+<a href="https://thedocs.worldbank.org/en/doc/927971487091799574-0050022017/original/ICPBookeBookFINAL.pdf" class="external-link">https://thedocs.worldbank.org/en/doc/927971487091799574-0050022017/original/ICPBookeBookFINAL.pdf</a>.</p>
     </div>
 
     <div class="section level2">

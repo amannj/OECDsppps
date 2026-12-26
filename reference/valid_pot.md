@@ -7,13 +7,18 @@ see World Bank (2013), ICP (2021) and European Union/OECD et al. (2024)
 . All item-level price quotes that do not pass the two tests are flagged
 in columns `Ratio-to-average price test FLAG` and `T-value test FLAG`,
 respectively. The item-level price quotes should be based on the
-**reference quantity price**; see *Details* and
-worldbankMeasuringRealSize2013) , Table 9.1a. for more information.
+**reference quantity price**; see *Details* and worldbank2013) , Table
+9.1a. for more information.
 
 ## Usage
 
 ``` r
-valid_pot(data, price_quote = "Reference quantity price")
+valid_pot(
+  data,
+  price_quote = "Reference quantity price",
+  t_value = 2,
+  rta = 0.5
+)
 ```
 
 ## Arguments
@@ -28,6 +33,14 @@ valid_pot(data, price_quote = "Reference quantity price")
   Column containing the individual item-level price quotes, which should
   be based on the "reference quantity price"; see *Details* for more
   information.
+
+- t_value:
+
+  Critical value of T-value test; default is 2.
+
+- rta:
+
+  Critical value of ratio-to-average test; default is 0.5.
 
 ## Details
 
@@ -66,9 +79,10 @@ Parities (PPPs).” International Comparison Program.
   
 World Bank (2013). *Measuring the Real Size of the World Economy: The
 Framework, Methodology, and Results of the International Comparison
-Program — ICP*. World Bank.
+Program (ICP)*. World Bank, Washington DC.
 [doi:10.1596/978-0-8213-9728-2](https://doi.org/10.1596/978-0-8213-9728-2)
 .
+<https://thedocs.worldbank.org/en/doc/927971487091799574-0050022017/original/ICPBookeBookFINAL.pdf>.
 
 ## Examples
 

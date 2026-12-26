@@ -19,6 +19,7 @@
 <url><loc>https://amannj.github.io/OECDsppps/reference/index.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/reference/index_fisher.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/reference/index_geks.html</loc></url>
+<url><loc>https://amannj.github.io/OECDsppps/reference/index_geks_jevons.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/reference/index_laspeyres.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/reference/index_paasche.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/reference/oecd_tl.html</loc></url>
@@ -31,6 +32,8 @@
 <url><loc>https://amannj.github.io/OECDsppps/reference/valid_apt.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/reference/valid_dikhanov.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/reference/valid_est.html</loc></url>
+<url><loc>https://amannj.github.io/OECDsppps/reference/valid_gpc.html</loc></url>
+<url><loc>https://amannj.github.io/OECDsppps/reference/valid_gpt.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/reference/valid_outlier_plot.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/reference/valid_pls.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/reference/valid_pot.html</loc></url>

@@ -88,9 +88,10 @@ Parities (PPPs).” International Comparison Program.
   
 World Bank (2013). *Measuring the Real Size of the World Economy: The
 Framework, Methodology, and Results of the International Comparison
-Program — ICP*. World Bank.
+Program (ICP)*. World Bank, Washington DC.
 [doi:10.1596/978-0-8213-9728-2](https://doi.org/10.1596/978-0-8213-9728-2)
 .
+<https://thedocs.worldbank.org/en/doc/927971487091799574-0050022017/original/ICPBookeBookFINAL.pdf>.
 
 ## Examples
 

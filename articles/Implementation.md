@@ -14,7 +14,7 @@ describing the data, processing, validation, aggregation and estimation
 of the multiple data sources for the purpose of constructing subnational
 PPPs in the testing countries. Data processing, validation, aggregation,
 and estimation follow the international recommendations whenever
-applicable ([Bank 2013](#ref-worldbank2013); [European Union/OECD
+applicable ([World Bank 2013](#ref-worldbank2013); [European Union/OECD
 2024](#ref-europeanunionEurostatOECDMethodologicalManual2024); [ICP
 2021](#ref-icp2021)).
 
@@ -32,7 +32,7 @@ procedure ([Figure 1](#fig-aggregation)):
     aggregation with CPD is recommended by the ICP ([ICP
     2021](#ref-icp2021)) as it is better-suited to handling missing
     price observations in the underlying price microdata than GEKS
-    ([Auer, Ludwig von 2026](#ref-auer_von_gap_2026)).[^2]
+    ([Auer 2026](#ref-auergap)).[^2]
 
 2.  Aggregation of BH-level parities into higher-level indices using the
     Gini-Éltetö-Köves-Szulc (GEKS) method, a multilateral index
@@ -73,7 +73,7 @@ calculation of the subnational price indices.
 | Steps | Counterpart | `OECDsppps` integration |
 |----|----|----|
 | **1** Raw data processing | OECD or country | \- |
-| **2** Raw data validation | OECD or country | [`valid_pot()`](https://amannj.github.io/OECDsppps/reference/valid_pot.md), [`valid_apt()`](https://amannj.github.io/OECDsppps/reference/valid_apt.md), [`valid_ratio_xr()`](https://amannj.github.io/OECDsppps/reference/valid_ratio_xr.md), [`valid_ratio_ppp()`](https://amannj.github.io/OECDsppps/reference/valid_ratio_ppp.md), [`valid_est()`](https://amannj.github.io/OECDsppps/reference/valid_est.md) |
+| **2** Raw data validation | OECD or country | [`valid_pot()`](https://amannj.github.io/OECDsppps/reference/valid_pot.md), [`valid_apt()`](https://amannj.github.io/OECDsppps/reference/valid_apt.md), [`valid_ratio_xr()`](https://amannj.github.io/OECDsppps/reference/valid_ratio_xr.md), [`valid_ratio_ppp()`](https://amannj.github.io/OECDsppps/reference/valid_ratio_ppp.md), [`valid_est()`](https://amannj.github.io/OECDsppps/reference/valid_est.md), [`valid_gpc()`](https://amannj.github.io/OECDsppps/reference/valid_gpc.md), [`valid_gpt()`](https://amannj.github.io/OECDsppps/reference/valid_gpt.md) |
 | **3** Estimation at basic-heading level | OECD or country | [`estim_cpd()`](https://amannj.github.io/OECDsppps/reference/estim_cpd.md), [`estim_index_link()`](https://amannj.github.io/OECDsppps/reference/estim_index_link.md) |
 | **4** Validation of estimation at basic-heading level | OECD or country | [`valid_dikhanov()`](https://amannj.github.io/OECDsppps/reference/valid_dikhanov.md), [`valid_outlier_plot()`](https://amannj.github.io/OECDsppps/reference/valid_outlier_plot.md) |
 | **5** Estimation beyond the basic-heading level | OECD | [`index_laspeyres()`](https://amannj.github.io/OECDsppps/reference/index_laspeyres.md), [`index_paasche()`](https://amannj.github.io/OECDsppps/reference/index_paasche.md), [`index_fisher()`](https://amannj.github.io/OECDsppps/reference/index_fisher.md), [`index_geks()`](https://amannj.github.io/OECDsppps/reference/index_geks.md) |
@@ -124,24 +124,35 @@ statistics at various levels of aggregation, from the initial item-level
 price quotes to the basic-heading level and upwards, as well as
 comparing household expenditure weights across regions.
 
-Validation begins with analysing item-level prices within regions and
-involves outlier detection of single price quotes and average price
-aggregates. The two validation steps taken at this stage are described
-in the [Validation
+The **first step of the raw data validation** is to assess the
+completeness of the underlying item-level price microdata, as
+systematically missing price quotes may bias the estimation of
+subnational PPPs.[^3]
+
+Functions used at this stage are:
+[`valid_gpc()`](https://amannj.github.io/OECDsppps/reference/valid_gpc.md)
+and `valid_cpt()`, and are described in are described in more detail in
+the [Validation
+vignette](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-gappattern).
+
+The **second step of the raw data validation** covers the analysis of
+item-level prices within regions and involves outlier detection of
+single price quotes and average price aggregates. The two validation
+steps taken at this stage are described in the [Validation
 vignette](https://amannj.github.io/OECDsppps/articles/Validation.html):
 
-1.  [Intra-regional
-    validation](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-intraregional)
-    analyses individual and aggregate price quotes within the same
-    region and across regions of the same country.
-2.  [Inter-regional
-    validation](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-interregional)
-    performs prices validation across all regions and countries,
-    ensuring that average prices are based on comparable products in
-    regions across countries and that products have been accurately
-    priced.
+- [Intra-regional
+  validation](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-intraregional)
+  analyses individual and aggregate price quotes within the same region
+  and across regions of the same country.
+- [Inter-regional
+  validation](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-interregional)
+  performs prices validation across all regions and countries, ensuring
+  that average prices are based on comparable products in regions across
+  countries and that products have been accurately priced.
 
-The raw data [validation of alternative data
+In case alternative data sources are used, the correspondig raw data
+[validation of alternative data
 sources](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-alternative)
 is also carried out at this stage.
 
@@ -150,7 +161,9 @@ Functions used at this stage are:
 [`valid_apt()`](https://amannj.github.io/OECDsppps/reference/valid_apt.md),
 [`valid_ratio_xr()`](https://amannj.github.io/OECDsppps/reference/valid_ratio_xr.md),
 [`valid_ratio_ppp()`](https://amannj.github.io/OECDsppps/reference/valid_ratio_ppp.md),
-[`valid_est()`](https://amannj.github.io/OECDsppps/reference/valid_est.md).
+[`valid_est()`](https://amannj.github.io/OECDsppps/reference/valid_est.md),
+and are described in are described in more detail in the [Validation
+vignette](https://amannj.github.io/OECDsppps/articles/Validation.html).
 
 ## 3 Estimation at basic-heading level
 
@@ -211,7 +224,7 @@ basic-heading level corresponding to the 4-digit COICOP classes) and
 identifies missing CPD-price-household-weight pairs. It also provides
 the option to fill in missing basic-heading PPPs with a value given by
 the user, thereby producing a complete CPD-price-household-weight
-matrix, which is needed for the second GEKS aggregation step.[^3]
+matrix, which is needed for the second GEKS aggregation step.[^4]
 
 ### 5.2 Index calculations
 
@@ -257,11 +270,6 @@ Auer, Ludwig von. 2026. *The Gap Pattern Coefficient: Diagnosing
 Missing-Data Bias in Multilateral Price Level Measurement*. (Trier).
 <https://www.uni-trier.de/fileadmin/fb4/prof/VWL/EWF/Research_Papers/2026-09.pdf>.
 
-Bank, World. 2013. *Measuring the Real Size of the World Economy: The
-Framework, Methodology, and Results of the International Comparison
-Program (ICP)*. World Bank.
-<https://thedocs.worldbank.org/en/doc/927971487091799574-0050022017/original/ICPBookeBookFINAL.pdf>.
-
 European Union/OECD. 2024. *Eurostat-OECD Methodological Manual on
 Purchasing Power Parities (2023 Edition)*. OECD Publishing, Paris.
 <https://doi.org/10.2785/384854>.
@@ -286,6 +294,10 @@ Price Differentials: Evidence from Micro-Price Data.” *Spatial Economic
 Analysis* 15 (4): 413–40.
 <https://doi.org/10.1080/17421772.2020.1729998>.
 
+World Bank. 2013. *Measuring the Real Size of the World Economy: The
+Framework, Methodology, and Results of the International Comparison
+Program (ICP)*. World Bank. <https://doi.org/10.1596/978-0-8213-9728-2>.
+
 [^1]: See section
     [Validation](https://amannj.github.io/OECDsppps/articles/Validation.html)
     of this package.
@@ -297,10 +309,19 @@ Analysis* 15 (4): 413–40.
     price-level estimates are intrinsically more sensitive to missing
     observations than those obtained through CPD and therefore
     diagnostic tools for assessing data completeness are especially
-    valuable for GEKS-based price-level estimates ([Auer, Ludwig von
-    2026](#ref-auer_von_gap_2026)).
+    valuable for GEKS-based price-level estimates ([Auer
+    2026](#ref-auergap)).
 
-[^3]: Function
+[^3]: This assessment is particularly important when deriving PPPs from
+    existing price microdata, where products are not necessarily
+    observed in every region, rather than from dedicated PPP surveys
+    based on a predefined list of comparable items. In particular, GEKS
+    estimates are inherently more sensitive to missing observations than
+    CPD estimates, making diagnostic tools for assessing data
+    completeness especially valuable when applying the GEKS methodology
+    ([Auer 2026](#ref-auergap)).
+
+[^4]: Function
     [`estim_index_link()`](https://amannj.github.io/OECDsppps/reference/estim_index_link.md)
     only provides an option to impute missing CPD price estimates for
     existing household weights. The alternative scenario, where CPD

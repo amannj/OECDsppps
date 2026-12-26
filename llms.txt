@@ -65,6 +65,10 @@ Functions for validating data and price estimates and indices
   : The "PPP-ratio Tables"
 - [`valid_ratio_xr()`](https://amannj.github.io/OECDsppps/reference/valid_ratio_xr.md)
   : The "XR-ratio Tables"
+- [`valid_gpc()`](https://amannj.github.io/OECDsppps/reference/valid_gpc.md)
+  : Gap Pattern Coefficient
+- [`valid_gpt()`](https://amannj.github.io/OECDsppps/reference/valid_gpt.md)
+  : Gap Pattern Test
 
 ## Estimation at basic-heading level
 
@@ -84,6 +88,8 @@ Gini-Éltetö-Köves-Szulc (GEKS) method
   : The Fisher price index
 - [`index_geks()`](https://amannj.github.io/OECDsppps/reference/index_geks.md)
   : The Gini-Éltetö-Köves-Szulc (GEKS) price index
+- [`index_geks_jevons()`](https://amannj.github.io/OECDsppps/reference/index_geks_jevons.md)
+  : The GEKS-Jevons index
 - [`index_laspeyres()`](https://amannj.github.io/OECDsppps/reference/index_laspeyres.md)
   : The Laspeyres price index
 - [`index_paasche()`](https://amannj.github.io/OECDsppps/reference/index_paasche.md)

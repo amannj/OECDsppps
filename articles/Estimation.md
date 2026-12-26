@@ -21,7 +21,7 @@ item-level prices that are progressively aggregated to higher levels. In
 addition to aggregate subnational price indices, sub-indices, for
 example, at the COICOP division level, can highlight more granular
 regional price level differences. This process aligns with current
-recommendations; see ICP ([2021](#ref-icp2021)), Bank
+recommendations; see ICP ([2021](#ref-icp2021)), World Bank
 ([2013](#ref-worldbank2013)) and European Union/OECD
 ([2024](#ref-europeanunionEurostatOECDMethodologicalManual2024)) for
 more information.
@@ -61,7 +61,7 @@ method, and further aggregation beyond the basic-heading level is
 carried out using GEKS. Basic-heading aggregation with CPD is
 recommended by the ICP ([ICP 2021](#ref-icp2021)) as it is better-suited
 to handling missing price observations in the underlying price microdata
-than GEKS ([Auer, Ludwig von 2026](#ref-auer_von_gap_2026)).[^1]
+than GEKS ([**auer_von_gap_2026?**](#ref-auer_von_gap_2026)).[^1]
 
 In contrast, the **Eurostat-OECD (Jevons-GEKS)** method employed at the
 national level imposes more stringent data requirements. Such
@@ -74,7 +74,7 @@ Union/OECD
 The estimation procedure in this vignette follows the CPD-GEKS approach
 and highlights its similarities and differences with the Jevons-GEKS
 approach whenever instructive. For a more comprehensive discussion on
-price indices see Bank ([2013](#ref-worldbank2013)) and European
+price indices see World Bank ([2013](#ref-worldbank2013)) and European
 Union/OECD
 ([2024](#ref-europeanunionEurostatOECDMethodologicalManual2024)).
 
@@ -579,7 +579,7 @@ and
 The Gini-Éltetö-Köves-Szulc index (GEKS) method is recommended for
 aggregating above the basic-heading levels for international and
 interregional comparisons, as it satisfies the necessary properties for
-multilateral comparisons; see ICP ([2021](#ref-icp2021)), Bank
+multilateral comparisons; see ICP ([2021](#ref-icp2021)), World Bank
 ([2013](#ref-worldbank2013)) and European Union/OECD
 ([2024](#ref-europeanunionEurostatOECDMethodologicalManual2024)) for
 more information.
@@ -975,6 +975,9 @@ then applying
 [`estim_cpd()`](https://amannj.github.io/OECDsppps/reference/estim_cpd.md)
 to each basic heading with
 [`group_modify()`](https://dplyr.tidyverse.org/reference/group_map.html).
+Use option `.keep = T` in
+[`group_modify()`](https://dplyr.tidyverse.org/reference/group_map.html)
+to keep the grouping variables.
 
 ``` r
 
@@ -987,7 +990,7 @@ sampledata_prices %>%
       price = "price",
       output = "sPPP"
     )
-  }) %>%
+  }) |>
   ungroup() %>%
   head() %>%
   gt() %>%
@@ -1333,15 +1336,6 @@ return_error(
 
 ## References
 
-Auer, Ludwig von. 2026. *The Gap Pattern Coefficient: Diagnosing
-Missing-Data Bias in Multilateral Price Level Measurement*. (Trier).
-<https://www.uni-trier.de/fileadmin/fb4/prof/VWL/EWF/Research_Papers/2026-09.pdf>.
-
-Bank, World. 2013. *Measuring the Real Size of the World Economy: The
-Framework, Methodology, and Results of the International Comparison
-Program (ICP)*. World Bank.
-<https://thedocs.worldbank.org/en/doc/927971487091799574-0050022017/original/ICPBookeBookFINAL.pdf>.
-
 Barrett, Tyson, Matt Dowle, Arun Srinivasan, et al. 2026. *Data.table:
 Extension of ‘Data.frame‘*. <https://r-datatable.com>.
 
@@ -1366,6 +1360,10 @@ Wickham, Hadley, Romain François, Lionel Henry, Kirill Müller, and Davis
 Vaughan. 2026. *Dplyr: A Grammar of Data Manipulation*.
 <https://doi.org/10.32614/CRAN.package.dplyr>.
 
+World Bank. 2013. *Measuring the Real Size of the World Economy: The
+Framework, Methodology, and Results of the International Comparison
+Program (ICP)*. World Bank. <https://doi.org/10.1596/978-0-8213-9728-2>.
+
 [^1]: This is particularly important when deriving PPPs from existing
     price microdata, where not all products are observed in every
     region, rather than from dedicated PPP surveys based on a
@@ -1373,8 +1371,8 @@ Vaughan. 2026. *Dplyr: A Grammar of Data Manipulation*.
     price-level estimates are intrinsically more sensitive to missing
     observations than those obtained through CPD and therefore
     diagnostic tools for assessing data completeness are especially
-    valuable for GEKS-based price-level estimates ([Auer, Ludwig von
-    2026](#ref-auer_von_gap_2026)).
+    valuable for GEKS-based price-level estimates
+    ([**auer_von_gap_2026?**](#ref-auer_von_gap_2026)).
 
 [^2]: Model [Equation 1](#eq-ppp1) is not identified and requires
     parametrisation before it can be estimated.
