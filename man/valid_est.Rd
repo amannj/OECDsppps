@@ -15,7 +15,7 @@ individual item-level expenditure shares.}
 \description{
 \loadmathjax
 \code{valid_est()} in  \pkg{OECDsppps} creates the "Expenditure Shares Table"
-\insertCite{@see @worldbankMeasuringRealSize2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+\insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
 The function calculates the:
 \itemize{
 \item \code{Nobs} - Number of data points by by group as specified by \code{group_by()}

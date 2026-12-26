@@ -27,7 +27,7 @@ which should be based on the
 All item-level price
 quotes that do not pass the two tests are flagged in columns
 \verb{Max-min ratio FLAG} and\verb{Coefficient of variation FLAG}, respectively;
-\insertCite{@see @worldbankMeasuringRealSize2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+\insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
 }
 }
 \details{

@@ -34,9 +34,33 @@ columns identifying item, price and price level}
 The gap pattern coefficient is an indicator of the relationship between item-level missingness and
 the sensitivity of item prices to overall price levels. A \verb{Gap Pattern Coefficient} of G = 0
 idicates the absence of a systematic relationship between price-level sensitivity
-and missingness in the observed dataset;  see
-\insertCite{auergap;textual}{OECDsppps},
-for more information.
+and missingness in the observed dataset.
+
+See \insertCite{auergap;textual}{OECDsppps} for more information.
+}
+\examples{
+
+suppressPackageStartupMessages(library(dplyr))
+suppressPackageStartupMessages(library(tibble))
+library(OECDsppps)
+complete_prices <- tibble(
+  product = rep(c("Goods", "Services", "Housing"), each = 4),
+  region = rep(c("A", "B", "C", "D"), 3),
+  price = c(5, 5, 6, 5, 7, 8, 8, 9, 3, 4, 6, 8),
+  weight = 1 / 3
+)
+# Take complete price quotes
+complete_gpt <- complete_prices |>
+  # Calculate price levels based on CPD
+  left_join(estim_cpd(complete_prices) |> rename("price_level" = sPPP))
+
+# Gap Pattern Coefficient
+valid_gpc(complete_gpt,
+  item = "product",
+  price = "price",
+  price_level = "price_level"
+)
+
 }
 \references{
 \insertAllCited{}

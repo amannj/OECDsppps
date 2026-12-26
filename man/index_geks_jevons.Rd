@@ -26,7 +26,7 @@ region, product, and prices.}
 \code{index_geks_jevons()} in \pkg{OECDsppps} calculates the matrix of GEKS-Jevons indices. It
 returns a data frame containing the base region, region, and the respective indices;
 see \emph{Details} and
-\insertCite{worldbankMeasuringRealSize2013;textual}{OECDsppps},
+\insertCite{worldbank2013;textual}{OECDsppps},
 for more information.
 }
 \details{

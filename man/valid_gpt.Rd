@@ -18,13 +18,13 @@ valid_gpt(
 \item{data}{Data frame, data table or tibble containing at least three
 columns identifying item, price and price level}
 
-\item{price}{column containing item-level price quotes}
+\item{price}{contains the item-level price quotes}
 
-\item{price_level}{column containing the price level}
+\item{price_level}{contains the estimated price level; typically the CPD estimates}
 
-\item{item}{item identifier}
+\item{item}{contains the item identifier; typically the product}
 
-\item{n_iteration}{number of permutation replicates (A)}
+\item{n_iteration}{number of permutation replicates (A); default is 1000}
 
 \item{sensitivity_weights}{optional weights to be used in the calculation of the sensitivity index}
 
@@ -43,13 +43,38 @@ whether the null hypothesis of G = 0 can be rejected or not;  see
 \insertCite{auergap;textual}{OECDsppps},
 for more information.
 
-The test calculates A permutation replicates (\mjseqn{G^(a)}) of the gap pattern coefficient (\mjseqn{G}) by permuting the
+The test calculates A permutation replicates (\mjseqn{G^{(a)}}) of the gap pattern coefficient (\mjseqn{G}) by permuting the
 observed missingness measure across items.The p-value of the test is then obtained as
 \mjdeqn{p = \frac{K+1}{A+1}}{p = \frac{K+1}{A+1}}
 where
-\mjdeqn{K = \sum_{a=1}^{A}1(\lvert G^(a)\rvert) \ge (\lvert G \rvert)}{K = \sum_{a=1}^{A}1(\lvert G^(a)\rvert) \ge (\lvert G \rvert)}
+\mjdeqn{K = \sum_{a=1}^{A}1(\lvert G^{(a)}\rvert) \ge (\lvert G \rvert)}{K = \sum_{a=1}^{A}1(\lvert G^{(a)}\rvert) \ge (\lvert G \rvert)}
 
 See \insertCite{auergap;textual}{OECDsppps} for more information.
+}
+\examples{
+
+suppressPackageStartupMessages(library(dplyr))
+suppressPackageStartupMessages(library(tibble))
+suppressPackageStartupMessages(library(purrr))
+library(OECDsppps)
+nrmissing_prices <- tibble(
+  product = rep(c("Goods", "Services", "Housing"), each = 4),
+  region = rep(c("A", "B", "C", "D"), 3),
+  price = c(5, 6, NA, 5, 7, 8, 8, 9, 3, 4, 6, 8),
+  weight = 1 / 3
+)
+# Take complete price quotes
+nrmissing_gpt <- nrmissing_prices |>
+  # Calculate price levels based on CPD
+  left_join(estim_cpd(nrmissing_prices) |> rename("price_level" = sPPP))
+
+# Gap Pattern Coefficient
+valid_gpt(nrmissing_gpt,
+  item = "product",
+  price = "price",
+  price_level = "price_level"
+)
+
 }
 \references{
 \insertAllCited{}

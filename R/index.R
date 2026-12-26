@@ -4,7 +4,7 @@
 #' `index_laspeyres()` in \pkg{OECDsppps} calculates the complete matrix of Laspeyres indices. It
 #' returns a data frame containing the base region, region, and the respective indices;
 #' see *Details* and
-#' \insertCite{worldbankMeasuringRealSize2013;textual}{OECDsppps},
+#' \insertCite{worldbank2013;textual}{OECDsppps},
 #' for more information.
 #'
 #' The Laspeyres index is a bilateral price index. For regions \mjseqn{j} and \mjseqn{k} it is obtained as
@@ -99,7 +99,7 @@ index_laspeyres <- function(data,
 #' `index_paasche()` in \pkg{OECDsppps} calculates the matrix of Paasche indices. It
 #' returns a data frame containing the base region, region, and the respective indices;
 #' see *Details* and
-#' \insertCite{worldbankMeasuringRealSize2013;textual}{OECDsppps},
+#' \insertCite{worldbank2013;textual}{OECDsppps},
 #' for more information.
 #'
 #' Paasche index for regions \mjseqn{j} and \mjseqn{k} is obtained as
@@ -208,7 +208,7 @@ index_paasche <- function(data,
 #' `index_fisher()` in \pkg{OECDsppps} calculates the matrix of Fisher indices. It
 #' returns a data frame containing the base region, region, and the respective indices;
 #' see *Details* and
-#' \insertCite{worldbankMeasuringRealSize2013;textual}{OECDsppps},
+#' \insertCite{worldbank2013;textual}{OECDsppps},
 #' for more information.
 #'
 #' The Fisher index for regions \mjseqn{j} and \mjseqn{k} is obtained as
@@ -308,7 +308,7 @@ index_fisher <- function(data,
 #' `index_gex()` in \pkg{OECDsppps} calculates the GEKS indices. It
 #' returns a data frame containing the base region, region, and the respective indices;
 #' see *Details* and
-#' \insertCite{worldbankMeasuringRealSize2013;textual}{OECDsppps},
+#' \insertCite{worldbank2013;textual}{OECDsppps},
 #' for more information.
 #'
 #' Subnational PPPs for region \mjseqn{k} with reference to region \mjseqn{j} are
@@ -408,7 +408,7 @@ index_geks <- function(data,
 #' `index_geks_jevons()` in \pkg{OECDsppps} calculates the matrix of GEKS-Jevons indices. It
 #' returns a data frame containing the base region, region, and the respective indices;
 #' see *Details* and
-#' \insertCite{worldbankMeasuringRealSize2013;textual}{OECDsppps},
+#' \insertCite{worldbank2013;textual}{OECDsppps},
 #' for more information.
 #'
 #' The function returns a data frame containing the following variables: 'base_region', 'region',

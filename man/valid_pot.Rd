@@ -4,7 +4,12 @@
 \alias{valid_pot}
 \title{The "Price Observation Table"}
 \usage{
-valid_pot(data, price_quote = "Reference quantity price")
+valid_pot(
+  data,
+  price_quote = "Reference quantity price",
+  t_value = 2,
+  rta = 0.5
+)
 }
 \arguments{
 \item{data}{Data frame or tibble containing at least one column with
@@ -13,19 +18,23 @@ individual item-level price quotes.}
 \item{price_quote}{Column containing the individual item-level price quotes,
 which should be based on the
 "reference quantity price"; see \emph{Details} for more information.}
+
+\item{t_value}{Critical value of T-value test; default is 2.}
+
+\item{rta}{Critical value of ratio-to-average test; default is 0.5.}
 }
 \description{
 \loadmathjax
 \code{valid_pot} creates the "Price Observation Table";
 by calculating two \emph{individual price outlier statistics} for the
 individual item-level price quotes,  the \emph{ratio-to-average price test} and the \emph{t-value test};
-\insertCite{@see @worldbankMeasuringRealSize2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+\insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
 All item-level price
 quotes that do not pass the two tests are flagged in columns
 \verb{Ratio-to-average price test FLAG} and \verb{T-value test FLAG}, respectively.
 The item-level price quotes should be based on the
 \strong{reference quantity price};
-see \emph{Details} and \insertCite{@worldbankMeasuringRealSize2013;textual}{OECDsppps},
+see \emph{Details} and \insertCite{@worldbank2013;textual}{OECDsppps},
 Table 9.1a. for more information.
 }
 \details{
