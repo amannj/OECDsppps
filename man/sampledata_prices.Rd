@@ -3,25 +3,29 @@
 \docType{data}
 \name{sampledata_prices}
 \alias{sampledata_prices}
-\title{Sample price quotes}
+\title{Sample Price Quotes}
 \format{
-A data frame with 124 rows and 4 columns containing the variables
-\itemize{
-\item "heading" (typically in reference to the COICOP or related classification),
-\item "region" (the subnational, spatial identifier),
-\item "product" (the generic product for which price quotes are surveyed), and
-\item "price" (the reported price quote).
+\subsection{\code{sampledata_prices}}{
+
+A data frame with 125 rows and 4 columns:
+
+\describe{
+\item{heading}{Basic heading, typically a code of COICOP or a related classification}
+\item{region}{Region}
+\item{product}{Generic product for which prices are surveyed}
+\item{price}{Price quote}
+}
 }
 }
 \source{
-See R package  \href{https://CRAN.R-project.org/package=pricelevels}{ pricelevels: Spatial Price Level Comparisons}
+R package \href{https://CRAN.R-project.org/package=pricelevels}{pricelevels: Spatial Price Level Comparisons}
 }
 \usage{
 sampledata_prices
 }
 \description{
-Sample price quotes for 5 regions, 5 product groups, and 5 generic products
-created using the \code{rdata()} function from the \pkg{pricelevels} package; see
+Synthetic price quotes for 5 regions, 5 product groups, and 5 generic products
+created with the function \code{rdata()} of the package \pkg{pricelevels}; see
 \insertCite{pricelevels;textual}{OECDsppps}.
 }
 \examples{

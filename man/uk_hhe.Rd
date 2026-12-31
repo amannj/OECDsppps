@@ -3,46 +3,48 @@
 \docType{data}
 \name{uk_hhe}
 \alias{uk_hhe}
-\title{UK Regional Household Final Consumption Expenditure data extract}
+\title{UK Regional Household Expenditure Shares}
 \format{
 \subsection{\code{uk_hhe}}{
 
-A data frame with 48 rows and 4 columns containing
-regional household final consumption expenditure shares for two products:
-\emph{White sliced loaf branded 750 grams} (COICOP 01.1.1.3) and
-\emph{carpenter hourly rate} (COICOP 04.3.2.5).
-
-Note that for both products, the UK regional household final consumption
-expenditures are available only at the \emph{class} or four-digit level of the
-COICOP classification, specifically \verb{01.1.1} and \verb{04.3.2}.
-
-More information on COICOP classification can be found in the
-\href{https://www.ons.gov.uk/file?uri=/economy/nationalaccounts/satelliteaccounts/methodologies/consumertrendsuk/classificationofhouseholdconsumptionheadings2014tcm772368742.pdf}{ONS Classification of household consumption headings} and in the
-\href{https://unstats.un.org/unsd/classifications/unsdclassifications/COICOP_2018_pre_copy_edit_publication.pdf}{UN Statistics Division’s COICOP 2018 statistical paper}.
+A data frame with 696 rows and 4 columns:
 
 \describe{
-\item{Year}{Year}
-\item{Region}{Region, following \href{https://www.oecd.org/en/data/datasets/oecd-geographical-definitions.html}{TL2}/\href{https://www.ons.gov.uk/methodology/geography/ukgeographies/eurostat}{ITL1} boundaries)}
-\item{coicop_4d}{COICOP 4-digit code}
-\item{expenditure_share}{Regional household final consumption expenditure share}
+\item{year}{Year}
+\item{region}{Region, with the same names as in \link{uk_cpi}}
+\item{coicop}{COICOP code: 4-digit where published, otherwise 3-digit}
+\item{expenditure_share}{Share of the category in the total expenditure of the region; adds up to 1 in each region}
 }
 }
 }
 \source{
-\href{https://www.ons.gov.uk/economy/regionalaccounts/grossdisposablehouseholdincome/datasets/regionalhouseholdfinalconsumptionexpenditureinternationalterritoriallevel1countriesandregionsandinternationalterritoriallevel2subregions}{Regional household final consumption expenditure}
+\href{https://www.ons.gov.uk/economy/regionalaccounts/grossdisposablehouseholdincome/datasets/regionalhouseholdfinalconsumptionexpenditureinternationalterritoriallevel1countriesandregionsandinternationalterritoriallevel2subregions}{ONS Regional household final consumption expenditure}, Table 2, 2009 to 2023 edition
 }
 \usage{
 uk_hhe
 }
 \description{
-A subset of the official UK Regional Household Final Consumption Expenditure
-data  set published by the United
-Kingdom Office for National Statistics (ONS)
+Shares of 58 expenditure categories in the total household final consumption
+expenditure of 12 regions in 2023, calculated from data published by the
+United Kingdom Office for National Statistics (ONS).
+}
+\details{
+The ONS publishes most categories at the 3-digit level of COICOP (for example
+\code{02.1}), and only some at the 4-digit level (for example \verb{01.1.1}). \code{uk_hhe} contains
+the most detailed category available, so that each pound is counted once.
+Package holidays (\code{09.6}) are left out because the ONS reports no expenditure for
+them.
+
+The shares are based on the national concept: they cover the spending of the residents
+of a region, wherever they spend it.
 }
 \examples{
 uk_hhe |> dim()
-uk_hhe |> dplyr::distinct(coicop_4d)
+uk_hhe |> dplyr::distinct(coicop)
 uk_hhe |> names()
 
+}
+\seealso{
+\code{vignette("UK-example", package = "OECDsppps")} for a complete example.
 }
 \keyword{datasets}

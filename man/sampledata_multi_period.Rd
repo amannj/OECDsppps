@@ -3,30 +3,34 @@
 \docType{data}
 \name{sampledata_multi_period}
 \alias{sampledata_multi_period}
-\title{Sample price quotes and expenditure for a generic, multi-period sample}
+\title{Sample Price Quotes and Expenditure Shares for Two Periods}
 \format{
-A data frame with 250 rows and 8 columns containing the variables
-\itemize{
-\item "period" (the temporal identifier),
-\item "heading" (typically in reference to the COICOP or related classification),
-\item "region" (the subnational, spatial identifier),
-\item "product" (the generic product for which price quotes are surveyed),
-\item "price" (the reported price quote),
-\item "quantity" (the reported quantity of the surveyed product),
-\item "sale" (a sales flag), and
-\item "exp_wght" (the generic expenditure shares for the corresponding heading and region).
+\subsection{\code{sampledata_multi_period}}{
+
+A data frame with 250 rows and 8 columns:
+
+\describe{
+\item{period}{Period}
+\item{heading}{Basic heading, typically a code of COICOP or a related classification}
+\item{region}{Region}
+\item{product}{Generic product for which prices are surveyed}
+\item{price}{Price quote}
+\item{quantity}{Quantity of the product}
+\item{sale}{Sales flag; missing in the second period}
+\item{exp_weight}{Expenditure share of the basic heading in the region}
+}
 }
 }
 \source{
-See R package  \href{https://CRAN.R-project.org/package=pricelevels}{ pricelevels: Spatial Price Level Comparisons}
+R package \href{https://CRAN.R-project.org/package=pricelevels}{pricelevels: Spatial Price Level Comparisons}
 }
 \usage{
 sampledata_multi_period
 }
 \description{
-Sample price quotes and expenditure shares for
+Synthetic price quotes and expenditure shares for
 2 periods, 5 regions, 5 product groups, and 5 generic products,
-created using the \code{rdata()} function from the \pkg{pricelevels} package; see
+created with the function \code{rdata()} of the package \pkg{pricelevels}; see
 \insertCite{pricelevels;textual}{OECDsppps}.
 }
 \examples{

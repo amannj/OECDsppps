@@ -3,7 +3,7 @@
 \docType{data}
 \name{ecoicop16_names}
 \alias{ecoicop16_names}
-\title{Classification of Individual Consumption According to Purpose (ECOICOP 16)}
+\title{ECOICOP 2016 Codes and Names}
 \format{
 \subsection{\code{ecoicop16_names}}{
 
@@ -13,14 +13,14 @@ from \emph{division} (COICOP2, e.g., \verb{01 Food and non-alcoholic beverages})
 \describe{
 \item{code}{ECOICOP code}
 \item{coicop_level}{Hierarchical level of ECOICOP classification, description}
-\item{coicop_level}{Hierarchical level of ECOICOP classification, code}
-\item{description}{ECOICOP description}
+\item{coicop_level_code}{Hierarchical level of ECOICOP classification, code}
+\item{name}{ECOICOP description}
 }
 }
 }
 \source{
-\href{https://unstats.un.org/unsd/classifications/Family/Detail/5}{ Classification of Individual Consumption According to Purpose 1999 }
-and \href{https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:COICOP_HICP}{eurostat Glossary:COICOP HICP}
+\href{https://unstats.un.org/unsd/classifications/Family/Detail/5}{Classification of Individual Consumption According to Purpose 1999}
+and \href{https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:COICOP_HICP}{Eurostat Glossary: COICOP HICP}
 }
 \usage{
 ecoicop16_names

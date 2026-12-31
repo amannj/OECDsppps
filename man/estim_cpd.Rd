@@ -2,7 +2,7 @@
 % Please edit documentation in R/estim.R
 \name{estim_cpd}
 \alias{estim_cpd}
-\title{The Country Product Dummy (CPD) regression model}
+\title{Estimate Subnational PPPs with the CPD Method}
 \usage{
 estim_cpd(
   data,
@@ -11,91 +11,117 @@ estim_cpd(
   price = "price",
   weights = NULL,
   weights_cpd = NULL,
-  base.region = NULL,
-  output = "sPPP"
+  base_region = NULL,
+  output = "sPPP",
+  base.region = deprecated()
 )
 }
 \arguments{
-\item{data}{Data frame, data table or tibble containing at least three
-columns identifying region, product and individual item-level price quotes}
+\item{data}{A data frame, tibble or database table with one row per price quote. For a
+database table, the average prices are calculated in the database, and only the averages are
+loaded; see the vignette on
+\href{https://amannj.github.io/OECDsppps/articles/DuckDB.html}{DuckDB}.}
 
-\item{region}{Identifier for regions (within or across countries)}
+\item{region}{Name of the column that identifies the region, as a string.}
 
-\item{product}{Product identifier}
+\item{product}{Name of the column that identifies the product, as a string.}
 
-\item{price}{Individual item-level price quotes; Duplicate region-product
-pairs are aggregated by way of averaging across region-product pairs}
+\item{price}{Name of the column with the item-level price quotes, as a string.
+Prices must be positive; missing prices are removed.}
 
-\item{weights}{An optional vector of weights to be used whenever duplicate
-regional-product pairs are found in the data. Options:
+\item{weights}{Controls how duplicate region-product pairs are aggregated:
 \itemize{
-\item Default is \code{NULL}, in which case data is aggregated to region-product
-pairs using unweighted means.
-\item If weights are provided and duplicate regional-product pairs are found,
-these weights are used as part of the aggregation of average regional-product
-pairs; see \pkg{stats} \code{weighted.mean()}.
-\item If \code{weights = 'raw'}, raw data is used with no additional aggregation to
-region-product pairs.
+\item \code{NULL} (default): the unweighted mean of the price quotes is used.
+\item Name of a column with weights, as a string: the weighted mean of the price
+quotes is used; see \code{\link[stats:weighted.mean]{stats::weighted.mean()}}.
+\item \code{"raw"}: the price quotes are not aggregated.
 }}
 
-\item{weights_cpd}{An optional vector of weights to be used in the fitting
-process of the CPD regression model; default is \code{NULL} and ordinary least
-squares is used. If non-\code{NULL}, weighted
-least squares is used, with weights \mjseqn{w} provided by \code{weights}, to
-minimise \mjseqn{\sum(w \times e^2)}; see 'Details' of  \pkg{stats} \code{lm()}}
+\item{weights_cpd}{Name of a column with weights for the CPD regression, as a string.
+With \code{NULL} (default), the model is estimated with ordinary least squares. Otherwise,
+weighted least squares is used, with weights \mjseqn{w} provided by \code{weights_cpd}, to
+minimise \mjseqn{\sum(w \times e^2)}; see \code{\link[stats:lm]{stats::lm()}}.}
 
-\item{base.region}{An optional character specifying the base to which the estimated
-logarithmic regional price levels are expressed
-When \code{NULL}, they refer to the (unweighted) regional average,
-similar to \code{contr.sum()}}
+\item{base_region}{The price level to which the sPPPs refer:
+\itemize{
+\item \code{NULL} (default): the unweighted average of the regions with observed prices.
+\item Name of a region, as a string: this region has a value of 1.
+\item \code{"national"}: the national price level, that is, the average price of each
+product, pooled over all regions in \code{data}; see \emph{Details}. If a region is itself
+called "national", this region is used as the base region.
+}}
 
-\item{output}{Either "sPPP", which returns the estimated subnational
-purchasing Purchasing Power Parities, that is,
-\mjseqn{\hat{SPPP}_r = exp(\hat{\alpha}_r)} or
-"Full", which summarises the key information of the estimate CPD model:
-It provides the 'Regression output\verb{as well as the individual 'Residuals' of the CPD regression. Note that the column }sPPP\verb{is derived from the factor term contrasts using}stats::dummy.coef()\verb{. The values in the column }estimate\verb{correspond to the column}sPPP\code{as}sPPP = exp(estimate)`
-for all factors except the 'missing' category, for which they are zero.
-Consequently, the regression output for this category is reported as NA,
-while the sPPP value is reported as described above.}
+\item{output}{Either \code{"sPPP"} (default), which returns the sPPPs, or \code{"Full"}, which
+also returns the regression output and the residuals.}
+
+\item{base.region}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{base_region}.}
+}
+\value{
+With \code{output = "sPPP"}, a tibble with one row per region and the columns
+\code{region} and \code{sppp}.
+
+With \code{output = "Full"}, a list with two tibbles:
+\itemize{
+\item \code{regression}: \code{region}, \code{sppp}, the regression coefficients (\code{estimate},
+\code{std.error}, \code{statistic}, \code{p.value}), the number of products (\code{n_products}), and one
+additional row with the summary statistics of the model. For the region that is not
+estimated directly, only the sPPP is available and all coefficients are \code{NA}. For all
+other regions, \code{sppp = exp(estimate)}.
+\item \code{residuals}: the region, fitted values (\code{.fitted}), residuals (\code{.resid}) and
+standardised residuals (\code{.std.resid}) of each observation.
+}
 }
 \description{
 \loadmathjax
-\code{estim_cpd} in  \pkg{OECDsppps} estimates subnational PPPs building on the
-regional extension of the Country-Product-Dummy (CPD) method \insertCite{summers1973international;textual}{OECDsppps},
-see \emph{Details} and
-\insertCite{worldbank2013;textual}{OECDsppps},
-for more information.
+Estimates subnational Purchasing Power Parities (sPPPs) from item-level prices with the
+Country-Product-Dummy (CPD) regression.
 }
 \details{
-The CPD method is a regression-based approach for estimating price parities.
-It is characterised by a fixed-effects specification, in which country effects
-yield estimates of subnational Purchasing Power Parities,
-while commodity-specific effects generate estimates of subnational price
-levels. The model can be written as a regression equation in which all
-explanatory variables take the form of dummy indicators for each region
-and commodity:
+The CPD method \insertCite{summers1973international}{OECDsppps} is a regression-based
+approach for estimating price parities; see
+\insertCite{worldbank2013;textual}{OECDsppps} for more information.
+It is a fixed-effects model, in which the region effects
+yield estimates of sPPPs, while the commodity-specific effects capture the average price
+of each product across regions. All explanatory variables are dummy indicators for each
+region and commodity:
 
 \mjdeqn{ln p_{ij}  = \alpha_1 D_1 + ... + \alpha_j D_j + ... +\alpha_R D_R + \\ \eta_1 \mathcal{D}_1 + ... + \eta_i \mathcal{D}_i + ... + \eta_N \mathcal{D}_N + \varepsilon_{ij}}{ln p_{ij}  = \alpha_1 D_1 + ... + \alpha_j D_j + ... +\alpha_R D_R + \\ \eta_1 \mathcal{D}_1 + ... + \eta_i \mathcal{D}_i + ... + \eta_N \mathcal{D}_N + \varepsilon_{ij}}
 
-where \mjseqn{\alpha_j} is the the price level of region \mjseqn{j} relative
-to all other regions in the comparison. \mjseqn{\alpha_j} can also be
-expressed relative to a reference region, for example, the national price
-level. Then, \mjseqn{\alpha_j}  represents the subnational purchasing power
-parity of region \mjseqn{j} given
-by \mjseqn{\hat{PPP}_j = exp(\hat{\alpha}_j)}.
+where \mjseqn{\alpha_j} is the (log) price level of region \mjseqn{j} relative
+to all other regions in the comparison. The sPPP of region \mjseqn{j} is
+\mjseqn{\hat{PPP}_j = exp(\hat{\alpha}_j)}. It can also be expressed relative to a
+base region or to the national price level; see argument \code{base_region}.
+
+With \code{base_region = "national"}, each price is divided by the national average
+price of the product before the model is estimated. The national average price
+is the mean of the prices used in the regression, pooled over regions. By default,
+these are the average prices of each region-product pair, so that every region
+with an observed price counts equally. With \code{weights = "raw"}, every price quote
+counts equally, so that regions with more price quotes have a larger influence
+on the national price level.
+
+The choice of \code{base_region} rescales all sPPPs by the same factor and does
+not change the relative price levels between regions.
 }
 \examples{
-suppressPackageStartupMessages(library(dplyr))
-df <- tibble(
-  region = as.factor(c(1, 2, 1, 2)),
-  product = as.factor(c(1, 1, 2, 2)),
+prices <- data.frame(
+  region = factor(c("A", "B", "A", "B")),
+  product = factor(c("rice", "rice", "milk", "milk")),
   price = c(25, 28, 23, 26)
 )
 
-estim_cpd(df, output = "sPPP")
-estim_cpd(df, output = "Full")
+estim_cpd(prices)
+
+# Relative to region A
+estim_cpd(prices, base_region = "A")
+
+# Regression output and residuals
+estim_cpd(prices, output = "Full")
 
 }
 \references{
 \insertAllCited{}
+}
+\seealso{
+\code{\link[=estim_index_link]{estim_index_link()}} for the next step of the calculation
 }

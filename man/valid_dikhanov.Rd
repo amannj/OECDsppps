@@ -9,77 +9,73 @@ valid_dikhanov(
   region = "region",
   product = "product",
   price = "price",
-  product_heading = "product_heading",
-  product_heading_comparison = "all"
+  heading = "heading",
+  select_headings = "all",
+  product_heading = deprecated(),
+  product_heading_comparison = deprecated()
 )
 }
 \arguments{
-\item{data}{Data frame, data table or tibble containing at least three
-columns identifying region, product and individual item-level price quotes}
+\item{data}{A data frame, tibble or database table with one row per price quote. For a
+database table, the average prices are calculated in the database, and only the averages are
+loaded; see the vignette on
+\href{https://amannj.github.io/OECDsppps/articles/DuckDB.html}{DuckDB}.}
 
-\item{region}{Identifier for regions (within or across countries)}
+\item{region}{Name of the column that identifies the region, as a string.}
 
-\item{product}{Product identifier}
+\item{product}{Name of the column that identifies the product, as a string.}
 
-\item{price}{Individual item-level price quotes; duplicate region-product
-pairs are aggregated by way of averaging across region-product pairs following the
-default options in \code{estim_cpd()}}
+\item{price}{Name of the column with the item-level price quotes, as a string.
+Prices must be positive; missing prices are removed.}
 
-\item{product_heading}{Variable identifying the corresponding product groups of the
-individual price quotes; typically corresponds to the basic headings, for example
-the  4-digit COICOP groups.}
+\item{heading}{Name of the column that identifies the basic heading of each price quote,
+as a string; for example, the 4-digit COICOP code.}
 
-\item{product_heading_comparison}{Specify the product groups identified via argument
-\code{product_heading} for which the Dikhanov tables should be computed;
-default is 'all', that is, for all product groups listed in \code{product_heading}
-the Dikhanov tables will be computed}
+\item{select_headings}{Basic headings for which the tables are calculated, as a
+character vector; default is \code{"all"}.}
+
+\item{product_heading, product_heading_comparison}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{heading} and
+\code{select_headings}.}
+}
+\value{
+A named list with one tibble for each basic heading. Each tibble contains
+\itemize{
+\item the rows \code{sppp} (estimated sPPP), \code{sd_region} (standard deviation of the residuals of the region)
+and \code{n_products} (number of products with a price), identified by the column \code{variable};
+\item one row with the CPD residuals of each product, identified by the column \code{product};
+\item one column for each region, and the columns \code{sd_product} (standard deviation of the residuals of
+the product) and \code{n_regions} (number of regions in which the product is priced).
+}
 }
 \description{
-\code{valid_dikhanov()} generates the Dikhanov tables for all selected basic headings;
-\insertCite{@see @worldbank2013 and @icpGuideCompilationSubnational2021;textual}{OECDsppps}.
+Calculates a Dikhanov table for each selected basic heading. The table shows the sPPPs
+and the residuals of the CPD regression by region and product.
 }
 \details{
-The Dikhanov tables consist of:
-\itemize{
-\item Summary information (PPPs, SDs, price level) by region for the aggregate;
-\item CPD residuals and product variation coefficients for products within basic headings.
-}
+Dikhanov tables help to compare sPPPs across basic headings. Some variation across regions
+is expected: for example, alcoholic beverages can be more expensive in region A than in
+region B. The residuals show whether this variation reflects common price-level differences,
+or is driven by single products.
 
-The Dikhanov Table facilitates the comparisons of PPPs across basic headings;
-plausible variations in PPPs is expected across regions. Such variations would
-indicate that, say, alcoholic beverages in region A are x\% higher than in region B.
-The CPD residuals help ensure that the aggregate PPP variations are not driven
-by certain basic headings, or isolated products therein, but are more reflective
-of common price-level differences across regions.
+The function returns one table for each basic heading. In \insertCite{worldbank2013;textual}{OECDsppps},
+a table for a single basic heading is called a \emph{Quaranta table}, and a Dikhanov table covers the
+products of many basic headings in one regression. For such a table, set \code{heading} to a column with
+the same value for all products; see \emph{Examples}.
 
-The function first obtains CPD estimates through \code{estim_cpd()}. It then
-calculates all required summary statistics and returns a list containing
-Dikhanov tables for each of the selected basic headings.
+The function estimates the sPPPs with the default options of \code{\link[=estim_cpd]{estim_cpd()}}. See
+\insertCite{worldbank2013;textual}{OECDsppps} and
+\insertCite{icp2021;textual}{OECDsppps}.
 }
 \examples{
-set.seed(123)
-R <- 5 # number of regions
-B <- 3 # number of product groups
-N <- 5 # number of products
-dt1 <- pricelevels::rdata(R = R, B = B, N = N)
-# Dikhanov tables for products with product classification provided by
-# variable 'group' for products with generic name "1" and "3"
-valid_dikhanov(
-  data = dt1,
-  region = "region",
-  product = "product",
-  price = "price",
-  product_heading = "group",
-  product_heading_comparison = c("1", "3")
-)
+# Two basic headings of the sample data
+valid_dikhanov(sampledata_prices, select_headings = c("heading_1", "heading_3"))
 
-# Dikhanov tables for all three products contained in the data
-valid_dikhanov(
-  data = dt1,
-  region = "region",
-  product = "product",
-  price = "price",
-  product_heading = "group"
-)
+# One table for all basic headings together
+sampledata_prices |>
+  dplyr::mutate(all_headings = "Total") |>
+  valid_dikhanov(heading = "all_headings")
 
+}
+\references{
+\insertAllCited{}
 }

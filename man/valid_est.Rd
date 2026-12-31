@@ -2,48 +2,55 @@
 % Please edit documentation in R/valid.R
 \name{valid_est}
 \alias{valid_est}
-\title{The "Expenditure Shares Table"}
+\title{Expenditure Shares Table}
 \usage{
-valid_est(data, shares = "Expenditure shares for basic headings")
+valid_est(data, exp_weight = "exp_weight", shares = deprecated())
 }
 \arguments{
-\item{data}{A data frame or tibble containing at least one column with
-individual item-level expenditure shares.}
+\item{data}{A data frame, tibble or database table with one row per region and basic heading, typically grouped
+by basic heading.}
 
-\item{shares}{Column containing the individual item-level expenditure shares.}
+\item{exp_weight}{Name of the column with the expenditure shares or weights, as a string.}
+
+\item{shares}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{exp_weight}.}
+}
+\value{
+A tibble with one row per group, the grouping columns, and
+\itemize{
+\item \code{n_obs}: number of observations;
+\item \code{max_weight}, \code{median_weight} and \code{min_weight}: maximum, median and minimum share;
+\item \code{max_median_ratio} and \code{median_min_ratio}: the test statistics. The latter is \code{NA} if the lowest
+share is 0;
+\item \code{max_median_ratio_flag} and \code{median_min_ratio_flag}: \code{TRUE} if the group fails the test.
+}
 }
 \description{
 \loadmathjax
-\code{valid_est()} in  \pkg{OECDsppps} creates the "Expenditure Shares Table"
-\insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
-The function calculates the:
-\itemize{
-\item \code{Nobs} - Number of data points by by group as specified by \code{group_by()}
-\item \code{Maximum}- Highest expenditure share based on expenditure shares by group as specified by \code{group_by()}
-\item \code{Median} - Median expenditure share based on expenditure shares by group as specified by \code{group_by()}
-\item \code{Minimum} - Lowest expenditure share based on expenditure shares by group as specified by \code{group_by()}
-\item \verb{max-median ratio test} and \verb{median-min ratio test} - see \emph{Details} for more information
-All expenditure shares that do not pass the two tests are flagged in columns
-\verb{Max-median ratio FLAG} and\verb{Median-min ratio FLAG}, respectively#'
-}
+Summarises expenditure shares by group and flags unusually large or small ones.
 }
 \details{
-\strong{Max-median ratio test:} The ratio between the maximal and median observed expenditure shares
-for product \mjseqn{j}, \mjseqn{w_j}. Basic headings where the maximal observed expenditure is more than 25 times
-as big as the median are flagged in \verb{Max-median ratio FLAG}:
+The statistics are calculated for each group of \code{data}. Group the data by basic heading
+with \code{\link[dplyr:group_by]{dplyr::group_by()}} first. See Table 10.1 in
+\insertCite{worldbank2013;textual}{OECDsppps}, and also
+\insertCite{icp2021;textual}{OECDsppps} and
+\insertCite{europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+
+\strong{Max-median ratio test:} The ratio between the highest and the median expenditure share
+\mjseqn{w_j} of basic heading \mjseqn{j}. Basic headings with a ratio above 25 are flagged:
 \mjdeqn{max-median~ratio = max(w_j)/median(w_j)}{max-median~ratio = max(w_j)/median(w_j)}
 
-\strong{Median-min ratio test:} The ratio between the median and minimal observed expenditure shares
-for product \mjseqn{j}, \mjseqn{w_j}. Basic headings where the median observed expenditure is more than 25 times
-as big as the minimum are flagged in \verb{Median-min ratio FLAG}:
+\strong{Median-min ratio test:} The ratio between the median and the lowest expenditure share
+\mjseqn{w_j} of basic heading \mjseqn{j}. Basic headings with a ratio above 25 are flagged:
 \mjdeqn{median-min~ratio = median(w_j)/min(w_j)}{median-min~ratio = median(w_j)/min(w_j)}
+
+The limit of 25 for the max-median ratio follows \insertCite{worldbank2013;textual}{OECDsppps}, which
+gives no limit for the median-min ratio. The same limit is used here for both.
 }
 \examples{
-suppressPackageStartupMessages(library(dplyr))
-library(OECDsppps)
+library(dplyr, warn.conflicts = FALSE)
 uk_hhe |>
-  group_by(coicop_4d) |>
-  valid_est(shares = "expenditure_share")
+  group_by(coicop) |>
+  valid_est(exp_weight = "expenditure_share")
 
 }
 \references{

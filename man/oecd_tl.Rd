@@ -3,21 +3,44 @@
 \docType{data}
 \name{oecd_tl}
 \alias{oecd_tl}
-\title{OECD Territorial correspondence table}
+\title{OECD Territorial Correspondence Table}
 \format{
-A data frame with 3,750 rows and 17 columns containing names and different
-classifications; see \href{https://stats.oecd.org/wbos/fileview2.aspx?IDFile=db68c5c3-5fd5-465c-b25b-b50aa14c2da1}{OECD Territorial correspondence table }
-for more information.
+\subsection{\code{oecd_tl}}{
+
+A data frame with 3,750 rows and 17 columns:
+
+\describe{
+\item{ISO3}{Country code}
+\item{REG_ID}{Region code}
+\item{Classification}{Version of the classification (TL2024)}
+\item{TL}{Territorial level: 1 for countries, 2 for large regions, 3 for small regions, \code{NOG} for non-official grids, and \code{Macro-regions}}
+\item{TL2024 change (new)}{Marks regions that are new in TL-2024}
+\item{Regional name (eng)}{English name}
+\item{Regional name (fra)}{French name}
+\item{Regional name (orig)}{Name in the original language}
+\item{Regional name (publication-eng)}{English name used in publications}
+\item{Hierarchical relations}{Code of the region one level above; for macro-regions, the codes of the regions that they contain}
+\item{NOG parent (for TL3 Canada, France, Germany)}{Code of the non-official grid that the region belongs to}
+\item{Typology access to functional urban areas}{Classification by access to functional urban areas}
+\item{Metropolitan region code}{Code of the metropolitan region}
+\item{Metropolitan region name}{Name of the metropolitan region}
+\item{TL3 to be agregated in a Metropolitan region (when several TL3 belong to the same Metropolitan region)}{Code of the small region, if it is part of a metropolitan region}
+\item{Metropolitan region TL3 aggregation typology}{Classification of the metropolitan region by size: large or midsize}
+\item{Typology rural/urban}{Rural-urban classification}
+}
+
+Rows 3654 to 3657 separate the macro-regions from the other regions in the source file and contain no region.
+}
 }
 \source{
-\href{https://www.oecd.org/en/data/datasets/oecd-geographical-definitions.html}{ OECD Geographical Definitions }
-and \href{http://oe.cd/geostats}{Regions, cities and local statistics}
+\href{https://www.oecd.org/en/data/datasets/oecd-geographical-definitions.html}{OECD Geographical Definitions}
 }
 \usage{
 oecd_tl
 }
 \description{
-OECD Territorial correspondence table (Territorial Level 2024, TL-2024)
+Names and classifications of OECD regions at all territorial levels, based on the
+Territorial Level 2024 (TL-2024) classification.
 }
 \examples{
 oecd_tl |> dim()

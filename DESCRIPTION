@@ -1,19 +1,33 @@
 Package: OECDsppps
-Title: Calculating Subnational Purchasing Power Parities (sPPPs) in OECD Regions
-Version: 0.0.0.9
-Authors@R: 
-    person("", "OECD", , "juergen.amann@oecd.org", role = c("aut", "cre"))
-Description: An R package for calculating subnational purchasing power parities (sPPPs) in OECD regions in support of the OECD project "Towards measuring purcahsing power parity across OECD regions". The package provides processing, validation, aggregation and estimation for the purpose of constructing subnational PPPs. 
+Title: Estimate and Validate Subnational Purchasing Power Parities
+Version: 0.1.0
+Authors@R: c(
+    person("Juergen", "Amann", , "amannj.work@gmail.com", role = c("aut", "cre")),
+    person("Marek", "Šedivý", role = "ctb")
+  )
+Description: A workflow for producing subnational purchasing power parities (PPPs)
+    from the price microdata behind consumer price indices, with validation
+    at each stage. Checks item-level prices, expenditure weights and
+    missing-price patterns, including the gap pattern test of von Auer (2026)
+    <https://www.uni-trier.de/fileadmin/fb4/prof/VWL/EWF/Research_Papers/2026-09.pdf>.
+    Estimates parities for basic headings with the country-product-dummy method of
+    Summers (1973) <doi:10.1111/j.1475-4991.1973.tb00870.x> and aggregates them
+    with the Laspeyres, Paasche, Fisher and Gini-Elteto-Koves-Szulc (GEKS)
+    indices described in World Bank (2013) <doi:10.1596/978-0-8213-9728-2>.
+    The functions for item-level prices also run directly on database tables,
+    for example for scanner data.
 License: CC0
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Suggests: 
-    quarto,
-    testthat (>= 3.3.2),
-    data.table,
-    pricelevels,
+    DBI,
+    dbplyr,
+    duckdb,
     gt,
-    knitr
+    knitr,
+    pricelevels,
+    quarto,
+    testthat (>= 3.0.0)
 Config/testthat/edition: 3
 Depends: 
     R (>= 4.1.0)

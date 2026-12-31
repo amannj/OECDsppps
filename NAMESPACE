@@ -26,17 +26,23 @@ importFrom(broom,
 importFrom(dplyr,
   across,
   arrange,
+  bind_cols,
   bind_rows,
   c_across,
   case_when,
+  collect,
+  desc,
   distinct,
   filter,
   full_join,
   group_by,
+  group_keys,
   group_map,
+  group_modify,
   join_by,
   left_join,
   mutate,
+  n,
   n_distinct,
   near,
   pick,
@@ -49,9 +55,21 @@ importFrom(dplyr,
   summarise,
   tally,
   tibble,
+  transmute,
   ungroup
 )
-importFrom(ggplot2,ggplot)
+importFrom(ggplot2,
+  aes,
+  coord_cartesian,
+  facet_wrap,
+  geom_histogram,
+  geom_vline,
+  ggplot,
+  labs,
+  scale_fill_manual,
+  theme,
+  theme_minimal
+)
 importFrom(lifecycle,deprecated)
 importFrom(magrittr,"%>%")
 importFrom(mathjaxr,preview_rd)
@@ -65,13 +83,17 @@ importFrom(rlang,
   sym
 )
 importFrom(stats,
+  "contrasts<-",
   contrasts,
   dummy.coef,
+  median,
+  sd,
   setNames,
   weighted.mean
 )
 importFrom(stringr,str_remove_all)
 importFrom(tibble,
+  as_tibble,
   column_to_rownames,
   remove_rownames,
   rownames_to_column
@@ -83,6 +105,8 @@ importFrom(tidyr,
   unnest
 )
 importFrom(tidyselect,
+  all_of,
+  any_of,
   contains,
   everything
 )

@@ -2,43 +2,65 @@
 % Please edit documentation in R/valid.R
 \name{valid_pls}
 \alias{valid_pls}
-\title{The Paasche-Laspeyres spread}
+\title{Paasche-Laspeyres Spread}
 \usage{
 valid_pls(
   data,
   region = "region",
-  product = "product",
-  ppp_bh = "ppp_bh",
-  exp_wght = "exp_wght"
+  heading = "heading",
+  sppp = "sppp",
+  exp_weight = "exp_weight",
+  product = deprecated(),
+  ppp_bh = deprecated(),
+  exp_wght = deprecated()
 )
 }
 \arguments{
-\item{data}{A data frame or tibble containing at least four columns identifying
-region, product, subnational PPPs, and expenditure weights.}
+\item{data}{A data frame or tibble with one row per region and basic heading. Duplicate pairs,
+non-positive sPPPs and invalid weights return an error.}
 
-\item{region}{Identifier for regions}
+\item{region}{Name of the column that identifies the region, as a string.}
 
-\item{product}{Product identifier}
+\item{heading}{Name of the column that identifies the basic heading, as a string.}
 
-\item{ppp_bh}{Identifier for subnational PPPs}
+\item{sppp}{Name of the column with the basic-heading sPPPs, as a string.}
 
-\item{exp_wght}{Identifier for expenditure weights}
+\item{exp_weight}{Name of the column with the expenditure weights, as a string. Weights add up
+to 1 within each region.}
+
+\item{product, ppp_bh, exp_wght}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{heading}, \code{sppp} and
+\code{exp_weight}.}
+}
+\value{
+A tibble with one row for each pair of regions and the columns \code{base_region}, \code{region},
+\code{laspeyres_index}, \code{paasche_index} and \code{paasche_laspeyres_spread}.
 }
 \description{
 \loadmathjax
-\code{valid_pls()} in  \pkg{OECDsppps} calculates the Paasche-Laspeyres spread (PLS),
-\insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @hillLinkingRegionsInternational2011;textual}{OECDsppps},
-which corresponds to the upper and lower price and quantity relatives to determine whether the
-large values in the PLS are caused by PPPs or expenditure outliers. Basic headings
-with large upper or lower quantity or price relatives should be further examined.
+Calculates the ratio of the larger to the smaller of the Paasche and Laspeyres indices for
+each pair of regions.
 }
 \details{
-The Paasche-Laspeyres spread for regions \mjseqn{j} and \mjseqn{k} is defined as:
-\mjdeqn{PLS_{j,k} = \frac{MAX(sPPPP_{P}^{jk}, sPPPP_{L}^{jk})}{MIN(sPPPP_{P}^{jk}, sPPPP_{L}^{jk})}}{PLS_{j,k} = \frac{MAX(sPPPP_{P}^{jk}, sPPPP_{L}^{jk})}{MIN(sPPPP_{P}^{jk}, sPPPP_{L}^{jk})}}
+The Paasche-Laspeyres spread (PLS) for regions \mjseqn{j} and \mjseqn{k} is
+\mjdeqn{PLS_{j,k} = \frac{max(sPPP_{P}^{j,k}, sPPP_{L}^{j,k})}{min(sPPP_{P}^{j,k}, sPPP_{L}^{j,k})}}{PLS_{j,k} = \frac{max(sPPP_{P}^{j,k}, sPPP_{L}^{j,k})}{min(sPPP_{P}^{j,k}, sPPP_{L}^{j,k})}}
+where \mjseqn{sPPP_{P}^{j,k}} and \mjseqn{sPPP_{L}^{j,k}} are the Paasche and the Laspeyres index;
+see \code{\link[=index_paasche]{index_paasche()}} and \code{\link[=index_laspeyres]{index_laspeyres()}}.
 
-where \mjseqn{sPPPP_{P}^{jk}} and \mjseqn{sPPPP_{L}^{jk}} correspond to the
-Paasche and Laspeyres indicies, respectively;
-see \code{index_paasche()} and \code{index_laspeyres()} for more information.
+A value of 1 means that both indices are equal. Large values point to outliers in either the
+sPPPs or the expenditure weights of a pair of regions. For comparisons between countries,
+\insertCite{worldbank2013;textual}{OECDsppps} counts the pairs with a spread above 2; differences
+between the regions of a country are usually much smaller. See also
+\insertCite{hillLinkingRegionsInternational2011;textual}{OECDsppps}.
+}
+\examples{
+sppps <- data.frame(
+  region = c("region A", "region A", "region B", "region B"),
+  heading = c("heading 1", "heading 2", "heading 1", "heading 2"),
+  sppp = c(0.5, 0.7, 0.6, 0.9),
+  exp_weight = c(0.5, 0.5, 0.6, 0.4)
+)
+valid_pls(sppps)
+
 }
 \references{
 \insertAllCited{}

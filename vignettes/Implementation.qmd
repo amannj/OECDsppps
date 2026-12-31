@@ -10,6 +10,8 @@ bibliography: references.bib
 format: 
   html:
     toc: true
+    css: style.css
+    df-print: kable
 toc-depth: 4
 number-sections: true
 number-depth: 4   
@@ -24,10 +26,52 @@ editor:
 
 ```{r}
 #| label: setup
+#| message: false
 library(OECDsppps)
+library(dplyr)
 ```
 
 # Overview {.unnumbered}
+
+This vignette is the starting point for new users. It explains the main terms, the steps
+from price quotes to subnational PPPs (sPPPs), and which functions to use at each step.
+
+The package can also be used with
+[Excel, Python, SAS or Stata](https://amannj.github.io/OECDsppps/articles/altSoftware.html), and 
+with larger-than-memory data in a
+[database](https://amannj.github.io/OECDsppps/articles/DuckDB.html).
+
+## A first example {.unnumbered}
+
+The example starts with synthetic price quotes for five regions and five basic headings,
+and ends with one index number for each pair of regions:
+
+```{r}
+sampledata_prices |>
+  # Estimate sPPPs for each basic heading
+  group_by(heading) |>
+  group_modify(~ estim_cpd(.x)) |>
+  ungroup() |>
+  # Add expenditure weights
+  estim_index_link(sampledata_weights) |>
+  # Aggregate to one index for each pair of regions
+  index_geks() |>
+  filter(base_region == "region_1")
+```
+
+An index of 0.59 for region 2 means that its price level is 59% of the price level of region 1.
+For the complete workflow with official data, continue with
+[Example: UK regions](https://amannj.github.io/OECDsppps/articles/UK-example.html).
+
+## Terms used in this package {#sec-terms .unnumbered}
+
+| Term | Meaning |
+|--------------|----------------------------------------------------------------|
+| sPPP | Subnational purchasing power parity: the price level of a region relative to other regions of the same country |
+| COICOP | International classification of household expenditure by purpose, for example `01.1.1` for bread and cereals |
+| Basic heading | A group of similar products; the lowest level for which expenditure weights are available |
+| CPD | Country-Product-Dummy method: a regression that estimates sPPPs from item-level prices, used within basic headings |
+| GEKS | Gini-Éltetö-Köves-Szulc method: an index that combines basic headings with expenditure weights, so that direct and indirect comparisons of regions agree |
 
 ## Methodology {.unnumbered}
 
@@ -51,7 +95,7 @@ basic-heading level using the regional extension of the
 Country-Product-Dummy (CPD) method [@summers1973international]. Basic-heading
 aggregation with CPD is recommended by the ICP [@icp2021] as it is 
 better-suited to handling missing price observations in the underlying 
-price microdata than GEKS [@auergap].^[This is particularly important when deriving PPPs from existing price microdata, where not all products are observed in every region, rather than from dedicated PPP surveys based on a pre-specified list of comparable items. In particular, GEKS price-level estimates are intrinsically more sensitive to missing observations than those obtained through CPD and therefore diagnostic tools for assessing data completeness are especially valuable for GEKS-based price-level estimates  [@auergap].]
+price microdata than GEKS [@auergap].
 
 2. Aggregation of BH-level parities into higher-level
 indices using the Gini-Éltetö-Köves-Szulc (GEKS) method, a multilateral
@@ -61,7 +105,7 @@ structure for household final consumption PPPs [@icp2021].
 
 ![Estimation and aggregation steps of subnational purchasing power
 parities](figures/cpd_geks.png){#fig-aggregation fig-align="center"
-width="400"}
+width="400" fig-alt="Two steps. First, aggregation to basic headings with the Country-Product-Dummy method. Second, aggregation beyond basic headings with expenditure weights and the GEKS method, after validation."}
 
 To seamlessly combine the two estimation steps, `OECDsppps` provides the option
 to impute missing basic-heading subnational PPPs. 
@@ -70,29 +114,20 @@ A complete stylised workflow is described in section
 
 ## The complete implementation pipeline {.unnumbered}
 
-`OECDsppps` is available in R, but section [Alternative
-Software](https://amannj.github.io/OECDsppps/articles/altSoftware.html)
-discusses how the package can be integrated into a Python or SAS
-workflow.
-
 The implementation pipeline covers the country-level data validation,
 the aggregation and estimation of subnational Purchasing Power Parities
 and the harmonisation of these estimates to make sPPP indicators
 comparable across countries (@tbl-implementation). 
-The individual steps are described below in more detail.
+The individual steps are described below in more detail. 
 
 Only the raw data validation, which derives a standard structure across
-all testing countries, remains country- and dataset-specific. The
-individual stages of the production pipeline are discussed in the
-subsequent paragraphs, together with the various functions used for the
-calculation of the subnational price indices.
-
+all testing countries, remains country- and dataset-specific. 
 
 
 | Steps | Counterpart | `OECDsppps` integration |
 |------------------------|------------------------|------------------------|
 | **1** Raw data processing | OECD or country | - |
-| **2** Raw data validation | OECD or country | `valid_pot()`, `valid_apt()`, `valid_ratio_xr()`, `valid_ratio_ppp()`,  `valid_est()`, `valid_gpc()`, `valid_gpt()` |
+| **2** Raw data validation | OECD or country | `valid_pot()`, `valid_apt()`, `valid_ratio_xr()`, `valid_ratio_ppp()`, `valid_gpc()`, `valid_gpt()`, `valid_est()` |
 | **3** Estimation at basic-heading level | OECD or country | `estim_cpd()`, `estim_index_link()` |
 | **4** Validation of estimation at basic-heading level | OECD or country | `valid_dikhanov()`, `valid_outlier_plot()` |
 | **5** Estimation beyond the basic-heading level | OECD | `index_laspeyres()`, `index_paasche()`, `index_fisher()`, `index_geks()` |
@@ -143,37 +178,27 @@ statistics at various levels of aggregation, from the initial item-level
 price quotes to the basic-heading level and upwards, as well as
 comparing household expenditure weights across regions.
 
-The **first step of the raw data validation** is to assess the completeness of the underlying item-level price microdata, as systematically missing price quotes may bias the estimation of subnational PPPs.^[This assessment is particularly important when deriving PPPs from existing price microdata, where products are not necessarily observed in every region, rather than from dedicated PPP surveys based on a predefined list of comparable items. In particular, GEKS estimates are inherently more sensitive to missing observations than CPD estimates, making diagnostic tools for assessing data completeness especially valuable when applying the GEKS methodology [@auergap].]
-
-Functions used at this stage are: `valid_gpc()` and `valid_cpt()`, and are described in 
-are described in more detail in the [Validation
-vignette](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-gappattern).
-
-The **second step of the raw data validation** covers the analysis of item-level prices within regions and
-involves outlier detection of single price quotes and average price
-aggregates. The two validation steps taken at this stage are described
-in the [Validation
-vignette](https://amannj.github.io/OECDsppps/articles/Validation.html):
-
-- [Intra-regional
-    validation](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-intraregional)
-    analyses individual and aggregate price quotes within the same
-    region and across regions of the same country.
--   [Inter-regional
-    validation](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-interregional)
-    performs prices validation across all regions and countries,
-    ensuring that average prices are based on comparable products in
-    regions across countries and that products have been accurately
-    priced.
-
-In case alternative data sources are used, the correspondig raw data [validation of alternative data
-sources](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-alternative)
-is also carried out at this stage.
-
-Functions used at this stage are: `valid_pot()`, `valid_apt()`,
-`valid_ratio_xr()`, `valid_ratio_ppp()`, `valid_est()`, and are described in 
-are described in more detail in the [Validation
+The raw data validation has three steps. Each is described in the [Validation
 vignette](https://amannj.github.io/OECDsppps/articles/Validation.html).
+
+1.  **Clean the price quotes.** This step detects outliers among single price quotes and average prices.
+    - [Intra-regional
+      validation](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-intraregional)
+      analyses individual and aggregate price quotes within the same
+      region and across regions of the same country, with `valid_pot()` and `valid_apt()`.
+    - [Inter-regional
+      validation](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-interregional)
+      compares average prices across all regions and countries, with `valid_ratio_xr()` and
+      `valid_ratio_ppp()`.
+    - Prices from [alternative data
+      sources](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-alternative)
+      are checked at this stage, too.
+2.  **Check for missing prices.** Systematically missing prices may bias the sPPPs. The [gap pattern
+    test](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-gappattern) is implemented in
+    `valid_gpc()` and `valid_gpt()`. It is applied after cleaning, because removing price quotes can itself
+    create gaps.
+3.  **Check the expenditure weights.** `valid_est()`
+    [compares the weights](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-exweights) across regions.
 
 # Estimation at basic-heading level
 
@@ -195,7 +220,7 @@ vignette](https://amannj.github.io/OECDsppps/articles/Estimation.html).
 [Validation at the basic-heading
 level](https://amannj.github.io/OECDsppps/articles/Validation.html#sec-tobh)
 concerns the reliability of the CPD estimates as well as their
-cross-sectional comparability. The *numerical validation* is carried out
+cross-sectional comparability. The numerical validation is carried out
 using [Dikhanov
 tables](https://amannj.github.io/OECDsppps/articles/Validation.html#dikhanov-tables-for-validation-at-basic-heading-level),
 and the [visual
@@ -206,14 +231,14 @@ Functions used at this stage are: `valid_dikhanov()`, `valid_outlier_plot()`.
 
 # Estimation beyond the basic-heading level
 
-## Data preparation for index calculations
+## Data preparation for index calculations {#sec-uniform}
 
-CPI microdata typically does not contain price quotes for all COICOP categories, including the ones for which cross-regional uniform prices can be assumed, such as, for example, for used cars. However, removing products that are subject to uniform prices from the estimation will artificially inflate the price variation for any present category. Consider the example where a generic COICOP class contains 10 sub-classes, of which 9 are subject to uniform prices while one sub-class is subject to price variations. If the 9 uniform sub-classes were to be removed from the sPPPs calculation, the remaining sub-class with regional price variation would artificially inflate the price variation of the entire class. It is therefore necessary to artificially include uniform prices for all sub-aggregates contained within the respective higher aggregate for which sPPPs are estimated.
+Some products, such as used cars, can be assumed to cost the same in every region, and CPI microdata often leaves them out. Leaving them out of the index overstates regional price differences: if 9 of 10 sub-classes have uniform prices and only the tenth is included, the whole class appears to vary as much as that one. Add the missing sub-classes with an sPPP of 1.
 
 Function `estim_index_link()` serves as a "link" from the first CPD steps towards the second GEKS step of the index calculation.
 It combines the CPD estimates with the corresponding household expenditure weights (typically at the basic-heading level corresponding to the 4-digit COICOP classes) and identifies missing CPD-price-household-weight pairs.
 It also provides the option to fill in missing basic-heading PPPs with a value given by the user,
-thereby producing a complete CPD-price-household-weight matrix, which is needed for the second GEKS aggregation step.^[Function `estim_index_link()` only provides an option to impute missing CPD price estimates for existing household weights. The alternative scenario, where CPD estimates exist for categories with non-existing household weights is not considered.]
+thereby producing a complete CPD-price-household-weight matrix, which is needed for the second GEKS aggregation step.^[Function `estim_index_link()` only provides an option to impute missing CPD price estimates for existing household weights. The alternative scenario, where CPD estimates exist for categories with non-existing household weights, is not considered.]
 
 ## Index calculations
 
@@ -225,9 +250,9 @@ necessary properties for multilateral comparisons. It corresponds to the
 geometric average of the [Fisher
 index](https://amannj.github.io/OECDsppps/articles/Estimation.html#sec-fisher),
 which, in turn, incorporates the
-[Laspeyres](https://amannj.github.io/OECDsppps/articles/Estimation.html#sec-geks)
+[Laspeyres](https://amannj.github.io/OECDsppps/articles/Estimation.html#sec-laspeyres)
 and the
-[Paasche](https://amannj.github.io/OECDsppps/articles/Estimation.html#sec-geks)
+[Paasche](https://amannj.github.io/OECDsppps/articles/Estimation.html#sec-paasche)
 index.
 
 Functions used at this stage are: `index_laspeyres()`,
@@ -237,7 +262,7 @@ Functions used at this stage are: `index_laspeyres()`,
 
 Two validation functions are used for validation of subnational PPPs beyond the basic-heading level:
 
-- `valid_outlier_plot()`, which produces some simple validation plots to check subnational PPP estimates for potential outliers
+- `valid_outlier_plot()`, which plots the distribution of the sPPPs and highlights potential outliers
 -  `valid_pls()`, which calculates the Paasche-Laspeyres spread [@hillLinkingRegionsInternational2011].
 
 <!-- # Comparability across countries and regions -->

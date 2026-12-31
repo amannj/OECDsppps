@@ -7,61 +7,77 @@
 valid_gpc(
   data,
   price = "price",
-  price_level = "price_level",
-  item = "item",
-  sensitivity_weights = NULL,
-  gpc_weight = NULL
+  sppp = "sppp",
+  product = "product",
+  weights_sensitivity = NULL,
+  weights_gpc = NULL,
+  min_prices = 3,
+  item = deprecated(),
+  price_level = deprecated(),
+  sensitivity_weights = deprecated(),
+  gpc_weight = deprecated()
 )
 }
 \arguments{
-\item{data}{Data frame, data table or tibble containing at least three
-columns identifying item, price and price level}
+\item{data}{A data frame or tibble with one row per region and product. Missing prices must be
+included as \code{NA}. Leave out a row only if the product is not sold in the region.}
 
-\item{price}{contains the item-level price quotes}
+\item{price}{Name of the column with the prices, as a string.}
 
-\item{price_level}{contains the estimated price level; typically the CPD estimates}
+\item{sppp}{Name of the column with the estimated regional price levels, typically from
+\code{\link[=estim_cpd]{estim_cpd()}}, as a string.}
 
-\item{item}{contains the item identifier; typically the product}
+\item{product}{Name of the column that identifies the product, as a string.}
 
-\item{sensitivity_weights}{optional weights to be used in the calculation of the sensitivity index}
+\item{weights_sensitivity}{Name of a column with weights for the calculation of the sensitivity,
+as a string; default is \code{NULL} (no weights).}
 
-\item{gpc_weight}{optional weights to be used in the calculation of the gap pattern coefficient}
+\item{weights_gpc}{Name of a column with weights for the calculation of the coefficient,
+as a string; default is \code{NULL} (no weights). Typically the share of the product in the expenditure
+on all observed products of the region. The weight of an product is its average weight in the regions
+with a price, times its number of regions. The weight of a pair of products is the sum of both.}
+
+\item{min_prices}{Minimum number of prices that an product needs for the calculation of its
+sensitivity; default is 3. Items with fewer prices are not part of the coefficient, unless
+they have at least two prices and all are identical.}
+
+\item{item, price_level, sensitivity_weights, gpc_weight}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+Use \code{product}, \code{sppp}, \code{weights_sensitivity} and \code{weights_gpc}.}
+}
+\value{
+A list with two elements:
+\itemize{
+\item \code{sensitivity}: a tibble with the price-level sensitivity of each product;
+\item \code{coefficient}: the coefficient, as a number. It is \code{NA} if it is not defined, for example because no prices are missing.
+}
 }
 \description{
-\code{valid_gpc()} calculates the gap pattern coefficient
+Measures whether prices are missing more often for products that react strongly to the regional
+price level.
 }
 \details{
-The gap pattern coefficient is an indicator of the relationship between item-level missingness and
-the sensitivity of item prices to overall price levels. A \verb{Gap Pattern Coefficient} of G = 0
-idicates the absence of a systematic relationship between price-level sensitivity
-and missingness in the observed dataset.
+A coefficient of G = 0 indicates that there is no systematic relationship between the
+sensitivity of product prices to the price level and the share of missing prices. A positive
+coefficient indicates that prices are missing more often for products with a high sensitivity,
+and a negative coefficient that they are missing more often for products with a low sensitivity.
 
 See \insertCite{auergap;textual}{OECDsppps} for more information.
 }
 \examples{
+# Remove some prices at random
+set.seed(123)
+prices <- sampledata_prices
+prices$price[sample(nrow(prices), 20)] <- NA
 
-suppressPackageStartupMessages(library(dplyr))
-suppressPackageStartupMessages(library(tibble))
-library(OECDsppps)
-complete_prices <- tibble(
-  product = rep(c("Goods", "Services", "Housing"), each = 4),
-  region = rep(c("A", "B", "C", "D"), 3),
-  price = c(5, 5, 6, 5, 7, 8, 8, 9, 3, 4, 6, 8),
-  weight = 1 / 3
-)
-# Take complete price quotes
-complete_gpt <- complete_prices |>
-  # Calculate price levels based on CPD
-  left_join(estim_cpd(complete_prices) |> rename("price_level" = sPPP))
+# Add the price levels estimated with the CPD method
+prices <- merge(prices, estim_cpd(prices))
 
-# Gap Pattern Coefficient
-valid_gpc(complete_gpt,
-  item = "product",
-  price = "price",
-  price_level = "price_level"
-)
+valid_gpc(prices)
 
 }
 \references{
 \insertAllCited{}
+}
+\seealso{
+\code{\link[=valid_gpt]{valid_gpt()}} for the corresponding test
 }

@@ -7,4 +7,4 @@
 ^data-raw$
 ^LICENSE\.md$
 ^vignettes/\.quarto$
-^vignettes/*_files$
+^vignettes/.*_files$

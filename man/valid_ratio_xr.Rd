@@ -2,39 +2,64 @@
 % Please edit documentation in R/valid.R
 \name{valid_ratio_xr}
 \alias{valid_ratio_xr}
-\title{The "XR-ratio Tables"}
+\title{Exchange-Rate Ratios}
 \usage{
 valid_ratio_xr(
   data,
-  average_price = "Average price of product",
-  exchange_rate = "XR USD"
+  average_price = "average_price",
+  exchange_rate = "exchange_rate"
 )
 }
 \arguments{
-\item{data}{A data frame or tibble containing at least a column with the average country-region
-prices and exchange rate.}
+\item{data}{A data frame, tibble or database table with one row per region and product, grouped by product.}
 
-\item{average_price}{Average country-region
-prices of the individual item-level price quotes. Correspond to the
-"Average price of product" obtained in \code{valid_apt()}.}
+\item{average_price}{Name of the column with the average price of each region and product, as a
+string; see \code{average_price} in \code{\link[=valid_apt]{valid_apt()}}.}
 
-\item{exchange_rate}{National-level exchange rate for common currency; typically USD.}
+\item{exchange_rate}{Name of the column with the exchange rate, as a string. Prices are
+multiplied by the exchange rate, so it is the value of one unit of the national currency in the
+common currency, typically US dollars.}
+}
+\value{
+\code{data} with the additional column \code{xr_ratio}.
 }
 \description{
 \loadmathjax
-\code{valid_ratio_xr()} in  \pkg{OECDsppps} calculates the exchange rate ratio (XR-ratio), which is a region-country's XR-price
-Variability can be compared to highlight products in countries/regions
-that are most variable (high XR-ratio) across countries;
-\insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+Compares average prices across regions after conversion with exchange rates.
 }
 \details{
-The \strong{XR-ratio} uses the exchange-rate-converted prices to calculate the \emph{standardised price ratio (SPR)}
-For product \mjseqn{1} and country-region \mjseqn{A}, the SPR is defined as:
+The exchange-rate ratio (XR-ratio) shows which products and regions
+have unusually high or low prices. It is a \emph{standardised price ratio (SPR)}:
+the converted price of a product in a region, relative to the geometric average of
+all regions. For product \mjseqn{1} and region \mjseqn{A}, it is
 \mjdeqn{SPR_{1A} = \mu^*_{1A} / \left( \prod_{n = A,\dots, N} \mu^*_{1n}  \right)^{\frac{1}{N}} \times 100}{SPR_{1A} = \mu^*_{1A} / \left( \prod_{n = A,\dots, N} \mu^*_{1n}  \right)^{\frac{1}{N}} \times 100}
-where
-\mjseqn{\mu^{*}_{1A}} represents the \emph{average converted price} of product \mjseqn{1} in country-region
-\mjseqn{A}, and \mjseqn{N} is the total number of country-regions.
+where \mjseqn{\mu^{*}_{1A}} is the \emph{average converted price} of product \mjseqn{1} in region
+\mjseqn{A}, and \mjseqn{N} is the number of regions.
+
+Ratios outside the range 80 to 125 should be checked. Group the data by product (and year) with
+\code{\link[dplyr:group_by]{dplyr::group_by()}} first. See Table 9.3a in \insertCite{worldbank2013;textual}{OECDsppps}, and also
+\insertCite{icp2021;textual}{OECDsppps} and
+\insertCite{europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+}
+\examples{
+library(dplyr, warn.conflicts = FALSE)
+
+# Invented prices of one product in two countries
+prices <- tibble(
+  region = c("UK01", "UK02", "DE01", "DE02"),
+  product = "rice",
+  average_price = c(1.23, 1.45, 1.44, 1.23),
+  exchange_rate = c(1.3, 1.3, 1.1, 1.1)
+)
+
+prices |>
+  group_by(product) |>
+  valid_ratio_xr()
+
 }
 \references{
 \insertAllCited{}
+}
+\seealso{
+\code{\link[=valid_ratio_ppp]{valid_ratio_ppp()}} for ratios based on PPPs
 }

@@ -2,51 +2,81 @@
 % Please edit documentation in R/valid.R
 \name{valid_ratio_ppp}
 \alias{valid_ratio_ppp}
-\title{The "PPP-ratio Tables"}
+\title{PPP Ratios}
 \usage{
 valid_ratio_ppp(
   data,
-  year = "Year",
-  product_code = "Product code",
-  region = "Region",
-  average_price = "Average price of product"
+  year = "year",
+  product = "product",
+  region = "region",
+  average_price = "average_price",
+  product_code = deprecated()
 )
 }
 \arguments{
-\item{data}{A data frame or tibble containing at least a column with the average country-region
-prices and a region and product identifier.}
+\item{data}{A data frame or tibble with one row per year, region and product.}
 
-\item{year}{Year}
+\item{year}{Name of the column that identifies the year, as a string. The PPP-ratios are
+calculated separately for each year.}
 
-\item{product_code}{Product code identifier}
+\item{product}{Name of the column that identifies the product, as a string.}
 
-\item{region}{Identifier for regions (within or across countries)}
+\item{region}{Name of the column that identifies the region, as a string.}
 
-\item{average_price}{Average country-region
-prices of the individual item-level price quotes. Correspond to the
-"Average price of product" obtained in \code{valid_apt()}}
+\item{average_price}{Name of the column with the average price of each region and product, as a
+string; see \code{average_price} in \code{\link[=valid_apt]{valid_apt()}}. Missing prices are left out.}
+
+\item{product_code}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{product}.}
+}
+\value{
+A tibble with one row per year and product. It contains the year, the product, one
+column with the PPP-ratios of each region, and \code{variation}, the variation coefficient
+of the product. The last rows (one for each year) contain the variation coefficients of the regions.
 }
 \description{
 \loadmathjax
-\code{valid_ratio_ppp()} in  \pkg{OECDsppps} calculates the PPP-ratio, which shows the variation
-coefficient representing variability across products and across country-regions;
-\insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+Compares the average prices of products in a basic heading across regions, after conversion with PPPs.
 }
 \details{
-The country variation coefficient (row measure) represents the standard
-deviation of product PPPs within  country-regions, thereby identifying
-countries exhibiting the greatest price variability. Conversely,
-the product variation coefficient (column measure) represents the
-standard deviation of PPP-ratios across country-regions, highlighting
-products with the most significant cross-country variation.
-
-The \strong{PPP-ratio} uses the PPP-converted prices to calculate the \emph{standardised price ratio (SPR)}
-For product \mjseqn{1} and country-region \mjseqn{A}, the SPR is defined as:
+The PPP-ratio is a \emph{standardised price ratio (SPR)}: the
+PPP-converted price of a product in a region, relative to the geometric average of all
+regions. For product \mjseqn{1} and region \mjseqn{A}, it is
 \mjdeqn{SPR_{1A} = \mu^*_{1A} / \left( \prod_{n = A,\dots, N} \mu^*_{1n}  \right)^{\frac{1}{N}} \times 100}{SPR_{1A} = \mu^*_{1A} / \left( \prod_{n = A,\dots, N} \mu^*_{1n}  \right)^{\frac{1}{N}} \times 100}
-where
-\mjseqn{\mu^{*}_{1A}} represents the \emph{average converted price} of product \mjseqn{1} in country-region
-\mjseqn{A}, and \mjseqn{N} is the total number of country-regions.
+where \mjseqn{\mu^{*}_{1A}} is the \emph{average converted price} of product \mjseqn{1} in region
+\mjseqn{A}, and \mjseqn{N} is the number of regions.
+
+The PPPs are estimated from \code{data} with the CPD method; see \code{\link[=estim_cpd]{estim_cpd()}}. Prices can therefore be
+missing for some products and regions. Ratios outside the range 80 to 125 should be checked.
+
+The function is meant for the products of one basic heading, because all products of a region
+are converted with the same PPP. For several basic headings, apply it to each of them.
+
+The variation coefficients summarise the ratios. The coefficient of a region
+is the standard deviation of its PPP-ratios across products, and identifies regions
+with unusual prices. The coefficient of a product is the standard deviation of its PPP-ratios
+across regions, and identifies products with unusual price differences.
+See Table 9.3b in \insertCite{worldbank2013;textual}{OECDsppps}, and also
+\insertCite{icp2021;textual}{OECDsppps} and
+\insertCite{europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+}
+\examples{
+library(dplyr, warn.conflicts = FALSE)
+
+# Average prices of three types of cheese in three regions
+uk_cpi |>
+  filter(
+    coicop_5d == "01.1.4.5",
+    region \%in\% c("London", "Scotland", "Wales")
+  ) |>
+  group_by(year, product, region) |>
+  valid_apt() |>
+  ungroup() |>
+  valid_ratio_ppp()
+
 }
 \references{
 \insertAllCited{}
+}
+\seealso{
+\code{\link[=valid_ratio_xr]{valid_ratio_xr()}} for ratios based on exchange rates
 }

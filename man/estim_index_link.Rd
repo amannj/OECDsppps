@@ -2,126 +2,88 @@
 % Please edit documentation in R/estim.R
 \name{estim_index_link}
 \alias{estim_index_link}
-\title{CPD estimation to index calculation linking function}
+\title{Prepare CPD Estimates for Index Calculation}
 \usage{
 estim_index_link(
   data_sppps,
   data_weights,
-  product_heading = "product_heading ",
+  heading = "heading",
   region = "region",
-  sPPP = "sPPP",
-  weights = "weight",
+  sppp = "sppp",
+  exp_weight = "exp_weight",
   complete_sppp = NA,
-  complete_sppp_message = "short"
+  complete_sppp_message = "short",
+  product_heading = deprecated(),
+  sPPP = deprecated(),
+  weights = deprecated()
 )
 }
 \arguments{
-\item{data_sppps}{Data frame, data table or tibble containing at least three
-columns identifying region, product and respective sPPPs}
+\item{data_sppps}{A data frame or tibble with one row per region and basic heading,
+containing the sPPPs.}
 
-\item{data_weights}{Data frame, data table or tibble containing at least three
-columns identifying region, product and expenditure weights}
+\item{data_weights}{A data frame or tibble with one row per region and basic heading,
+containing the expenditure weights.}
 
-\item{product_heading}{column containing the product heading, typically following the COICOP classification}
+\item{heading}{Name of the column that identifies the basic heading, as a string.
+The column must have the same name in \code{data_sppps} and \code{data_weights}.}
 
-\item{region}{Identifier for regions}
+\item{region}{Name of the column that identifies the region, as a string.
+The column must have the same name in \code{data_sppps} and \code{data_weights}.}
 
-\item{sPPP}{Identifier for the basix heading sPPPs}
+\item{sppp}{Name of the column with the basic-heading sPPPs, as a string.}
 
-\item{weights}{Identifier for expenditure weights}
+\item{exp_weight}{Name of the column with the expenditure weights, as a string.}
 
-\item{complete_sppp}{value to be imputed for missing basic-heading PPPs}
+\item{complete_sppp}{Value used to replace missing sPPPs. With \code{NA} (default), missing
+sPPPs are not replaced.}
 
-\item{complete_sppp_message}{specifies the length of the warning message triggered by imputing PPPs through
-complete_sppp. When set to "short", the function prints a warning that some PPPs were imputed. Complete list
-of all region/heading pairs is obtained by setting it to "full".}
+\item{complete_sppp_message}{Either \code{"short"} (default), which warns that some sPPPs were
+imputed, or \code{"full"}, which also lists all imputed region/heading pairs.}
+
+\item{product_heading, sPPP, weights}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{heading},
+\code{sppp} and \code{exp_weight}.}
 }
 \value{
-Returns a data frame containing the variables indicating the region ("region"),
-basic heading ("product"), basic-heading PPP ("ppp_bh"), and expenditure weights ("exp_wght").
-This output can be directly fed into \code{index_laspeyres()}, \code{index_paasche()}, \code{index_fisher()},
-and \code{index_geks()}.
+A tibble with one row per region and basic heading and the columns
+\code{heading} (basic heading), \code{region}, \code{sppp} (basic-heading sPPP) and
+\code{exp_weight} (expenditure weight).
 }
 \description{
-\code{estim_index_link()} enables linking CPD estimation to index calculation within
-one pipe. Can fill in missing basic-heading PPPs with a value given by the user.
+Joins basic-heading sPPPs with expenditure weights and, if requested, fills in missing
+sPPPs. The result can be used directly as input for the index functions.
+}
+\details{
+The index functions need an sPPP for each region and basic heading. An sPPP can be
+missing because no prices were observed, or because a product costs the same in all
+regions and is not part of the price data. \code{complete_sppp} replaces all missing
+sPPPs with the same value.
+
+Imputing 1 means that the price level of the region is assumed to be equal to the
+reference price level of this basic heading. If the sPPPs were estimated with the default options of
+\code{\link[=estim_cpd]{estim_cpd()}}, this is the average of the regions with observed prices. If prices are missing
+although they differ between regions, the sPPPs of a similar basic heading are a better
+replacement; add them to \code{data_sppps} first.
 }
 \examples{
-\dontrun{
-# Generate the price and weight data and estimate CPD at basic-heading level
-dt1 <- pricelevels::rdata(
-  R = R, B = B, N = N,
-  weights = ~ r + n,
-  settings = list(par.sd = c(
-    lnP = 0.1, pi = exp(1),
-    delta = 0.5, error = 0.8
-  ))
-)
+library(dplyr, warn.conflicts = FALSE)
 
-dt1_wghts <- dt1 \%>\%
-  distinct(group, region, .keep_all = TRUE) \%>\%
-  select(group, region, weight)
-
-dt1_prices <- dt1 \%>\%
-  dplyr::select(group, region, product, price)
-
-dt1_basic_headings <- dt1_prices \%>\%
-  group_by(group) \%>\%
-  group_modify(~ {
-    estim_cpd(.x,
-      region = "region",
-      product = "product",
-      price = "price",
-      output = "sPPP"
-    )
-  }) \%>\%
+# Estimate sPPPs for each basic heading
+sppps <- sampledata_prices |>
+  group_by(heading) |>
+  group_modify(~ estim_cpd(.x)) |>
   ungroup()
 
-# Complete data
-# -> returns complete standardized data frame
+# Add expenditure weights and calculate the GEKS index
+estim_index_link(sppps, sampledata_weights) |>
+  index_geks()
 
-dt1_basic_headings \%>\%
-  estim_index_link(
-    data_sppps = .,
-    data_weights = dt1_wghts,
-    product_heading = "group",
-    region = "region",
-    sPPP = "sPPP",
-    weights = "weight",
-    complete_sppp = NA
-  )
+# Impute missing sPPPs with 1; this returns a warning
+sppps |>
+  filter(!(heading == "heading_1" & region == "region_1")) |>
+  estim_index_link(sampledata_weights, complete_sppp = 1)
 
-
-# Missing regional values
-# -> returns an incomplete standardized data frame
-
-dt1_basic_headings \%>\%
-  filter(!(region \%in\% c("1", "2") & group == "1")) \%>\%
-  estim_index_link(
-    data_sppps = .,
-    data_weights = dt1_wghts,
-    product_heading = "group",
-    region = "region",
-    sPPP = "sPPP",
-    weights = "weight",
-    complete_sppp = NA
-  )
-
-
-# Missing regional values: Imputation
-# -> returns a complete standardised data frame with a warnings,
-#    listing the region/heading imputations
-dt1_basic_headings \%>\%
-  filter(!(region \%in\% c("1", "2") & group == "1")) \%>\%
-  estim_index_link(
-    data_sppps = .,
-    data_weights = dt1_wghts,
-    product_heading = "group",
-    region = "region",
-    sPPP = "sPPP",
-    weights = "weight",
-    complete_sppp = 1
-  )
 }
-
+\seealso{
+\code{\link[=estim_cpd]{estim_cpd()}} for the previous step of the calculation; \code{\link[=index_geks]{index_geks()}} for the next step
 }

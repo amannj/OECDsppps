@@ -3,22 +3,22 @@
 #' `valid_index_data()` checks the validity of the input arguments used in the
 #' Laspeyres, Paasche, Fisher (and GEKS) index calculations
 #'
-#' Checks for negative subnational PPPs, negative expenditure weights,
+#' Checks for duplicate region/heading pairs, zero or negative subnational PPPs, negative expenditure weights,
 #' expenditure weights above 1, and expenditure weights summing to > 1
 #'
 #' @param data A data frame containing at least four columns including the
-#' region, product, PPPs, and expenditure weights
+#' region, basic heading, PPPs, and expenditure weights
 #' @param region Column containing the region
-#' @param product Column containing the product identifier
-#' @param ppp_bh Column containing the subnational PPPs
-#' @param exp_wght Column containing the expenditure weights
+#' @param heading Column containing the basic heading
+#' @param sppp Column containing the subnational PPPs
+#' @param exp_weight Column containing the expenditure weights
 #' @param output Controls the length of error messages triggered by the function. Under the default "truncated",
 #' error messages might not list all problematic region/heading pairs. Under "full", the function increases the
 #' length of the warning message, so that all problematic region/heading pairs are printed.
 #'
 #' @return Returns an error message if any of the checks fail. The error message specifies the
-#' reason, e.g., "Following region/product pairs have negative weights:", and lists the problematic
-#' region/product pairs.
+#' reason, e.g., "Following region/heading pairs have negative weights:", and lists the problematic
+#' region/heading pairs.
 #'
 #' @importFrom dplyr summarise
 #' @importFrom dplyr ungroup
@@ -32,9 +32,9 @@
 #' @noRd
 valid_index_data <- function(data,
                              region = "region",
-                             product = "product",
-                             ppp_bh = "ppp_bh",
-                             exp_wght = "exp_wght",
+                             heading = "heading",
+                             sppp = "sppp",
+                             exp_weight = "exp_weight",
                              output = "truncated") {
 
   if (output == "full") {
@@ -42,19 +42,25 @@ valid_index_data <- function(data,
     on.exit(options(old_opts), add = TRUE)
   }
 
+  # Columns and unique region/heading pairs
+  check_columns(data, c(region, heading, sppp, exp_weight))
+  if (anyDuplicated(data.frame(data[[region]], data[[heading]])) > 0) {
+    stop("Input data contains duplicate region/heading pairs.")
+  }
+
   # PPPs:
   # missing ppps
-  missing_ppps <- data %>%
-    select({{ region }}, {{ product }}, {{ ppp_bh }}) %>%
+  missing_ppps <- data |>
+    select(all_of(c(region, heading, sppp))) |>
     pivot_wider(
-      names_from = {{ product }},
-      values_from = {{ ppp_bh }}
-    ) %>%
-    pivot_longer(!c({{ region }}),
-      names_to = "product",
-      values_to = "ppp_bh"
-    ) %>%
-    filter(is.na(ppp_bh))
+      names_from = all_of(heading),
+      values_from = all_of(sppp)
+    ) |>
+    pivot_longer(!all_of(region),
+      names_to = "heading",
+      values_to = "sppp"
+    ) |>
+    filter(is.na(.data$sppp))
 
   # check: missing ppps
   missing_ppps_check <- nrow(missing_ppps) > 0
@@ -62,10 +68,10 @@ valid_index_data <- function(data,
   # warning: missing ppps
   if (missing_ppps_check) {
     stop(paste(
-      "Incomplete PPP matrix.\nMissing PPPs for the following region/product combinations:\n",
+      "Incomplete PPP matrix.\nMissing PPPs for the following region/heading combinations:\n",
       paste(
         paste(missing_ppps[[region]],
-          missing_ppps[[product]],
+          missing_ppps[["heading"]],
           sep = "/"
         ),
         collapse = "; "
@@ -73,36 +79,36 @@ valid_index_data <- function(data,
     ))
   }
 
-  # negative ppps
-  negative_ppps <- data[data[[ppp_bh]] < 0, ]
+  # zero or negative ppps
+  negative_ppps <- data[data[[sppp]] <= 0, ]
 
   # check: negative ppps
   negative_ppps_check <- nrow(negative_ppps) > 0
 
   # Expenditure weights:
   # missing weights
-  missing_exp_wghts <- data %>%
-    select({{ region }}, {{ product }}, {{ exp_wght }}) %>%
+  missing_exp_weights <- data |>
+    select(all_of(c(region, heading, exp_weight))) |>
     pivot_wider(
-      names_from = {{ product }},
-      values_from = {{ exp_wght }}
-    ) %>%
-    pivot_longer(!c({{ region }}),
-      names_to = "product",
-      values_to = "exp_wght"
-    ) %>%
-    filter(is.na(exp_wght))
+      names_from = all_of(heading),
+      values_from = all_of(exp_weight)
+    ) |>
+    pivot_longer(!all_of(region),
+      names_to = "heading",
+      values_to = "exp_weight"
+    ) |>
+    filter(is.na(.data$exp_weight))
 
   # check: missing weights
-  missing_exp_check <- nrow(missing_exp_wghts) > 0
+  missing_exp_check <- nrow(missing_exp_weights) > 0
 
   # warning: missing weights
   if (missing_exp_check) {
     stop(paste(
-      "\nIncomplete expenditure weights matrix.\nMissing weights for the following region/product combinations:\n",
+      "\nIncomplete expenditure weights matrix.\nMissing weights for the following region/heading combinations:\n",
       paste(
-        paste(missing_exp_wghts[[region]],
-              missing_exp_wghts[[product]],
+        paste(missing_exp_weights[[region]],
+              missing_exp_weights[["heading"]],
               sep = "/"
         ),
         collapse = "; "
@@ -111,22 +117,22 @@ valid_index_data <- function(data,
   }
 
   # negative weights
-  negative_exp_wghts <- data[data[[exp_wght]] < 0, ]
+  negative_exp_weights <- data[data[[exp_weight]] < 0, ]
 
   # weights above 1
-  above_one_exp_wghts <- data[data[[exp_wght]] > 1, ]
+  above_one_exp_weights <- data[data[[exp_weight]] > 1, ]
 
   # non-unity regional sums
-  non_unity_regional_sums <- data %>%
-    group_by(.data[[region]]) %>%
-    summarise(regional_sum = sum(.data[[exp_wght]])) %>%
+  non_unity_regional_sums <- data |>
+    group_by(.data[[region]]) |>
+    summarise(regional_sum = sum(.data[[exp_weight]])) |>
     filter(!near(regional_sum, 1))
 
   # check: negative weights
-  negative_exp_check <- nrow(negative_exp_wghts) > 0
+  negative_exp_check <- nrow(negative_exp_weights) > 0
 
   # check: weights above 1
-  above_one_check <- nrow(above_one_exp_wghts) > 0
+  above_one_check <- nrow(above_one_exp_weights) > 0
 
   # check: non-unity regional sums
   unity_sum_check <- nrow(non_unity_regional_sums) > 0
@@ -135,11 +141,11 @@ valid_index_data <- function(data,
     paste("Input data unsuitable for index calculation, for the following reasons:\n",
           if(negative_ppps_check) {
             paste(
-              "- Following region/product pairs have negative PPPs:\n",
+              "- Following region/heading pairs have zero or negative PPPs:\n",
               paste(
                 paste(
                   negative_ppps[[region]],
-                  negative_ppps[[product]],
+                  negative_ppps[[heading]],
                   sep = "/"
                 ),
                 collapse = "; "
@@ -149,11 +155,11 @@ valid_index_data <- function(data,
           },
           if(negative_exp_check) {
             paste(
-              "- Following region/product pairs have negative weights:\n",
+              "- Following region/heading pairs have negative weights:\n",
               paste(
                 paste(
-                  negative_exp_wghts[[region]],
-                  negative_exp_wghts[[product]],
+                  negative_exp_weights[[region]],
+                  negative_exp_weights[[heading]],
                   sep = "/"
                 ),
                 collapse = "; "
@@ -163,11 +169,11 @@ valid_index_data <- function(data,
           },
           if(above_one_check) {
             paste(
-              "- Following region/product pairs have weights exceeding 1:\n",
+              "- Following region/heading pairs have weights exceeding 1:\n",
               paste(
                 paste(
-                  above_one_exp_wghts[[region]],
-                  above_one_exp_wghts[[product]],
+                  above_one_exp_weights[[region]],
+                  above_one_exp_weights[[heading]],
                   sep = "/"
                 ),
                 collapse = "; "
@@ -202,25 +208,22 @@ valid_index_data <- function(data,
 #' @noRd
 matrix_generator <- function(data,
                              region = "region",
-                             product = "product",
+                             heading = "heading",
                              values = "values") {
   # generate the matrix
-  output_matrix <- data %>%
-    select({{ region }}, {{ product }}, {{ values }}) %>%
+  output_matrix <- data |>
+    select(all_of(c(region, heading, values))) |>
     pivot_wider(
-      names_from = {{ product }},
-      values_from = {{ values }}
-    ) %>%
-    tibble::remove_rownames() %>%
-    {
-      m <- .
-      matrix <- m %>%
-        select(-{{ region }}) %>%
-        as.matrix()
-      rownames(matrix) <- m %>%
-        pull(1)
-      matrix
-    }
+      names_from = all_of(heading),
+      values_from = all_of(values)
+    ) |>
+    tibble::remove_rownames()
+
+  region_names <- output_matrix |> pull(1)
+  output_matrix <- output_matrix |>
+    select(-all_of(region)) |>
+    as.matrix()
+  rownames(output_matrix) <- region_names
 
   return(output_matrix)
 }
