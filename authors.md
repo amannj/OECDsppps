@@ -9,7 +9,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/amannj/OECDsppps/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/amannj/OECDsppps/blob/v0.1.0/DESCRIPTION)
 
 Amann J (2027). *OECDsppps: Estimate and Validate Subnational Purchasing
 Power Parities*. R package version 0.1.0,
