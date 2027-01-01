@@ -3,24 +3,28 @@
 \docType{data}
 \name{sampledata_weights}
 \alias{sampledata_weights}
-\title{Sample expenditure shares}
+\title{Sample Expenditure Shares}
 \format{
-A data frame with 25 rows and 3 columns containing the variables
-\itemize{
-\item "heading" (typically in reference to the COICOP or related classification),
-\item "region" (the subnational, spatial identifier), and
-\item "exp_wght" (the generic expenditure shares for the corresponding heading and region).
+\subsection{\code{sampledata_weights}}{
+
+A data frame with 25 rows and 3 columns:
+
+\describe{
+\item{heading}{Basic heading, typically a code of COICOP or a related classification}
+\item{region}{Region}
+\item{exp_weight}{Expenditure share of the basic heading in the region}
+}
 }
 }
 \source{
-See R package  \href{https://CRAN.R-project.org/package=pricelevels}{ pricelevels: Spatial Price Level Comparisons}
+R package \href{https://CRAN.R-project.org/package=pricelevels}{pricelevels: Spatial Price Level Comparisons}
 }
 \usage{
 sampledata_weights
 }
 \description{
-Sample expenditure shares for 5 regions, and 5 product groups,
-created using the \code{rdata()} function from the \pkg{pricelevels} package; see
+Synthetic expenditure shares for 5 regions and 5 product groups,
+created with the function \code{rdata()} of the package \pkg{pricelevels}; see
 \insertCite{pricelevels;textual}{OECDsppps}.
 }
 \examples{

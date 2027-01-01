@@ -7,75 +7,96 @@
 valid_gpt(
   data,
   price = "price",
-  price_level = "price_level",
-  item = "item",
+  sppp = "sppp",
+  product = "product",
   n_iteration = 1000,
-  sensitivity_weights = NULL,
-  gpc_weight = NULL
+  weights_sensitivity = NULL,
+  weights_gpc = NULL,
+  min_prices = 3,
+  item = deprecated(),
+  price_level = deprecated(),
+  sensitivity_weights = deprecated(),
+  gpc_weight = deprecated()
 )
 }
 \arguments{
-\item{data}{Data frame, data table or tibble containing at least three
-columns identifying item, price and price level}
+\item{data}{A data frame or tibble with one row per region and product. Missing prices must be
+included as \code{NA}. Leave out a row only if the product is not sold in the region.}
 
-\item{price}{contains the item-level price quotes}
+\item{price}{Name of the column with the prices, as a string.}
 
-\item{price_level}{contains the estimated price level; typically the CPD estimates}
+\item{sppp}{Name of the column with the estimated regional price levels, typically from
+\code{\link[=estim_cpd]{estim_cpd()}}, as a string.}
 
-\item{item}{contains the item identifier; typically the product}
+\item{product}{Name of the column that identifies the product, as a string.}
 
-\item{n_iteration}{number of permutation replicates (A); default is 1000}
+\item{n_iteration}{Number of replicates; default is 1000. Replicates without a defined
+coefficient are left out, so that \mjseqn{A} can be smaller.}
 
-\item{sensitivity_weights}{optional weights to be used in the calculation of the sensitivity index}
+\item{weights_sensitivity}{Name of a column with weights for the calculation of the sensitivity,
+as a string; default is \code{NULL} (no weights).}
 
-\item{gpc_weight}{optional weights to be used in the calculation of the gap pattern coefficient}
+\item{weights_gpc}{Name of a column with weights for the calculation of the coefficient,
+as a string; default is \code{NULL} (no weights). Typically the share of the product in the expenditure
+on all observed products of the region. The weight of an product is its average weight in the regions
+with a price, times its number of regions. The weight of a pair of products is the sum of both.}
+
+\item{min_prices}{Minimum number of prices that an product needs for the calculation of its
+sensitivity; default is 3. Items with fewer prices are not part of the coefficient, unless
+they have at least two prices and all are identical.}
+
+\item{item, price_level, sensitivity_weights, gpc_weight}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+Use \code{product}, \code{sppp}, \code{weights_sensitivity} and \code{weights_gpc}.}
+}
+\value{
+A list with two numbers:
+\itemize{
+\item \code{coefficient}: the observed coefficient;
+\item \code{p_value}: the p-value of the test.
+}
 }
 \description{
-\code{valid_gpt()} calculates the gap pattern test
+\loadmathjax
+Tests whether the gap pattern coefficient could be the result of prices missing at random.
 }
 \details{
-The gap pattern test assesses how unusual the observed value of the gap pattern test,
-obtained through \code{valid_gpc()}, is under the null hypothesis of no systematic relationship
-between price-level sensitivity and missingness.  A \verb{Gap Pattern Coefficient} of G = 0
-idicates the absence of a systematic relationship between price-level sensitivity
-and missingness in the observed dataset and a \verb{Gap Pattern Test p-value} indicates
-whether the null hypothesis of G = 0 can be rejected or not;  see
-\insertCite{auergap;textual}{OECDsppps},
-for more information.
+The test assesses how unusual the observed gap pattern coefficient is under the null hypothesis
+that there is no systematic relationship between price-level sensitivity and missing prices;
+see \code{\link[=valid_gpc]{valid_gpc()}} and \insertCite{auergap;textual}{OECDsppps}.
 
-The test calculates A permutation replicates (\mjseqn{G^{(a)}}) of the gap pattern coefficient (\mjseqn{G}) by permuting the
-observed missingness measure across items.The p-value of the test is then obtained as
+The test keeps the total number of missing prices, but spreads them at random over all pairs of
+regions and products in \code{data}. This is repeated to obtain \mjseqn{A} replicates
+\mjseqn{G^{(a)}} of the coefficient \mjseqn{G}. The sensitivities and weights of the products stay
+the same. The p-value of the test is
 \mjdeqn{p = \frac{K+1}{A+1}}{p = \frac{K+1}{A+1}}
 where
-\mjdeqn{K = \sum_{a=1}^{A}1(\lvert G^{(a)}\rvert) \ge (\lvert G \rvert)}{K = \sum_{a=1}^{A}1(\lvert G^{(a)}\rvert) \ge (\lvert G \rvert)}
+\mjdeqn{K = \sum_{a=1}^{A}1(\lvert G^{(a)}\rvert \ge \lvert G \rvert)}{K = \sum_{a=1}^{A}1(\lvert G^{(a)}\rvert \ge \lvert G \rvert)}
 
-See \insertCite{auergap;textual}{OECDsppps} for more information.
+The smallest p-value that can be reached depends on the number of products and the
+missingness pattern. With very few products, the test cannot reject the null
+hypothesis. If all products have the same share of missing prices, the coefficient is not
+defined and the function returns \code{NA}.
+
+Estimate the price levels with \code{\link[=estim_cpd]{estim_cpd()}} rather than with GEKS: the simulations in
+\insertCite{auergap;textual}{OECDsppps} show that the test rejects too often with GEKS price levels.
+
+Use \code{\link[=set.seed]{set.seed()}} to obtain the same p-value each time.
 }
 \examples{
+# Remove some prices at random
+set.seed(123)
+prices <- sampledata_prices
+prices$price[sample(nrow(prices), 20)] <- NA
 
-suppressPackageStartupMessages(library(dplyr))
-suppressPackageStartupMessages(library(tibble))
-suppressPackageStartupMessages(library(purrr))
-library(OECDsppps)
-nrmissing_prices <- tibble(
-  product = rep(c("Goods", "Services", "Housing"), each = 4),
-  region = rep(c("A", "B", "C", "D"), 3),
-  price = c(5, 6, NA, 5, 7, 8, 8, 9, 3, 4, 6, 8),
-  weight = 1 / 3
-)
-# Take complete price quotes
-nrmissing_gpt <- nrmissing_prices |>
-  # Calculate price levels based on CPD
-  left_join(estim_cpd(nrmissing_prices) |> rename("price_level" = sPPP))
+# Add the price levels estimated with the CPD method
+prices <- merge(prices, estim_cpd(prices))
 
-# Gap Pattern Coefficient
-valid_gpt(nrmissing_gpt,
-  item = "product",
-  price = "price",
-  price_level = "price_level"
-)
+valid_gpt(prices)
 
 }
 \references{
 \insertAllCited{}
+}
+\seealso{
+\code{\link[=valid_gpc]{valid_gpc()}} for the coefficient
 }

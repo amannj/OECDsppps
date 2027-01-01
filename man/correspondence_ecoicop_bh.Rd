@@ -3,11 +3,11 @@
 \docType{data}
 \name{correspondence_ecoicop_bh}
 \alias{correspondence_ecoicop_bh}
-\title{ECOICOP 2016 - Eurostat PPP Basic Headings correspondence table}
+\title{Correspondence Table: ECOICOP 2016 to Eurostat PPP Basic Headings}
 \format{
-\subsection{\code{concordance_ecoicop2bh}}{
+\subsection{\code{correspondence_ecoicop_bh}}{
 
-A data frame with 358 rows and 5 columns containing the concordance to map ECOICOP codes onto BHs.
+A data frame with 358 rows and 5 columns that map ECOICOP codes to basic headings:
 
 \describe{
 \item{ecoicop1_code}{ECOICOP1 code}

@@ -4,11 +4,11 @@
 \name{OECDsppps-package}
 \alias{OECDsppps}
 \alias{OECDsppps-package}
-\title{OECDsppps: Calculating Subnational Purchasing Power Parities (sPPPs) in OECD Regions}
+\title{OECDsppps: Estimate and Validate Subnational Purchasing Power Parities}
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-An R package for calculating subnational purchasing power parities (sPPPs) in OECD regions in support of the OECD project "Towards measuring purcahsing power parity across OECD regions". The package provides processing, validation, aggregation and estimation for the purpose of constructing subnational PPPs.
+A workflow for producing subnational purchasing power parities (PPPs) from the price microdata behind consumer price indices, with validation at each stage. Checks item-level prices, expenditure weights and missing-price patterns, including the gap pattern test of von Auer (2026) \url{https://www.uni-trier.de/fileadmin/fb4/prof/VWL/EWF/Research_Papers/2026-09.pdf}. Estimates parities for basic headings with the country-product-dummy method of Summers (1973) \doi{10.1111/j.1475-4991.1973.tb00870.x} and aggregates them with the Laspeyres, Paasche, Fisher and Gini-Elteto-Koves-Szulc (GEKS) indices described in World Bank (2013) \doi{10.1596/978-0-8213-9728-2}. The functions for item-level prices also run directly on database tables, for example for scanner data.
 }
 \seealso{
 Useful links:
@@ -20,11 +20,16 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}:  OECD \email{juergen.amann@oecd.org}
+\strong{Maintainer}: Juergen Amann \email{amannj.work@gmail.com}
 
 Authors:
 \itemize{
-  \item  OECD \email{juergen.amann@oecd.org}
+  \item Juergen Amann \email{amannj.work@gmail.com}
+}
+
+Other contributors:
+\itemize{
+  \item Marek Šedivý [contributor]
 }
 
 }

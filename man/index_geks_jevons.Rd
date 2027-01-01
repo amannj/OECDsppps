@@ -2,7 +2,7 @@
 % Please edit documentation in R/index.R
 \name{index_geks_jevons}
 \alias{index_geks_jevons}
-\title{The GEKS-Jevons index}
+\title{GEKS-Jevons Price Index}
 \usage{
 index_geks_jevons(
   data,
@@ -12,42 +12,49 @@ index_geks_jevons(
 )
 }
 \arguments{
-\item{data}{A data frame or tibble containing at least three columns identifying
-region, product, and prices.}
+\item{data}{A data frame or tibble with one row per region and product.}
 
-\item{region}{Identifier for regions}
+\item{region}{Name of the column that identifies the region, as a string.}
 
-\item{product}{Product identifier}
+\item{product}{Name of the column that identifies the product, as a string.}
 
-\item{price}{Identifier for prices}
+\item{price}{Name of the column with the average price of each region and product, as a string.}
+}
+\value{
+A tibble with one row for each pair of regions and the columns
+\itemize{
+\item \code{base_region}: the base region \mjseqn{j};
+\item \code{region}: the region \mjseqn{k} that is compared with the base region;
+\item \code{geks_jevons_index}: the GEKS-Jevons index of \code{region} relative to \code{base_region}.
+}
 }
 \description{
 \loadmathjax
-\code{index_geks_jevons()} in \pkg{OECDsppps} calculates the matrix of GEKS-Jevons indices. It
-returns a data frame containing the base region, region, and the respective indices;
-see \emph{Details} and
-\insertCite{worldbank2013;textual}{OECDsppps},
-for more information.
+Calculates the GEKS-Jevons index for all pairs of regions. The index is based on
+item-level prices and does not need expenditure weights.
 }
 \details{
-The function returns a data frame containing the following variables: 'base_region', 'region',
-'geks_jevons_index' (final indices).
+The Jevons index of two regions is the geometric average of the price ratios of all products
+priced in both regions. The GEKS method then combines the Jevons indices of all pairs of
+regions, so that direct and indirect comparisons give the same result.
+
+Each pair of regions needs at least one product priced in both regions;
+otherwise, the function stops with an error.
+
+See \insertCite{worldbank2013;textual}{OECDsppps} for more information.
 }
 \examples{
-suppressPackageStartupMessages(library(dplyr))
-suppressPackageStartupMessages(library(tidyr))
-suppressPackageStartupMessages(library(tibble))
-tibble(
-  product = c("item_1", "item_2", "item_3"),
-  region_1 = c(5, 7, 3),
-  region_2 = c(5, 8, NA),
-  region_3 = c(NA, 8, 6),
-  region_4 = c(5, NA, 8)
-) \%>\%
-  pivot_longer(!product, names_to = "region", values_to = "price") \%>\%
-  index_geks_jevons()
+prices <- data.frame(
+  product = rep(c("item_1", "item_2", "item_3"), times = 4),
+  region = rep(c("A", "B", "C", "D"), each = 3),
+  price = c(5, 7, 3, 5, 8, NA, NA, 8, 6, 5, NA, 8)
+)
+index_geks_jevons(prices)
 
 }
 \references{
 \insertAllCited{}
+}
+\seealso{
+\code{\link[=index_geks]{index_geks()}} for the GEKS index with expenditure weights
 }

@@ -2,70 +2,80 @@
 % Please edit documentation in R/valid.R
 \name{valid_pot}
 \alias{valid_pot}
-\title{The "Price Observation Table"}
+\title{Price Observation Table}
 \usage{
 valid_pot(
   data,
-  price_quote = "Reference quantity price",
+  price = "price",
   t_value = 2,
-  rta = 0.5
+  rta = 0.5,
+  price_quote = deprecated()
 )
 }
 \arguments{
-\item{data}{Data frame or tibble containing at least one column with
-individual item-level price quotes.}
+\item{data}{A data frame, tibble or database table with one row per price quote, typically grouped by product.}
 
-\item{price_quote}{Column containing the individual item-level price quotes,
-which should be based on the
-"reference quantity price"; see \emph{Details} for more information.}
+\item{price}{Name of the column with the item-level price quotes, as a string.
+The prices should be reference quantity prices; see \emph{Details}.}
 
-\item{t_value}{Critical value of T-value test; default is 2.}
+\item{t_value}{Critical value of the t-value test; default is 2.}
 
-\item{rta}{Critical value of ratio-to-average test; default is 0.5.}
+\item{rta}{Lower critical value of the ratio-to-average test; default is 0.5. The upper critical
+value is \code{2 - rta}, so that the default range is 0.5 to 1.5.}
+
+\item{price_quote}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{price}.}
+}
+\value{
+\code{data} with four additional columns:
+\itemize{
+\item \code{ratio_test} and \code{t_test}: the test statistics;
+\item \code{ratio_test_flag} and \code{t_test_flag}: \code{TRUE} if the price quote
+fails the test.
+}
 }
 \description{
 \loadmathjax
-\code{valid_pot} creates the "Price Observation Table";
-by calculating two \emph{individual price outlier statistics} for the
-individual item-level price quotes,  the \emph{ratio-to-average price test} and the \emph{t-value test};
-\insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
-All item-level price
-quotes that do not pass the two tests are flagged in columns
-\verb{Ratio-to-average price test FLAG} and \verb{T-value test FLAG}, respectively.
-The item-level price quotes should be based on the
-\strong{reference quantity price};
-see \emph{Details} and \insertCite{@worldbank2013;textual}{OECDsppps},
-Table 9.1a. for more information.
+Flags individual price quotes that fail the ratio-to-average test or the t-value test.
 }
 \details{
-\strong{Reference quantity price:} Scales the observed price to the quantity
-that \emph{should} be surveyed. It is defined as:
+The tests are calculated within the groups of \code{data}. Group the data by product with
+\code{\link[dplyr:group_by]{dplyr::group_by()}} first, so that each price quote is compared with
+other quotes of the same product. See Table 9.1a in
+\insertCite{worldbank2013;textual}{OECDsppps}, and also
+\insertCite{icp2021;textual}{OECDsppps} and
+\insertCite{europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
+
+\strong{Reference quantity price:} The observed price, scaled to the quantity that \emph{should}
+be surveyed:
 \mjdeqn{Reference~quantity~price = \frac{Observed~price}{Observed~quantity} \times Reference~quantity}{Reference~quantity~price = \frac{Observed~price}{Observed~quantity} \times Reference~quantity}
-whenever the measurement unit of observed quantity is identical to the measurement unit of the reference quantity.
+The observed quantity and the reference quantity must have the same measurement unit.
 
 \strong{Ratio-to-average price test:} The ratio of an individual price observation
-\mjseqn{i}, \mjseqn{P_{i}}, of a specific product \mjseqn{j} and the observed average
-price for the product, \mjseqn{\mu_j}. An observed price passes the this test
-if the ratio is between 0.5 and 1.5. This simple check flags potential outlier values
-without relying on standard deviation, which can itself be distorted by outliers:
+\mjseqn{i} of product \mjseqn{j}, \mjseqn{p_{ij}}, and the average
+price of the product, \mjseqn{\mu_j}. An observed price passes this test
+if the ratio is between 0.5 and 1.5. This simple check does not rely on the standard
+deviation, which can itself be distorted by outliers:
 \mjdeqn{ratio-to-average = p_{ij}/\mu_j}{ratio-to-average = p_{ij}/\mu_j}
 
-\strong{T-value test}: The ratio of the deviation of an individual price observation
-from the average reference quantity price for the product and the standard
-deviation of the product. To pass the test, the ratio must be between -2.0 and 2.0
-(any value outside that range is suspect because it falls outside the 95 percent confidence interval):
-\mjdeqn{t-val = (p_{ij} - \mu_{P_j}) / \sigma_{P_j}}{t-val = (p_{ij} - \mu_{P_j}) / \sigma_{P_j}}
+\strong{T-value test:} The deviation of an individual price observation
+from the average price of the product, divided by the standard
+deviation of the product. An observed price passes this test if the ratio is between -2 and 2;
+values outside this range fall outside the 95 percent confidence interval:
+\mjdeqn{t-val = (p_{ij} - \mu_{j}) / \sigma_{j}}{t-val = (p_{ij} - \mu_{j}) / \sigma_{j}}
+If all prices in a group are identical, the t-value is set to 0 and the price
+quotes are not flagged.
 }
 \examples{
-suppressPackageStartupMessages(library(dplyr))
-library(OECDsppps)
+library(dplyr, warn.conflicts = FALSE)
 uk_cpi |>
-  select(Year, `Product code`, `Reference quantity price`) |>
-  group_by(Year, `Product code`) |>
-  valid_pot(price_quote = "Reference quantity price") |>
-  head()
+  select(product, region, price) |>
+  group_by(product) |>
+  valid_pot()
 
 }
 \references{
 \insertAllCited{}
+}
+\seealso{
+\code{\link[=valid_apt]{valid_apt()}} for tests of the average prices
 }

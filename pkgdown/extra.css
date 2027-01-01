@@ -52,17 +52,18 @@ h2 {
   font-weight: 700;
 }
 
-.navbar-nav .nav-link {
-  color: #7089bd !important;
+.navbar .navbar-nav .nav-link {
+  color: #ffffff !important;
   font-weight: 500;
 }
 
-.navbar-nav .nav-link:hover {
-  color: #d6e4ff !important;
+.navbar .navbar-nav .nav-link:hover {
+  color: #ffffff !important;
 }
 
-.navbar-nav .nav-link:active {
-  color: #08257b !important;
+.navbar .navbar-nav .nav-link:active,
+.navbar .navbar-nav .nav-link.active {
+  color: #ffffff !important;
 }
 
 
@@ -110,6 +111,47 @@ a:hover {
 
 .template-article aside a {
   color: #003A8C !important;
+}
+
+/* "On this page": dark blue on white, without grey background */
+#toc > .nav a.nav-link {
+  color: #08257b !important;
+  font-size: 0.95rem;
+}
+
+#toc > .nav a.nav-link:hover,
+#toc > .nav a.nav-link:focus,
+#toc > .nav a.nav-link.active {
+  background-color: #e8eefa;
+}
+
+#toc > .nav a.nav-link.active {
+  font-weight: 700;
+}
+
+#toc .header-section-number {
+  color: inherit;
+}
+
+/* Menu "Articles": dark blue on white */
+.navbar .dropdown-menu {
+  background-color: #ffffff;
+  border: 1px solid #c9d3e6;
+}
+
+.navbar .dropdown-item {
+  color: #08257b;
+}
+
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus,
+.navbar .dropdown-item.active {
+  color: #08257b;
+  background-color: #e8eefa;
+}
+
+.navbar .dropdown-divider {
+  border-top-color: #c9d3e6;
 }
 
 /* ---------- Code ---------- */

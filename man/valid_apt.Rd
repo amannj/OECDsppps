@@ -2,69 +2,66 @@
 % Please edit documentation in R/valid.R
 \name{valid_apt}
 \alias{valid_apt}
-\title{The "Average Price Table"}
+\title{Average Price Table}
 \usage{
-valid_apt(data, price_quote = "Reference quantity price")
+valid_apt(data, price = "price", price_quote = deprecated())
 }
 \arguments{
-\item{data}{A data frame or tibble containing at least one column with
-individual item-level price quotes.}
+\item{data}{A data frame, tibble or database table with one row per price quote, typically grouped by product.}
 
-\item{price_quote}{Column containing the individual item-level price quotes,
-which should be based on the
-"reference quantity price"; see \emph{Details} for more information.}
+\item{price}{Name of the column with the item-level price quotes, as a string.
+The prices should be reference quantity prices; see \emph{Details}.}
+
+\item{price_quote}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{price}.}
+}
+\value{
+A tibble with one row per group, the grouping columns, and
+\itemize{
+\item \code{n_obs}: number of price quotes that are not missing;
+\item \code{average_price}, \code{max_price}, \code{min_price} and \code{sd_price} (standard deviation);
+\item \code{max_min_ratio} and \code{variation} (coefficient of variation): the test statistics;
+\item \code{max_min_ratio_flag} and \code{variation_flag}: \code{TRUE} if the group fails the test.
+}
 }
 \description{
 \loadmathjax
-\code{valid_apt()} creates the "Average Price Table" containing:
-\itemize{
-\item \verb{Number of observations} - Number of observations by group as specified by \code{group_by()}
-\item \code{Average}- Average price based on item-level price quotes by group as specified by \code{group_by()}
-\item \code{Maximum}- Highest price based on item-level price quotes by group as specified by \code{group_by()}
-\item \code{Minimum} - Lowest price based on item-level price quotes by group as specified by \code{group_by()}
-\item \verb{Standard deviation} - Standard deviation based on item-level price quotes by group as specified by \code{group_by()}
-\item \verb{max-min ratio test} and \verb{Coefficient of variation test} - see \emph{Details} for more information
-All item-level price
-quotes that do not pass the two tests are flagged in columns
-\verb{Max-min ratio FLAG} and\verb{Coefficient of variation FLAG}, respectively;
-\insertCite{@see @worldbank2013, @icpGuideCompilationSubnational2021 and @europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
-}
+Summarises prices by group and flags groups with an unusually wide price range.
 }
 \details{
-\strong{Reference quantity price:} Scales the observed price to the quantity
-that \emph{should} be surveyed. It is defined as:
-\mjdeqn{Reference~quantity~price = \frac{Observed~price}{Observed~quantity} \times Reference~quantity}{Reference~quantity~price = \frac{Observed~price}{Observed~quantity} \times Reference~quantity}
-whenever the measurement unit of observed quantity is identical to the measurement unit of the reference quantity.
+The statistics are calculated for each group of \code{data}. Group the data by product (and region)
+with \code{\link[dplyr:group_by]{dplyr::group_by()}} first. See Tables 9.2a and 9.2b in
+\insertCite{worldbank2013;textual}{OECDsppps}, and also
+\insertCite{icp2021;textual}{OECDsppps} and
+\insertCite{europeanunionEurostatOECDMethodologicalManual2024;textual}{OECDsppps}.
 
-\strong{Max-min ratio test:} The ratio between the maximal and minimal observed price
-for product \mjseqn{j}, \mjseqn{p_j}. Products where the maximal observed price is more than twice
-as big as the minimum are flagged in \verb{Max-min ratio FLAG}:
+\strong{Reference quantity price:} The observed price, scaled to the quantity that \emph{should}
+be surveyed:
+\mjdeqn{Reference~quantity~price = \frac{Observed~price}{Observed~quantity} \times Reference~quantity}{Reference~quantity~price = \frac{Observed~price}{Observed~quantity} \times Reference~quantity}
+The observed quantity and the reference quantity must have the same measurement unit.
+
+\strong{Max-min ratio test:} The ratio between the highest and lowest observed price
+of product \mjseqn{j}. Products with a ratio above 2 are flagged:
 \mjdeqn{max-min~ratio = max(p_j)/min(p_j)}{max-min~ratio = max(p_j)/min(p_j)}
 
-\strong{Coefficient-of-variation test:} The standard deviation \mjseqn{\sigma_{p_j}}
-of product  \mjseqn{j}'s price \mjseqn{p_j}
-expressed as a percentage of the average price for the product,  \mjseqn{\mu_{p_j}}. Products
-with a coefficient of variation greater than 20\% will be flagged in \verb{Coefficient of variation FLAG}:
-\mjdeqn{coefficient-to-variation: \sigma_{p_j} / \mu_{p_j}}{coefficient-to-variation: \sigma_{p_j} / \mu_{p_j}}
+\strong{Coefficient-of-variation test:} The standard deviation \mjseqn{\sigma_{p_j}} of the prices
+of product \mjseqn{j}, divided by the average price of the product, \mjseqn{\mu_{p_j}}. Products
+with a coefficient of variation above 0.2 (20 percent) are flagged:
+\mjdeqn{coefficient~of~variation = \sigma_{p_j} / \mu_{p_j}}{coefficient~of~variation = \sigma_{p_j} / \mu_{p_j}}
 
-\strong{Using the "Average Price Table" for additional validation:}
-In addition to the raw data validation, \code{valid_apt()} can be used to check for
-outliers in the \emph{household expenditure share} as well as price estimates
-from the \emph{CPD regression} model, in which cases the input argument \code{value}
-takes either the reported item-level household expenditure shares, or \code{sPPP}
-estimates, respectively.
+\strong{Other uses:} \code{valid_apt()} can also check household expenditure shares or the sPPPs
+estimated with \code{\link[=estim_cpd]{estim_cpd()}} for outliers. In these cases, the argument \code{price} takes the name of the
+column with the expenditure shares or the sPPPs.
 }
 \examples{
-suppressPackageStartupMessages(library(dplyr))
-library(OECDsppps)
+library(dplyr, warn.conflicts = FALSE)
 uk_cpi |>
-  select(Year, Region, `Product code`, `Reference quantity price`) |>
-  group_by(Year, Region, `Product code`) |>
-  valid_apt(price_quote = "Reference quantity price") |>
-  head(n = 2) |>
-  t()
+  group_by(region, product) |>
+  valid_apt()
 
 }
 \references{
 \insertAllCited{}
+}
+\seealso{
+\code{\link[=valid_pot]{valid_pot()}} for tests of individual price quotes
 }

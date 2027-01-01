@@ -2,72 +2,62 @@
 % Please edit documentation in R/valid.R
 \name{valid_outlier_plot}
 \alias{valid_outlier_plot}
-\title{sPPPs outlier plot}
+\title{Outlier Plot for sPPPs}
 \usage{
 valid_outlier_plot(
   data,
-  sPPPs = "sPPP",
+  sppp = "sppp",
   title = NULL,
   facet_var = NULL,
   facet_ncol = NULL,
   facet_scale = "fixed",
   bins = 70,
   outlier_cutoffs = c(1.5, 0.5),
-  xlim_range = NULL
+  xlim_range = NULL,
+  sPPPs = deprecated()
 )
 }
 \arguments{
-\item{data}{A data frame or tibble containing at least one column with
-the subnational Purchasing Power Parity indices}
+\item{data}{A data frame or tibble with one row per sPPP, for example the output of \code{\link[=estim_cpd]{estim_cpd()}}.}
 
-\item{sPPPs}{Vector with subnational Purchasing Power Parities}
+\item{sppp}{Name of the column with the sPPPs, as a string.}
 
-\item{title}{Option to add a plot title; default is NULL}
+\item{title}{Title of the plot; default is \code{NULL} (no title).}
 
-\item{facet_var}{Option to wraps a 1d sequence of panels into 2d based on
-the provided variable following ggplot2's \code{facet_wrap()}; default is NULL}
+\item{facet_var}{Name of a column, as a string, to draw one panel for each of its values;
+default is \code{NULL} (one panel). See \code{\link[ggplot2:facet_wrap]{ggplot2::facet_wrap()}}.}
 
-\item{facet_ncol}{Option to change the number of column of the created
-facets following ggplot2's \code{facet_wrap()} argument \code{ncol};
-default is 2 if \code{facet_var} is used}
+\item{facet_ncol}{Number of columns in which the panels are arranged. If \code{facet_var} is used,
+the default is 2.}
 
-\item{facet_scale}{Option to change wheterhe the facet scales should be fixed
-(\code{"fixed"}, the default), free (\code{"free"}), or free in one
-dimension (\code{"free_x"}, \code{"free_y"}); default is \code{"fixed"}}
+\item{facet_scale}{Whether the axes of all panels are the same (\code{"fixed"}, the default),
+different (\code{"free"}), or different in one dimension (\code{"free_x"} or \code{"free_y"}).}
 
-\item{bins}{Number of bins following ggplots' \code{geom_histogram()} argument \code{bins};  Default is \code{70}}
+\item{bins}{Number of bins of the histogram; default is 70.}
 
-\item{outlier_cutoffs}{Cutoffs to highlight potential outliers in
-the plot and need to be provided as a vector
-as \code{outlier_cutoffs = c(upper_limit, lower_limit)};
-default is \code{1.5} and \code{0.5}, i.e. \code{outlier_cutoffs = c(1.5, 0.5)}}
+\item{outlier_cutoffs}{Cutoffs outside which values are highlighted, as \code{c(upper, lower)};
+default is \code{c(1.5, 0.5)}.}
 
-\item{xlim_range}{Limits for the x and y axes, following
-ggplot2's \code{coord_cartesian()} argument and need to be provided as a vector
-as \code{outlier_cutoffs = c(upper_limit, lower_limit)}; default is NULL}
+\item{xlim_range}{Limits of the x axis, as \code{c(lower, upper)}; default is \code{NULL}. See
+\code{\link[ggplot2:coord_cartesian]{ggplot2::coord_cartesian()}}.}
+
+\item{sPPPs}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{sppp}.}
+}
+\value{
+A ggplot object.
 }
 \description{
-\code{valid_outlier_plot()} produces some simple validation plots to check
-subnational PPP estimates for potential outliers
+Plots the distribution of sPPPs and highlights values outside the chosen cutoffs.
 }
 \examples{
-\dontrun{
-uk_cpi |>
-  select(Year,
-    region = "Region",
-    product = "Product code",
-    price = "Reference quantity price"
-  ) |>
-  mutate(
-    region = as.factor(region),
-    product = as.factor(product)
-  ) |>
-  estim_cpd() |>
+library(dplyr, warn.conflicts = FALSE)
+sampledata_prices |>
+  group_by(heading) |>
+  group_modify(~ estim_cpd(.x)) |>
   valid_outlier_plot(
-    title = "sPPPs outlier with adjusted outlier cutoffs",
-    # Adjust outlier cutoffs (default is 1.5 and 0.5)
-    outlier_cutoffs = c(1.1, 0.9)
+    title = "sPPPs by basic heading",
+    outlier_cutoffs = c(1.2, 0.8),
+    bins = 20
   )
-}
 
 }

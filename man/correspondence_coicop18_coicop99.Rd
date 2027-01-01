@@ -3,20 +3,24 @@
 \docType{data}
 \name{correspondence_coicop18_coicop99}
 \alias{correspondence_coicop18_coicop99}
-\title{COICOP 2018 - COICOP 1999 correspondence table}
+\title{Correspondence Table: COICOP 2018 to COICOP 1999}
 \format{
-A data frame with 688 rows and 4 columns containing the variables
-\itemize{
-\item "coicop18_code " (COICOP 2018 code),
-\item "coicop18_description" (COICOP 2018 description),
-\item "coicop99_code" (COICOP 1999 code),
-\item "coicop99_description" (COICOP 1999 description),
-\item "comment" (classification comments)
+\subsection{\code{correspondence_coicop18_coicop99}}{
+
+A data frame with 688 rows and 5 columns:
+
+\describe{
+\item{coicop18_code}{COICOP 2018 code}
+\item{coicop18_description}{COICOP 2018 description}
+\item{coicop99_code}{COICOP 1999 code}
+\item{coicop99_description}{COICOP 1999 description}
+\item{comment}{Classification comments}
+}
 }
 }
 \source{
-See Statistics Lithuania for the  \href{https://osp.stat.gov.lt/en_GB/individualaus-vartojimo-islaidu-pagal-paskirti-klasifikatorius-coicop}{correspondence table},
-as well as the United Nattions Statistics Division for more information on
+Statistics Lithuania for the \href{https://osp.stat.gov.lt/en_GB/individualaus-vartojimo-islaidu-pagal-paskirti-klasifikatorius-coicop}{correspondence table},
+and the United Nations Statistics Division for more information on
 \href{https://unstats.un.org/unsd/classifications/Family/Detail/5}{COICOP 1999} and
 \href{https://unstats.un.org/unsd/classifications/Family/Detail/2094}{COICOP 2018}, respectively.
 }
@@ -32,8 +36,5 @@ correspondence_coicop18_coicop99 |> dim()
 correspondence_coicop18_coicop99 |> names()
 correspondence_coicop18_coicop99 |> head()
 
-}
-\references{
-\insertAllCited{}
 }
 \keyword{datasets}

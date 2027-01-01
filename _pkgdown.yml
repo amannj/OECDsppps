@@ -37,11 +37,30 @@ navbar:
           - text: "Estimation"
             href: articles/Estimation.html
           - text: -------
+          - text: "Example: UK regions"
+            href: articles/UK-example.html
+          - text: -------
           - text: "Alternative Software"
             href: articles/altSoftware.html
+          - text: "Larger-than-memory data"
+            href: articles/DuckDB.html
       news:
-        text: "News"
+        text: "Changelog"
         href: news/index.html
+
+articles:
+  - title: "Workflow"
+    contents:
+      - Implementation
+      - Validation
+      - Estimation
+  - title: "Example"
+    contents:
+      - UK-example
+  - title: "Other software and large data"
+    contents:
+      - altSoftware
+      - DuckDB
 
 reference:
   - title: "Validation"

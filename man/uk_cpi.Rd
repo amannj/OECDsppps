@@ -3,51 +3,68 @@
 \docType{data}
 \name{uk_cpi}
 \alias{uk_cpi}
-\title{UK CPI microdata extract}
+\title{UK CPI Microdata Extract}
 \format{
 \subsection{\code{uk_cpi}}{
 
-A data frame with 11,807 rows and 14 columns containing two products:
-\emph{White sliced loaf branded 750 grams} (COICOP 01.1.1.3) and
-\emph{carpenter hourly rate} (COICOP 04.3.2.5).
-
-More information on COICOP classification can be found in the
-\href{https://www.ons.gov.uk/file?uri=/economy/nationalaccounts/satelliteaccounts/methodologies/consumertrendsuk/classificationofhouseholdconsumptionheadings2014tcm772368742.pdf}{ONS Classification of household consumption headings} and in the
-\href{https://unstats.un.org/unsd/classifications/unsdclassifications/COICOP_2018_pre_copy_edit_publication.pdf}{UN Statistics Division’s COICOP 2018 statistical paper}.
+A data frame with 38,483 rows and 14 columns:
 
 \describe{
-\item{Year}{Year}
-\item{Date of quote}{year and month of data collection (yyyymm)}
+\item{year}{Year}
+\item{date}{Year and month of data collection (yyyymm)}
 \item{coicop_5d}{COICOP 5-digit code}
-\item{Product code}{Identification of the item collected}
-\item{Product description}{Description of item collected}
-\item{Reference quantity}{Reference quantity of commodity that \emph{should} be surveyed}
-\item{Unit of reference quantity}{Unit of reference quantity of commodity that \emph{should} be surveyed}
-\item{Region}{Region, following \href{https://www.oecd.org/en/data/datasets/oecd-geographical-definitions.html}{TL2}/\href{https://www.ons.gov.uk/methodology/geography/ukgeographies/eurostat}{ITL1} boundaries)}
-\item{Shop identifier}{Code of shop that the price was collected from}
-\item{Type of shop}{Either "Multiple" (10 or more outlets) or "Independents" (less than 10 outlets)}
-\item{Quantity observed}{Quantity observed of commodity that \emph{was} be surveyed}
-\item{Unit of observed quantity}{Unit of observed quantity of commodity that \emph{was} be surveyed}
-\item{Price observed}{Price observed of commodity that \emph{was} be surveyed}
-\item{Reference quantity price}{The \emph{reference quantity price} scales the observed price to the quantity that \emph{should} be surveyed.
-It is defined as \verb{Price observed} / \verb{Quantity observed} * \verb{Reference quantity} whenever \verb{Unit of observed quantity} == \verb{Unit of reference quantity}.}
+\item{product}{Identification of the item collected}
+\item{product_name}{Description of the item collected}
+\item{reference_quantity}{Quantity that \emph{should} be surveyed}
+\item{reference_unit}{Unit of the reference quantity}
+\item{region}{Region; "North" is called "North East" in other ONS publications}
+\item{shop}{Code of the shop that the price was collected from}
+\item{shop_type}{Either "Multiple" (10 or more outlets) or "Independents" (fewer than 10 outlets); missing for many quotes of fresh fruit}
+\item{observed_quantity}{Quantity that \emph{was} surveyed}
+\item{observed_unit}{Unit of the quantity observed}
+\item{observed_price}{Price that \emph{was} surveyed, in pounds}
+\item{price}{The \emph{reference quantity price} scales the observed price to the quantity that \emph{should} be surveyed.
+It is defined as \code{observed_price / observed_quantity * reference_quantity} whenever \code{observed_unit == reference_unit}.}
 }
 }
 }
 \source{
-\href{https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/consumerpriceindicescpiandretailpricesindexrpiitemindicesandpricequotes}{ONS Consumer price inflation consumption segment indices and price quotes }, last access November 2025
+\href{https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/consumerpriceindicescpiandretailpricesindexrpiitemindicesandpricequotes}{ONS Consumer price inflation consumption segment indices and price quotes}
 }
 \usage{
 uk_cpi
 }
 \description{
-A subset of the official UK CIP microdata set published by the United
-Kingdom Office for National Statistics (ONS)
+A subset of the official UK CPI microdata published by the United
+Kingdom Office for National Statistics (ONS). It contains price quotes for 57
+products in 12 regions, collected in February, May, August and November 2023.
+}
+\details{
+The products belong to ten expenditure categories for which the ONS publishes
+regional expenditure; see \link{uk_hhe}.
+
+Only regular prices that passed all ONS checks are included. The following price
+quotes were removed:
+\itemize{
+\item quotes with a price of zero, which means that no price was collected;
+\item quotes that were not validated automatically (\code{validity} other than 3);
+\item quotes with any entry in \code{indicator_box}, for example sales, recoveries from
+sales, and changes in the product or its weight;
+\item quotes with an end date (\code{end_date} other than 999999);
+\item quotes from catalogue collections, which do not belong to a region.
+}
+
+The ONS file does not contain the quantity observed. It is set to the reference
+quantity, which is taken from the product description. If the description covers a
+range of sizes, quantity and unit are set to one pack, piece or service.
 }
 \examples{
 uk_cpi |> dim()
-uk_cpi |> dplyr::distinct(`Product description`)
+uk_cpi |> dplyr::distinct(product_name)
 uk_cpi |> names()
 
+}
+\seealso{
+\code{vignette("UK-example", package = "OECDsppps")} for a complete example.
 }
 \keyword{datasets}
