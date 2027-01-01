@@ -1,6 +1,7 @@
 # Gap Pattern Coefficient
 
-`valid_gpc()` calculates the gap pattern coefficient
+Measures whether prices are missing more often for products that react
+strongly to the regional price level.
 
 ## Usage
 
@@ -8,10 +9,15 @@
 valid_gpc(
   data,
   price = "price",
-  price_level = "price_level",
-  item = "item",
-  sensitivity_weights = NULL,
-  gpc_weight = NULL
+  sppp = "sppp",
+  product = "product",
+  weights_sensitivity = NULL,
+  weights_gpc = NULL,
+  min_prices = 3,
+  item = deprecated(),
+  price_level = deprecated(),
+  sensitivity_weights = deprecated(),
+  gpc_weight = deprecated()
 )
 ```
 
@@ -19,84 +25,113 @@ valid_gpc(
 
 - data:
 
-  Data frame, data table or tibble containing at least three columns
-  identifying item, price and price level
+  A data frame or tibble with one row per region and product. Missing
+  prices must be included as `NA`. Leave out a row only if the product
+  is not sold in the region.
 
 - price:
 
-  contains the item-level price quotes
+  Name of the column with the prices, as a string.
 
-- price_level:
+- sppp:
 
-  contains the estimated price level; typically the CPD estimates
+  Name of the column with the estimated regional price levels, typically
+  from
+  [`estim_cpd()`](https://amannj.github.io/OECDsppps/reference/estim_cpd.md),
+  as a string.
 
-- item:
+- product:
 
-  contains the item identifier; typically the product
+  Name of the column that identifies the product, as a string.
 
-- sensitivity_weights:
+- weights_sensitivity:
 
-  optional weights to be used in the calculation of the sensitivity
-  index
+  Name of a column with weights for the calculation of the sensitivity,
+  as a string; default is `NULL` (no weights).
 
-- gpc_weight:
+- weights_gpc:
 
-  optional weights to be used in the calculation of the gap pattern
-  coefficient
+  Name of a column with weights for the calculation of the coefficient,
+  as a string; default is `NULL` (no weights). Typically the share of
+  the product in the expenditure on all observed products of the region.
+  The weight of an product is its average weight in the regions with a
+  price, times its number of regions. The weight of a pair of products
+  is the sum of both.
+
+- min_prices:
+
+  Minimum number of prices that an product needs for the calculation of
+  its sensitivity; default is 3. Items with fewer prices are not part of
+  the coefficient, unless they have at least two prices and all are
+  identical.
+
+- item, price_level, sensitivity_weights, gpc_weight:
+
+  **\[deprecated\]** Use `product`, `sppp`, `weights_sensitivity` and
+  `weights_gpc`.
+
+## Value
+
+A list with two elements:
+
+- `sensitivity`: a tibble with the price-level sensitivity of each
+  product;
+
+- `coefficient`: the coefficient, as a number. It is `NA` if it is not
+  defined, for example because no prices are missing.
 
 ## Details
 
-The gap pattern coefficient is an indicator of the relationship between
-item-level missingness and the sensitivity of item prices to overall
-price levels. A `Gap Pattern Coefficient` of G = 0 idicates the absence
-of a systematic relationship between price-level sensitivity and
-missingness in the observed dataset.
+A coefficient of G = 0 indicates that there is no systematic
+relationship between the sensitivity of product prices to the price
+level and the share of missing prices. A positive coefficient indicates
+that prices are missing more often for products with a high sensitivity,
+and a negative coefficient that they are missing more often for products
+with a low sensitivity.
 
 See Auer (2026) for more information.
 
 ## References
 
-Auer L (2026). *The gap Pattern Coefficient: diagnosing missing-data
-bias in multilateral price level measurement*.
+Auer L (2026). “The Gap Pattern Coefficient: Diagnosing Missing-Data
+Bias in Multilateral Price Level Measurement.” University of Trier.
+Version of 16 December 2026,
 <https://www.uni-trier.de/fileadmin/fb4/prof/VWL/EWF/Research_Papers/2026-09.pdf>.
+
+## See also
+
+[`valid_gpt()`](https://amannj.github.io/OECDsppps/reference/valid_gpt.md)
+for the corresponding test
 
 ## Examples
 
 ``` r
+# Remove some prices at random
+set.seed(123)
+prices <- sampledata_prices
+prices$price[sample(nrow(prices), 20)] <- NA
 
-suppressPackageStartupMessages(library(dplyr))
-suppressPackageStartupMessages(library(tibble))
-library(OECDsppps)
-complete_prices <- tibble(
-  product = rep(c("Goods", "Services", "Housing"), each = 4),
-  region = rep(c("A", "B", "C", "D"), 3),
-  price = c(5, 5, 6, 5, 7, 8, 8, 9, 3, 4, 6, 8),
-  weight = 1 / 3
-)
-# Take complete price quotes
-complete_gpt <- complete_prices |>
-  # Calculate price levels based on CPD
-  left_join(estim_cpd(complete_prices) |> rename("price_level" = sPPP))
-#> Variable `region` encoded to factor.
-#> Variable `product` encoded to factor.
-#> Joining with `by = join_by(region)`
+# Add the price levels estimated with the CPD method
+prices <- merge(prices, estim_cpd(prices))
 
-# Gap Pattern Coefficient
-valid_gpc(complete_gpt,
-  item = "product",
-  price = "price",
-  price_level = "price_level"
-)
-#> Joining with `by = join_by(product)`
-#> $`Sensitivity Index`
-#> # A tibble: 3 × 4
-#>   product  kendall_tau sd_price sensitivity_index
-#>   <chr>          <dbl>    <dbl>             <dbl>
-#> 1 Goods          0.236   0.0912            0.0215
-#> 2 Housing        1       0.433             0.433 
-#> 3 Services       0.913   0.103             0.0938
+valid_gpc(prices)
+#> $sensitivity
+#> # A tibble: 25 × 4
+#>    product kendall_tau sd_price sensitivity_index
+#>    <fct>         <dbl>    <dbl>             <dbl>
+#>  1 item_01       0.4      0.634            0.254 
+#>  2 item_02       0.333    0.174            0.0581
+#>  3 item_03      -1        0.288           -0.288 
+#>  4 item_04      -0.2      0.612           -0.122 
+#>  5 item_05      -1        1.06            -1.06  
+#>  6 item_06      -0.2      0.338           -0.0677
+#>  7 item_07      -0.333    0.823           -0.274 
+#>  8 item_08      -0.6      0.642           -0.385 
+#>  9 item_09       1        0.595            0.595 
+#> 10 item_10       1        0.423            0.423 
+#> # ℹ 15 more rows
 #> 
-#> $`Gap Pattern Coefficient`
-#> [1] 0
+#> $coefficient
+#> [1] 0.2324495
 #> 
 ```

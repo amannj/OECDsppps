@@ -24,6 +24,7 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="altSoftware_files/libs/quarto-html/popper.min.js"></script><script src="altSoftware_files/libs/quarto-html/tippy.umd.min.js"></script><link href="altSoftware_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="altSoftware_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Alternative Software">
 <meta property="og:image" content="https://amannj.github.io/OECDsppps/logo.png">
@@ -36,7 +37,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OECDsppps</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,10 +55,13 @@
     <li><a class="dropdown-item" href="../articles/Validation.html">Validation</a></li>
     <li><a class="dropdown-item" href="../articles/Estimation.html">Estimation</a></li>
     <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/UK-example.html">Example: UK regions</a></li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/altSoftware.html">Alternative Software</a></li>
+    <li><a class="dropdown-item" href="../articles/DuckDB.html">Larger-than-memory data</a></li>
   </ul>
 </li>
-<li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -88,95 +92,176 @@
 
     <section class="section level2"><h2 class="unnumbered" id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
-<p>This section describes alternative software solutions to implement <code>OECDsppps</code> into existing workflows in <a href="#sec-python">Python</a> and <a href="#sec-sas">SAS</a>.</p>
-</section><section class="section level2" data-number="1"><h2 data-number="1" id="sec-python">
-<span class="header-section-number">1</span> Python<a class="anchor" aria-label="anchor" href="#sec-python"></a>
+<p>This article shows how to use <code>OECDsppps</code> in existing workflows with other software:</p>
+<table class="table caption-top">
+<thead><tr class="header">
+<th>Software</th>
+<th>How it works</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><a href="#sec-excel">Excel</a></td>
+<td>Read the prices from a workbook, and write the results to a new one</td>
+</tr>
+<tr class="even">
+<td><a href="#sec-python">Python</a></td>
+<td>Run Python code in an R project, or call <code>OECDsppps</code> from Python</td>
+</tr>
+<tr class="odd">
+<td><a href="#sec-sas">SAS</a></td>
+<td>Run R code in a SAS programme</td>
+</tr>
+<tr class="even">
+<td><a href="#sec-stata">Stata</a></td>
+<td>Run R code in a Stata do-file</td>
+</tr>
+<tr class="odd">
+<td><a href="#sec-sdmx">SDMX</a></td>
+<td>Read data that statistical offices publish in the SDMX format</td>
+</tr>
+</tbody>
+</table>
+<p>For data in a database, see <a href="https://amannj.github.io/OECDsppps/articles/DuckDB.html">Larger-than-memory data with DuckDB</a>.</p>
+<p>All examples need a table with one row for each price quote, and at least the columns <code>region</code>, <code>product</code> and <code>price</code>. The file, table and column names are placeholders, and the code is not run here.</p>
+</section><section class="section level2" data-number="1"><h2 data-number="1" id="sec-excel">
+<span class="header-section-number">1</span> Excel<a class="anchor" aria-label="anchor" href="#sec-excel"></a>
 </h2>
-<section class="level2" data-number="1.1"><h3 data-number="1.1" id="integrating-python-into-an-r-project">
-<span class="header-section-number">1.1</span> Integrating Python into an R project<a class="anchor" aria-label="anchor" href="#integrating-python-into-an-r-project"></a>
+<p>The package <a href="https://readxl.tidyverse.org/" class="external-link">readxl</a> reads Excel files, and <a href="https://CRAN.R-project.org/package=writexl" class="external-link">writexl</a> writes them. Excel does not need to be installed.</p>
+<p>In this example, the first sheet of <code>prices.xlsx</code> contains the price quotes, with the column names in the first row. The results are written to a new file, so the original file does not change.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># In R</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(OECDsppps)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>prices <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"prices.xlsx"</span>, <span class="at">sheet =</span> <span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>sppps <span class="ot">&lt;-</span> <span class="fu">estim_cpd</span>(prices)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>writexl<span class="sc">::</span><span class="fu">write_xlsx</span>(<span class="fu">list</span>(<span class="at">sPPPs =</span> sppps), <span class="st">"sppps.xlsx"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<p>If the columns have other names, use the arguments of <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code>, for example <code>price = "Average price"</code>.</p>
+</section><section class="section level2" data-number="2"><h2 data-number="2" id="sec-python">
+<span class="header-section-number">2</span> Python<a class="anchor" aria-label="anchor" href="#sec-python"></a>
+</h2>
+<section class="level2" data-number="2.1"><h3 data-number="2.1" id="integrating-python-into-an-r-project">
+<span class="header-section-number">2.1</span> Integrating Python into an R project<a class="anchor" aria-label="anchor" href="#integrating-python-into-an-r-project"></a>
 </h3>
-<p>An R interface to Python is provided by <a href="https://rstudio.github.io/reticulate/" class="external-link">reticulate</a>; see the packages <a href="https://rstudio.github.io/reticulate/#getting-started" class="external-link">Getting started</a> guide for more information and the various ways to integrate Python code into an R project.</p>
+<p>An R interface to Python is provided by <a href="https://rstudio.github.io/reticulate/" class="external-link">reticulate</a>; see the package’s <a href="https://rstudio.github.io/reticulate/#getting-started" class="external-link">Getting started</a> guide for more information and the various ways to integrate Python code into an R project.</p>
 <p>The next section focuses on one such solution, that is, integrating <a href="https://rstudio.github.io/reticulate/#python-in-r-markdown" class="external-link">Python in R Markdown</a>.</p>
-<section class="level3" data-number="1.1.1"><h4 data-number="1.1.1" id="python-in-r-markdown-and-quarto">
-<span class="header-section-number">1.1.1</span> Python in R Markdown and Quarto<a class="anchor" aria-label="anchor" href="#python-in-r-markdown-and-quarto"></a>
+<section class="level3" data-number="2.1.1"><h4 data-number="2.1.1" id="python-in-r-markdown-and-quarto">
+<span class="header-section-number">2.1.1</span> Python in R Markdown and Quarto<a class="anchor" aria-label="anchor" href="#python-in-r-markdown-and-quarto"></a>
 </h4>
 <p>After successfully <a href="https://rstudio.github.io/reticulate/#installation" class="external-link">installing</a> and (if necessary) <a href="https://rstudio.github.io/reticulate/articles/versions.html" class="external-link">configuring</a> Python, Python and R code can be run in the same IDE (recommended are either <a href="https://posit.co/downloads" class="external-link">RStudio</a> or <a href="https://positron.posit.co/" class="external-link">Positron</a>) in an interactive session where data can be moved between both environments interactively using either <a href="https://rmarkdown.rstudio.com/" class="external-link">R Markdown</a> or <a href="https://quarto.org/" class="external-link">Quarto</a>.</p>
 <p>In step 1, initiate a Python environment in R; the example below uses a generic virtual environment.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># In R</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reticulate)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">use_virtualenv</span>(<span class="st">"path_to_your_virtual_environment"</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
-<p>In step 2, perform computations in Python in a separate code chunk initiated by <code>```{python}</code> `. In this generic example, a data file with price quotes is loaded and transformed to only keep the variables relevant for the CPD calculation, which will be performed in R in the next step.</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># In Python</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">## Load price data</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> pandas.read_csv(<span class="st">"prices.csv"</span>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">## Only keep relevant variables for CPD estimation</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>prices_out <span class="op">=</span> prices[[<span class="st">"region"</span>, <span class="st">"product"</span>, <span class="st">"price"</span>]]</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># In R</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reticulate)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">use_virtualenv</span>(<span class="st">"path_to_your_virtual_environment"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<p>In step 2, perform computations in Python in a separate code chunk initiated by <code>```{python}</code>. In this generic example, a data file with price quotes is loaded and transformed to only keep the variables relevant for the CPD calculation, which will be performed in R in the next step.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># In Python</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">## Load price data</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> pandas.read_csv(<span class="st">"prices.csv"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">## Only keep relevant variables for CPD estimation</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>prices_out <span class="op">=</span> prices[[<span class="st">"region"</span>, <span class="st">"product"</span>, <span class="st">"price"</span>]]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
 <p>In step 3, move data object <code>prices_out</code> from Python into R and estimate the CPD method using function <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code> in <code>OECDsppps</code>. Note that this data object can be accessed in R by running <code>py$prices_out</code>.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># In R</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(OECDsppps)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>results_cpd <span class="ot">&lt;-</span> <span class="fu">estim_cpd</span>(</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        py<span class="sc">$</span>prices_out,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">region =</span> <span class="st">"region"</span>,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">product =</span> <span class="st">"product"</span>,</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">price =</span> <span class="st">"price"</span>)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
-</section></section></section><section class="section level2" data-number="2"><h2 data-number="2" id="sec-sas">
-<span class="header-section-number">2</span> SAS<a class="anchor" aria-label="anchor" href="#sec-sas"></a>
+<div class="sourceCode" id="cb4"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># In R</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(OECDsppps)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>results_cpd <span class="ot">&lt;-</span> <span class="fu">estim_cpd</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  py<span class="sc">$</span>prices_out,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> <span class="st">"region"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">product =</span> <span class="st">"product"</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">price =</span> <span class="st">"price"</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+</section></section><section class="level2" data-number="2.2"><h3 data-number="2.2" id="calling-oecdsppps-from-python">
+<span class="header-section-number">2.2</span> Calling <code>OECDsppps</code> from Python<a class="anchor" aria-label="anchor" href="#calling-oecdsppps-from-python"></a>
+</h3>
+<p>The Python package <a href="https://rpy2.github.io/" class="external-link">rpy2</a> works in the other direction: the project stays in Python, and R runs in the background. R and <code>OECDsppps</code> need to be installed.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># In Python</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> rpy2.robjects <span class="im">import</span> default_converter, pandas2ri</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> rpy2.robjects.packages <span class="im">import</span> importr</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>OECDsppps <span class="op">=</span> importr(<span class="st">"OECDsppps"</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> pandas.read_csv(<span class="st">"prices.csv"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert the data between pandas and R automatically</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> (default_converter <span class="op">+</span> pandas2ri.converter).context():</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    sppps <span class="op">=</span> OECDsppps.estim_cpd(prices)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sppps)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<p>The result <code>sppps</code> is a pandas data frame. All functions of <code>OECDsppps</code> can be called in this way.</p>
+</section></section><section class="section level2" data-number="3"><h2 data-number="3" id="sec-sas">
+<span class="header-section-number">3</span> SAS<a class="anchor" aria-label="anchor" href="#sec-sas"></a>
 </h2>
-<style>
-div.blue pre { background-color:lightblue; }
-div.blue pre.r { background-color:blue; }
-</style>
-<div class="blue">
 <p><a href="https://www.sas.com" class="external-link">SAS</a> users can execute R with the <a href="https://documentation.sas.com/doc/en/pgmsascdc/v_075/proc/p13zn8bv8gu2won1dvff9a2x9qb7.htm" class="external-link">R procedure (PROC R)</a> directly inside SAS, while keeping the data in the SAS ecosystem.</p>
-<p>PROC R is available to SAS Viya users starting with the 2026.03 SAS Viya release.</p>
+<p>PROC R is available to SAS Viya users starting with the 2026.03 SAS Viya release. With other versions, R can be called from <a href="https://documentation.sas.com/doc/en/imlug/latest/imlug_r_sect001.htm" class="external-link">SAS/IML</a>.</p>
 <p>A more detailed discussion on this integration can be found in the SAS Communities Library “<a href="https://communities.sas.com/t5/SAS-Communities-Library/Introducing-PROC-R-The-Newest-Way-to-Integrate-R-and-SAS-Part-1/ta-p/985832" class="external-link">Introducing PROC R: The Newest Way to Integrate R and SAS</a>” as well as the Base SAS Procedures Guide “<a href="https://documentation.sas.com/doc/en/pgmsascdc/v_075/proc/p13zn8bv8gu2won1dvff9a2x9qb7.htm" class="external-link">What Does the R Procedure Do?</a>”.</p>
 <blockquote>
 <p><strong>Note:</strong> A complete installation of R including the following R packages is necessary to have full PROC R functionality: <code>R6</code>, <code>arrow</code>, <code>haven</code>, <code>plotly</code>, <code>svglite</code>, <code>gt</code>. To run <code>OECDsppps</code>, these packages <em>as well as</em> all <code>OECDsppps</code> dependencies must be installed.</p>
 </blockquote>
-<section class="level2" data-number="2.1"><h3 data-number="2.1" id="stylised-example-running-r-in-sas">
-<span class="header-section-number">2.1</span> Stylised example: running R in SAS<a class="anchor" aria-label="anchor" href="#stylised-example-running-r-in-sas"></a>
+<section class="level2" data-number="3.1"><h3 data-number="3.1" id="stylised-example-running-r-in-sas">
+<span class="header-section-number">3.1</span> Stylised example: running R in SAS<a class="anchor" aria-label="anchor" href="#stylised-example-running-r-in-sas"></a>
 </h3>
 <p>R can be run from a SAS programme saved in a <code>.sas</code> file by running:</p>
-<div class="cell">
-<pre class="blue cell-code"><code>* SAS code;
-proc r;
-    submit;
-    print('This is run in R!');
-    endsubmit;
-run;</code></pre>
-</div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>* SAS code;</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>proc r; </span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    submit;</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    print('This is run in R!');</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    endsubmit;</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>run;</span></code></pre></div>
 <p>Data loaded into a SAS data set can be passed between R and SAS as described by following these steps; a more detailed step-by-step guide is provided in “<a href="https://communities.sas.com/t5/SAS-Communities-Library/Introducing-PROC-R-The-Newest-Way-to-Integrate-R-and-SAS-Part-1/ta-p/985832" class="external-link">Introducing PROC R: The Newest Way to Integrate R and SAS</a>”:</p>
 <ol type="1">
 <li>Export a SAS data set to a local R data frame using <code>sd2df</code> or <code>sasdata2dataframe</code>.</li>
 <li>Perform calculations in R using R syntax.</li>
 <li>Transfer R data to a SAS data set using <code>df2sd</code> or <code>dataframe2sasdata</code>.</li>
-</ol></section><section class="level2" data-number="2.2"><h3 data-number="2.2" id="integrating-oecdsppps-into-a-sas-workflow">
-<span class="header-section-number">2.2</span> Integrating <code>OECDsppps</code> into a SAS workflow<a class="anchor" aria-label="anchor" href="#integrating-oecdsppps-into-a-sas-workflow"></a>
+</ol></section><section class="level2" data-number="3.2"><h3 data-number="3.2" id="integrating-oecdsppps-into-a-sas-workflow">
+<span class="header-section-number">3.2</span> Integrating <code>OECDsppps</code> into a SAS workflow<a class="anchor" aria-label="anchor" href="#integrating-oecdsppps-into-a-sas-workflow"></a>
 </h3>
-<p>The generic example below converts a table called <code>price</code> stored in the <code>work</code> library to an R data object and estimates the Country-Product-Dummy (CPD) method using the <code>OECDsppps</code> function <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code>. Then, the retrieved CPD estimates are converted back to a SAS table called <code>cpd</code> stored in the <code>work</code> library.</p>
-<div class="cell">
-<pre class="blue cell-code"><code>* SAS code;
-proc r;
-    submit;
-    library(OECDsppps)
-    sas_data_to_r_data &lt;- sd2df("sashelp.price")
-    results_cpd &lt;- sas_data_to_r_data %&gt;% estim_cpd(
-        region = "region",
-        product = "product",
-        price = "price")
-    df2sd(results_cpd, "work.cpd");
-    endsubmit;
-run;</code></pre>
-</div>
-</section>
-</div>
+<p>The generic example below converts a table called <code>price</code>, stored in the <code>work</code> library, to an R data object and estimates the Country-Product-Dummy (CPD) method using the <code>OECDsppps</code> function <code><a href="../reference/estim_cpd.html">estim_cpd()</a></code>. Then, the retrieved CPD estimates are converted back to a SAS table called <code>cpd</code>, also stored in the <code>work</code> library.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>* SAS code;</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>proc r; </span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    submit;</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    library(OECDsppps)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    sas_data_to_r_data &lt;- sd2df("work.price")</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    results_cpd &lt;- sas_data_to_r_data |&gt;</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>      estim_cpd(</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        region = "region",</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        product = "product",</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        price = "price"</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    df2sd(results_cpd, "work.cpd")</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    endsubmit;</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>run;</span></code></pre></div>
+</section></section><section class="section level2" data-number="4"><h2 data-number="4" id="sec-stata">
+<span class="header-section-number">4</span> Stata<a class="anchor" aria-label="anchor" href="#sec-stata"></a>
+</h2>
+<p>The Stata package <a href="https://github.com/haghish/rcall" class="external-link">rcall</a> runs R commands in Stata and exchanges data between both programmes. Follow the <a href="https://github.com/haghish/rcall#1-installation" class="external-link">installation guide</a> first.</p>
+<p>In this example, <code>prices.dta</code> contains the price quotes. <code>st.data()</code> passes the data set that is open in Stata to R, and <code>st.load()</code> loads the results into Stata. This replaces the open data set, so save your changes first.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>* Stata code</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> prices.dta, <span class="kw">clear</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>rcall: library(OECDsppps)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>rcall: prices &lt;- <span class="kw">st</span>.<span class="kw">data</span>()</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>rcall: sppps &lt;- <span class="kw">as</span>.<span class="kw">data</span>.frame(estim_cpd(prices))</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>rcall: <span class="kw">st</span>.<span class="kw">load</span>(sppps)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="ot">list</span></span></code></pre></div>
+</section><section class="section level2" data-number="5"><h2 data-number="5" id="sec-sdmx">
+<span class="header-section-number">5</span> SDMX<a class="anchor" aria-label="anchor" href="#sec-sdmx"></a>
+</h2>
+<p>Many statistical offices and international organisations publish data in the <a href="https://sdmx.org/" class="external-link">SDMX</a> format, for example expenditure weights. The package <a href="https://github.com/eblondel/rsdmx" class="external-link">rsdmx</a> reads SDMX files and connects to the web services of data providers such as the OECD and Eurostat.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># In R</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>weights <span class="ot">&lt;-</span> rsdmx<span class="sc">::</span><span class="fu">readSDMX</span>(<span class="st">"weights.xml"</span>, <span class="at">isURL =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<p>The columns have the names of the SDMX dimensions, for example <code>REF_AREA</code> for the region and <code>OBS_VALUE</code> for the value. The arguments of the functions accept these names, for example <code>valid_est(weights, exp_weight = "OBS_VALUE")</code>.</p>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
@@ -329,7 +414,7 @@ run;</code></pre>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by OECD.</p>
+  <p>Developed by Juergen Amann.</p>
 </div>
 
 <div class="pkgdown-footer-right">

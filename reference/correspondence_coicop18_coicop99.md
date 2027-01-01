@@ -1,4 +1,4 @@
-# COICOP 2018 - COICOP 1999 correspondence table
+# Correspondence Table: COICOP 2018 to COICOP 1999
 
 Correspondence table between COICOP 2018 and COICOP 1999. Note that
 COICOP 2018 corresponds to ECOICOP 2.
@@ -11,33 +11,40 @@ correspondence_coicop18_coicop99
 
 ## Format
 
-A data frame with 688 rows and 4 columns containing the variables
+### `correspondence_coicop18_coicop99`
 
-- "coicop18_code " (COICOP 2018 code),
+A data frame with 688 rows and 5 columns:
 
-- "coicop18_description" (COICOP 2018 description),
+- coicop18_code:
 
-- "coicop99_code" (COICOP 1999 code),
+  COICOP 2018 code
 
-- "coicop99_description" (COICOP 1999 description),
+- coicop18_description:
 
-- "comment" (classification comments)
+  COICOP 2018 description
+
+- coicop99_code:
+
+  COICOP 1999 code
+
+- coicop99_description:
+
+  COICOP 1999 description
+
+- comment:
+
+  Classification comments
 
 ## Source
 
-See Statistics Lithuania for the [correspondence
+Statistics Lithuania for the [correspondence
 table](https://osp.stat.gov.lt/en_GB/individualaus-vartojimo-islaidu-pagal-paskirti-klasifikatorius-coicop),
-as well as the United Nattions Statistics Division for more information
-on [COICOP
+and the United Nations Statistics Division for more information on
+[COICOP
 1999](https://unstats.un.org/unsd/classifications/Family/Detail/5) and
 [COICOP
 2018](https://unstats.un.org/unsd/classifications/Family/Detail/2094),
 respectively.
-
-## References
-
-There are no references for Rd macro `\insertAllCites` on this help
-page.
 
 ## Examples
 

@@ -2,21 +2,23 @@
 
 ## Authors
 
-- **OECD**. Author, maintainer.
+- **Juergen Amann**. Author, maintainer.
+
+- **Marek Šedivý**. Contributor.
 
 ## Citation
 
 Source:
 [`DESCRIPTION`](https://github.com/amannj/OECDsppps/blob/master/DESCRIPTION)
 
-OECD (2026). *OECDsppps: Calculating Subnational Purchasing Power
-Parities (sPPPs) in OECD Regions*. R package version 0.0.0.9,
+Amann J (2027). *OECDsppps: Estimate and Validate Subnational Purchasing
+Power Parities*. R package version 0.1.0,
 <https://github.com/amannj/OECDsppps>.
 
     @Manual{,
-      title = {OECDsppps: Calculating Subnational Purchasing Power Parities (sPPPs) in OECD Regions},
-      author = {{OECD}},
-      year = {2026},
-      note = {R package version 0.0.0.9},
+      title = {OECDsppps: Estimate and Validate Subnational Purchasing Power Parities},
+      author = {Juergen Amann},
+      year = {2027},
+      note = {R package version 0.1.0},
       url = {https://github.com/amannj/OECDsppps},
     }

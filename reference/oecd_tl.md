@@ -1,6 +1,7 @@
-# OECD Territorial correspondence table
+# OECD Territorial Correspondence Table
 
-OECD Territorial correspondence table (Territorial Level 2024, TL-2024)
+Names and classifications of OECD regions at all territorial levels,
+based on the Territorial Level 2024 (TL-2024) classification.
 
 ## Usage
 
@@ -10,16 +11,88 @@ oecd_tl
 
 ## Format
 
-A data frame with 3,750 rows and 17 columns containing names and
-different classifications; see [OECD Territorial correspondence
-table](https://stats.oecd.org/wbos/fileview2.aspx?IDFile=db68c5c3-5fd5-465c-b25b-b50aa14c2da1)
-for more information.
+### `oecd_tl`
+
+A data frame with 3,750 rows and 17 columns:
+
+- ISO3:
+
+  Country code
+
+- REG_ID:
+
+  Region code
+
+- Classification:
+
+  Version of the classification (TL2024)
+
+- TL:
+
+  Territorial level: 1 for countries, 2 for large regions, 3 for small
+  regions, `NOG` for non-official grids, and `Macro-regions`
+
+- TL2024 change (new):
+
+  Marks regions that are new in TL-2024
+
+- Regional name (eng):
+
+  English name
+
+- Regional name (fra):
+
+  French name
+
+- Regional name (orig):
+
+  Name in the original language
+
+- Regional name (publication-eng):
+
+  English name used in publications
+
+- Hierarchical relations:
+
+  Code of the region one level above; for macro-regions, the codes of
+  the regions that they contain
+
+- NOG parent (for TL3 Canada, France, Germany):
+
+  Code of the non-official grid that the region belongs to
+
+- Typology access to functional urban areas:
+
+  Classification by access to functional urban areas
+
+- Metropolitan region code:
+
+  Code of the metropolitan region
+
+- Metropolitan region name:
+
+  Name of the metropolitan region
+
+- TL3 to be agregated in a Metropolitan region (when several TL3 belong
+  to the same Metropolitan region):
+
+  Code of the small region, if it is part of a metropolitan region
+
+- Metropolitan region TL3 aggregation typology:
+
+  Classification of the metropolitan region by size: large or midsize
+
+- Typology rural/urban:
+
+  Rural-urban classification
+
+Rows 3654 to 3657 separate the macro-regions from the other regions in
+the source file and contain no region.
 
 ## Source
 
 [OECD Geographical
 Definitions](https://www.oecd.org/en/data/datasets/oecd-geographical-definitions.html)
-and [Regions, cities and local statistics](http://oe.cd/geostats)
 
 ## Examples
 

@@ -1,8 +1,8 @@
-# Sample price quotes
+# Sample Price Quotes
 
-Sample price quotes for 5 regions, 5 product groups, and 5 generic
-products created using the `rdata()` function from the pricelevels
-package; see Weinand (2025) .
+Synthetic price quotes for 5 regions, 5 product groups, and 5 generic
+products created with the function `rdata()` of the package pricelevels;
+see Weinand (2025) .
 
 ## Usage
 
@@ -12,29 +12,36 @@ sampledata_prices
 
 ## Format
 
-A data frame with 124 rows and 4 columns containing the variables
+### `sampledata_prices`
 
-- "heading" (typically in reference to the COICOP or related
-  classification),
+A data frame with 125 rows and 4 columns:
 
-- "region" (the subnational, spatial identifier),
+- heading:
 
-- "product" (the generic product for which price quotes are surveyed),
-  and
+  Basic heading, typically a code of COICOP or a related classification
 
-- "price" (the reported price quote).
+- region:
+
+  Region
+
+- product:
+
+  Generic product for which prices are surveyed
+
+- price:
+
+  Price quote
 
 ## Source
 
-See R package [pricelevels: Spatial Price Level
+R package [pricelevels: Spatial Price Level
 Comparisons](https://CRAN.R-project.org/package=pricelevels)
 
 ## References
 
 Weinand S (2025). *pricelevels: Spatial Price Level Comparisons*.
 [doi:10.32614/CRAN.package.pricelevels](https://doi.org/10.32614/CRAN.package.pricelevels)
-. R package version 1.4.0,
-<https://CRAN.R-project.org/package=pricelevels>.
+. <https://CRAN.R-project.org/package=pricelevels>.
 
 ## Examples
 

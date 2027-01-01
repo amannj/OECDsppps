@@ -1,21 +1,22 @@
-# sPPPs outlier plot
+# Outlier Plot for sPPPs
 
-`valid_outlier_plot()` produces some simple validation plots to check
-subnational PPP estimates for potential outliers
+Plots the distribution of sPPPs and highlights values outside the chosen
+cutoffs.
 
 ## Usage
 
 ``` r
 valid_outlier_plot(
   data,
-  sPPPs = "sPPP",
+  sppp = "sppp",
   title = NULL,
   facet_var = NULL,
   facet_ncol = NULL,
   facet_scale = "fixed",
   bins = 70,
   outlier_cutoffs = c(1.5, 0.5),
-  xlim_range = NULL
+  xlim_range = NULL,
+  sPPPs = deprecated()
 )
 ```
 
@@ -23,71 +24,68 @@ valid_outlier_plot(
 
 - data:
 
-  A data frame or tibble containing at least one column with the
-  subnational Purchasing Power Parity indices
+  A data frame or tibble with one row per sPPP, for example the output
+  of
+  [`estim_cpd()`](https://amannj.github.io/OECDsppps/reference/estim_cpd.md).
 
-- sPPPs:
+- sppp:
 
-  Vector with subnational Purchasing Power Parities
+  Name of the column with the sPPPs, as a string.
 
 - title:
 
-  Option to add a plot title; default is NULL
+  Title of the plot; default is `NULL` (no title).
 
 - facet_var:
 
-  Option to wraps a 1d sequence of panels into 2d based on the provided
-  variable following ggplot2's `facet_wrap()`; default is NULL
+  Name of a column, as a string, to draw one panel for each of its
+  values; default is `NULL` (one panel). See
+  [`ggplot2::facet_wrap()`](https://ggplot2.tidyverse.org/reference/facet_wrap.html).
 
 - facet_ncol:
 
-  Option to change the number of column of the created facets following
-  ggplot2's `facet_wrap()` argument `ncol`; default is 2 if `facet_var`
-  is used
+  Number of columns in which the panels are arranged. If `facet_var` is
+  used, the default is 2.
 
 - facet_scale:
 
-  Option to change wheterhe the facet scales should be fixed (`"fixed"`,
-  the default), free (`"free"`), or free in one dimension (`"free_x"`,
-  `"free_y"`); default is `"fixed"`
+  Whether the axes of all panels are the same (`"fixed"`, the default),
+  different (`"free"`), or different in one dimension (`"free_x"` or
+  `"free_y"`).
 
 - bins:
 
-  Number of bins following ggplots' `geom_histogram()` argument `bins`;
-  Default is `70`
+  Number of bins of the histogram; default is 70.
 
 - outlier_cutoffs:
 
-  Cutoffs to highlight potential outliers in the plot and need to be
-  provided as a vector as
-  `outlier_cutoffs = c(upper_limit, lower_limit)`; default is `1.5` and
-  `0.5`, i.e. `outlier_cutoffs = c(1.5, 0.5)`
+  Cutoffs outside which values are highlighted, as `c(upper, lower)`;
+  default is `c(1.5, 0.5)`.
 
 - xlim_range:
 
-  Limits for the x and y axes, following ggplot2's `coord_cartesian()`
-  argument and need to be provided as a vector as
-  `outlier_cutoffs = c(upper_limit, lower_limit)`; default is NULL
+  Limits of the x axis, as `c(lower, upper)`; default is `NULL`. See
+  [`ggplot2::coord_cartesian()`](https://ggplot2.tidyverse.org/reference/coord_cartesian.html).
+
+- sPPPs:
+
+  **\[deprecated\]** Use `sppp`.
+
+## Value
+
+A ggplot object.
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-uk_cpi |>
-  select(Year,
-    region = "Region",
-    product = "Product code",
-    price = "Reference quantity price"
-  ) |>
-  mutate(
-    region = as.factor(region),
-    product = as.factor(product)
-  ) |>
-  estim_cpd() |>
+library(dplyr, warn.conflicts = FALSE)
+sampledata_prices |>
+  group_by(heading) |>
+  group_modify(~ estim_cpd(.x)) |>
   valid_outlier_plot(
-    title = "sPPPs outlier with adjusted outlier cutoffs",
-    # Adjust outlier cutoffs (default is 1.5 and 0.5)
-    outlier_cutoffs = c(1.1, 0.9)
+    title = "sPPPs by basic heading",
+    outlier_cutoffs = c(1.2, 0.8),
+    bins = 20
   )
-} # }
+
 ```

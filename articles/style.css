@@ -1,0 +1,95 @@
+/* Shared style of the vignettes. The package website adds pkgdown/extra.css. */
+
+h1, h2, h3, h4, h5 { color: #08257b; }
+.header-section-number { color: #5b7bb8; }
+
+/* Tables: one style for data frames, markdown tables and gt tables */
+main table,
+main .gt_table {
+  display: table !important;
+  width: auto !important;
+  min-width: 55%;
+  margin: 1.3rem 0 !important;
+  border-collapse: collapse;
+  border-top: 0 !important;
+  border-bottom: 1.5px solid #08257b !important;
+  font-family: inherit !important;
+  font-size: 0.92em !important;
+  line-height: 1.4;
+  color: #24323f;
+  font-variant-numeric: tabular-nums;
+}
+
+main table th,
+main .gt_table .gt_col_heading,
+main .gt_table .gt_column_spanner {
+  color: #08257b !important;
+  font-weight: 600 !important;
+  vertical-align: bottom;
+}
+
+main table th { border-bottom: 1.5px solid #08257b !important; }
+main .gt_table .gt_spanner_row th { border-bottom: 0 !important; }
+main .gt_table .gt_column_spanner { border-bottom: 1px solid #b9c6de !important; }
+main table th, main table td { padding: 0.4rem 1.1rem 0.4rem 0 !important; }
+main table td { border: 0 !important; border-bottom: 1px solid #dde3ea !important; }
+main .gt_table .gt_title, main .gt_table .gt_subtitle {
+  text-align: left !important;
+  border: 0 !important;
+}
+main .gt_table .gt_title { font-size: 1.05em !important; color: #24323f; }
+main .gt_table .gt_heading, main .gt_table .gt_col_headings { border: 0 !important; }
+
+/* No stripes */
+main table > tbody > tr > * { box-shadow: none !important; }
+main table > tbody > tr:nth-child(n) { background-color: transparent; }
+main .gt_table tbody .gt_striped { background-color: transparent; }
+
+/* Row names */
+main .gt_table .gt_stub {
+  color: #24323f !important;
+  font-weight: 400 !important;
+  text-align: left;
+  vertical-align: middle;
+  min-width: 8.5rem;
+  border: 0 !important;
+  border-bottom: 1px solid #dde3ea !important;
+}
+
+/* Tables with many columns */
+main table:has(thead tr:last-child > th:nth-child(8)) { font-size: 0.82em !important; }
+main table:has(thead tr:last-child > th:nth-child(8)) th,
+main table:has(thead tr:last-child > th:nth-child(8)) td {
+  padding-left: 0 !important;
+  padding-right: 0.55rem !important;
+}
+
+/* Wide tables scroll inside the text column */
+main .cell-output-display { overflow-x: auto; }
+
+main :not(pre) > code { color: #08257b; background-color: #f3f5f7; }
+
+/* Figures and foldable parts */
+main figure img, main .cell-output-display img { max-width: 100%; height: auto; }
+main details { margin: 0.6rem 0; }
+main details > summary { cursor: pointer; color: #0b46b8; font-weight: 600; }
+
+/* Interactive Dikhanov table: the names of the headings use the full width */
+.dikhanov-table .rt-th, .dikhanov-table .rt-td { padding: 0 !important; }
+.dikhanov-table .rt-th-inner, .dikhanov-table .rt-td-inner { padding: 5px 3px !important; }
+.dikhanov-table .rt-tr > :first-child {
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
+}
+.dikhanov-table .rt-td-expandable { overflow: visible !important; }
+.dikhanov-table .rt-td-expandable, .dikhanov-table .rt-td-expandable * {
+  white-space: nowrap !important;
+  color: #0b46b8;
+  font-weight: 600;
+}
+.dikhanov-table .rt-td-expandable .rt-td-inner { overflow: visible !important; text-align: left; }
+.dikhanov-table .rt-th { color: #08257b; font-weight: 600 !important; border-bottom: 1.5px solid #08257b !important; }
+.dikhanov-table .rt-thead, .dikhanov-table .rt-tbody { min-width: 0 !important; }
+.dikhanov-table .reactable, .dikhanov-table .reactable * { font-family: inherit !important; }

@@ -1,6 +1,6 @@
-# ECOICOP 2016 - COICOP 2018 correspondence table
+# Correspondence Table: ECOICOP 2016 to COICOP 2018
 
-Correspondence table between ECOICOP 2018 (also referred to as "ECOICOP
+Correspondence table between ECOICOP 2016 (also referred to as "ECOICOP
 1") and COICOP 2018. Note that COICOP 2018 corresponds to ECOICOP 2.
 
 ## Usage
@@ -11,33 +11,39 @@ correspondence_ecoicop16_coicop18
 
 ## Format
 
-A data frame with 776 rows and 5 columns containing the variables
+### `correspondence_ecoicop16_coicop18`
 
-- "ecoicop_code" (ECOICOP 2016 code),
+A data frame with 776 rows and 5 columns:
 
-- "ecoicop_description" (ECOICOP 2016 description),
+- ecoicop_code:
 
-- "ecoicop_comments" (ECOICOP 2016 classification comments),
+  ECOICOP 2016 code
 
-- "coicop18_code " (COICOP 2018 code),
+- ecoicop_description:
 
-- "coicop18_description" (COICOP 2018 description),
+  ECOICOP 2016 description
+
+- ecoicop_comments:
+
+  ECOICOP 2016 classification comments
+
+- coicop18_code:
+
+  COICOP 2018 code
+
+- coicop18_description:
+
+  COICOP 2018 description
 
 ## Source
 
-See Statistics Lithuania for the [correspondence
+Statistics Lithuania for the [correspondence
 table](https://osp.stat.gov.lt/en_GB/individualaus-vartojimo-islaidu-pagal-paskirti-klasifikatorius-coicop),
-as well as the United Nattions Statistics Division for more information
-on [ECOICOP
-2016](https://data.europa.eu/data/datasets/ecoicop?locale=en) and
-[COICOP
+and the United Nations Statistics Division for more information on
+[ECOICOP 2016](https://data.europa.eu/data/datasets/ecoicop?locale=en)
+and [COICOP
 2018](https://unstats.un.org/unsd/classifications/Family/Detail/2094),
 respectively.
-
-## References
-
-There are no references for Rd macro `\insertAllCites` on this help
-page.
 
 ## Examples
 

@@ -1,7 +1,9 @@
-# UK CPI microdata extract
+# UK CPI Microdata Extract
 
-A subset of the official UK CIP microdata set published by the United
-Kingdom Office for National Statistics (ONS)
+A subset of the official UK CPI microdata published by the United
+Kingdom Office for National Statistics (ONS). It contains price quotes
+for 57 products in 12 regions, collected in February, May, August and
+November 2023.
 
 ## Usage
 
@@ -13,101 +15,128 @@ uk_cpi
 
 ### `uk_cpi`
 
-A data frame with 11,807 rows and 14 columns containing two products:
-*White sliced loaf branded 750 grams* (COICOP 01.1.1.3) and *carpenter
-hourly rate* (COICOP 04.3.2.5).
+A data frame with 38,483 rows and 14 columns:
 
-More information on COICOP classification can be found in the [ONS
-Classification of household consumption
-headings](https://www.ons.gov.uk/file?uri=/economy/nationalaccounts/satelliteaccounts/methodologies/consumertrendsuk/classificationofhouseholdconsumptionheadings2014tcm772368742.pdf)
-and in the [UN Statistics Division’s COICOP 2018 statistical
-paper](https://unstats.un.org/unsd/classifications/unsdclassifications/COICOP_2018_pre_copy_edit_publication.pdf).
-
-- Year:
+- year:
 
   Year
 
-- Date of quote:
+- date:
 
-  year and month of data collection (yyyymm)
+  Year and month of data collection (yyyymm)
 
 - coicop_5d:
 
   COICOP 5-digit code
 
-- Product code:
+- product:
 
   Identification of the item collected
 
-- Product description:
+- product_name:
 
-  Description of item collected
+  Description of the item collected
 
-- Reference quantity:
+- reference_quantity:
 
-  Reference quantity of commodity that *should* be surveyed
+  Quantity that *should* be surveyed
 
-- Unit of reference quantity:
+- reference_unit:
 
-  Unit of reference quantity of commodity that *should* be surveyed
+  Unit of the reference quantity
 
-- Region:
+- region:
 
-  Region, following
-  [TL2](https://www.oecd.org/en/data/datasets/oecd-geographical-definitions.html)/[ITL1](https://www.ons.gov.uk/methodology/geography/ukgeographies/eurostat)
-  boundaries)
+  Region; "North" is called "North East" in other ONS publications
 
-- Shop identifier:
+- shop:
 
-  Code of shop that the price was collected from
+  Code of the shop that the price was collected from
 
-- Type of shop:
+- shop_type:
 
-  Either "Multiple" (10 or more outlets) or "Independents" (less than 10
-  outlets)
+  Either "Multiple" (10 or more outlets) or "Independents" (fewer than
+  10 outlets); missing for many quotes of fresh fruit
 
-- Quantity observed:
+- observed_quantity:
 
-  Quantity observed of commodity that *was* be surveyed
+  Quantity that *was* surveyed
 
-- Unit of observed quantity:
+- observed_unit:
 
-  Unit of observed quantity of commodity that *was* be surveyed
+  Unit of the quantity observed
 
-- Price observed:
+- observed_price:
 
-  Price observed of commodity that *was* be surveyed
+  Price that *was* surveyed, in pounds
 
-- Reference quantity price:
+- price:
 
   The *reference quantity price* scales the observed price to the
-  quantity that *should* be surveyed. It is defined as `Price observed`
-  / `Quantity observed` \* `Reference quantity` whenever
-  `Unit of observed quantity` == `Unit of reference quantity`.
+  quantity that *should* be surveyed. It is defined as
+  `observed_price / observed_quantity * reference_quantity` whenever
+  `observed_unit == reference_unit`.
 
 ## Source
 
 [ONS Consumer price inflation consumption segment indices and price
 quotes](https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/consumerpriceindicescpiandretailpricesindexrpiitemindicesandpricequotes)
-, last access November 2025
+
+## Details
+
+The products belong to ten expenditure categories for which the ONS
+publishes regional expenditure; see
+[uk_hhe](https://amannj.github.io/OECDsppps/reference/uk_hhe.md).
+
+Only regular prices that passed all ONS checks are included. The
+following price quotes were removed:
+
+- quotes with a price of zero, which means that no price was collected;
+
+- quotes that were not validated automatically (`validity` other than
+  3);
+
+- quotes with any entry in `indicator_box`, for example sales,
+  recoveries from sales, and changes in the product or its weight;
+
+- quotes with an end date (`end_date` other than 999999);
+
+- quotes from catalogue collections, which do not belong to a region.
+
+The ONS file does not contain the quantity observed. It is set to the
+reference quantity, which is taken from the product description. If the
+description covers a range of sizes, quantity and unit are set to one
+pack, piece or service.
+
+## See also
+
+[`vignette("UK-example", package = "OECDsppps")`](https://amannj.github.io/OECDsppps/articles/UK-example.md)
+for a complete example.
 
 ## Examples
 
 ``` r
 uk_cpi |> dim()
-#> [1] 11807    14
-uk_cpi |> dplyr::distinct(`Product description`)
-#> # A tibble: 2 × 1
-#>   `Product description`         
-#>   <chr>                         
-#> 1 WHITE SLICED LOAF BRANDED 750G
-#> 2 CARPENTER HOURLY RATE         
+#> [1] 38483    14
+uk_cpi |> dplyr::distinct(product_name)
+#> # A tibble: 57 × 1
+#>    product_name                  
+#>    <chr>                         
+#>  1 FLOUR-SELF-RAISING-1.5KG      
+#>  2 SIX BREAD ROLLS-WHITE/BROWN   
+#>  3 WHITE SLICED LOAF BRANDED 750G
+#>  4 WHOLEMEAL SLICED LOAF BRANDED 
+#>  5 DRY SPAGHETTI OR PASTA 500G   
+#>  6 SHOP MILK-WHOLE MILK-4PT/2LTR 
+#>  7 MILK SEMI-PER 2 PINTS/1.136 L 
+#>  8 CHEDDAR-HOME PRODUCED PER KG  
+#>  9 HARD REGIONAL CHEESE PER KG   
+#> 10 PARMESAN CHEESE-PER KG        
+#> # ℹ 47 more rows
 uk_cpi |> names()
-#>  [1] "Year"                       "Date of quote"             
-#>  [3] "coicop_5d"                  "Product code"              
-#>  [5] "Product description"        "Reference quantity"        
-#>  [7] "Unit of reference quantity" "Region"                    
-#>  [9] "Shop identifier"            "Type of shop"              
-#> [11] "Quantity observed"          "Unit of observed quantity" 
-#> [13] "Price observed"             "Reference quantity price"  
+#>  [1] "year"               "date"               "coicop_5d"         
+#>  [4] "product"            "product_name"       "reference_quantity"
+#>  [7] "reference_unit"     "region"             "shop"              
+#> [10] "shop_type"          "observed_quantity"  "observed_unit"     
+#> [13] "observed_price"     "price"             
 ```

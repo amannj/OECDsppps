@@ -1,4 +1,4 @@
-# ECOICOP 2016 - Eurostat PPP Basic Headings correspondence table
+# Correspondence Table: ECOICOP 2016 to Eurostat PPP Basic Headings
 
 A correspondence table to map European Classification of Individual
 Consumption according to Purpose, version 1 (also referred to as
@@ -13,10 +13,10 @@ correspondence_ecoicop_bh
 
 ## Format
 
-### `concordance_ecoicop2bh`
+### `correspondence_ecoicop_bh`
 
-A data frame with 358 rows and 5 columns containing the concordance to
-map ECOICOP codes onto BHs.
+A data frame with 358 rows and 5 columns that map ECOICOP codes to basic
+headings:
 
 - ecoicop1_code:
 

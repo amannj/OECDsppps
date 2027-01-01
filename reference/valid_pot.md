@@ -1,23 +1,17 @@
-# The "Price Observation Table"
+# Price Observation Table
 
-`valid_pot` creates the "Price Observation Table"; by calculating two
-*individual price outlier statistics* for the individual item-level
-price quotes, the *ratio-to-average price test* and the *t-value test*;
-see World Bank (2013), ICP (2021) and European Union/OECD et al. (2024)
-. All item-level price quotes that do not pass the two tests are flagged
-in columns `Ratio-to-average price test FLAG` and `T-value test FLAG`,
-respectively. The item-level price quotes should be based on the
-**reference quantity price**; see *Details* and worldbank2013) , Table
-9.1a. for more information.
+Flags individual price quotes that fail the ratio-to-average test or the
+t-value test.
 
 ## Usage
 
 ``` r
 valid_pot(
   data,
-  price_quote = "Reference quantity price",
+  price = "price",
   t_value = 2,
-  rta = 0.5
+  rta = 0.5,
+  price_quote = deprecated()
 )
 ```
 
@@ -25,57 +19,77 @@ valid_pot(
 
 - data:
 
-  Data frame or tibble containing at least one column with individual
-  item-level price quotes.
+  A data frame, tibble or database table with one row per price quote,
+  typically grouped by product.
 
-- price_quote:
+- price:
 
-  Column containing the individual item-level price quotes, which should
-  be based on the "reference quantity price"; see *Details* for more
-  information.
+  Name of the column with the item-level price quotes, as a string. The
+  prices should be reference quantity prices; see *Details*.
 
 - t_value:
 
-  Critical value of T-value test; default is 2.
+  Critical value of the t-value test; default is 2.
 
 - rta:
 
-  Critical value of ratio-to-average test; default is 0.5.
+  Lower critical value of the ratio-to-average test; default is 0.5. The
+  upper critical value is `2 - rta`, so that the default range is 0.5 to
+  1.5.
+
+- price_quote:
+
+  **\[deprecated\]** Use `price`.
+
+## Value
+
+`data` with four additional columns:
+
+- `ratio_test` and `t_test`: the test statistics;
+
+- `ratio_test_flag` and `t_test_flag`: `TRUE` if the price quote fails
+  the test.
 
 ## Details
 
-**Reference quantity price:** Scales the observed price to the quantity
-that *should* be surveyed. It is defined as: \\Reference~quantity~price
-= \frac{Observed~price}{Observed~quantity} \times Reference~quantity\\
-whenever the measurement unit of observed quantity is identical to the
-measurement unit of the reference quantity.
+The tests are calculated within the groups of `data`. Group the data by
+product with
+[`dplyr::group_by()`](https://dplyr.tidyverse.org/reference/group_by.html)
+first, so that each price quote is compared with other quotes of the
+same product. See Table 9.1a in World Bank (2013) , and also Biggeri and
+Rao (2021) and European Union/OECD (2024) .
+
+**Reference quantity price:** The observed price, scaled to the quantity
+that *should* be surveyed: \\Reference~quantity~price =
+\frac{Observed~price}{Observed~quantity} \times Reference~quantity\\ The
+observed quantity and the reference quantity must have the same
+measurement unit.
 
 **Ratio-to-average price test:** The ratio of an individual price
-observation \\i\\, \\P\_{i}\\, of a specific product \\j\\ and the
-observed average price for the product, \\\mu_j\\. An observed price
-passes the this test if the ratio is between 0.5 and 1.5. This simple
-check flags potential outlier values without relying on standard
-deviation, which can itself be distorted by outliers: \\ratio-to-average
-= p\_{ij}/\mu_j\\
+observation \\i\\ of product \\j\\, \\p\_{ij}\\, and the average price
+of the product, \\\mu_j\\. An observed price passes this test if the
+ratio is between 0.5 and 1.5. This simple check does not rely on the
+standard deviation, which can itself be distorted by outliers:
+\\ratio-to-average = p\_{ij}/\mu_j\\
 
-**T-value test**: The ratio of the deviation of an individual price
-observation from the average reference quantity price for the product
-and the standard deviation of the product. To pass the test, the ratio
-must be between -2.0 and 2.0 (any value outside that range is suspect
-because it falls outside the 95 percent confidence interval): \\t-val =
-(p\_{ij} - \mu\_{P_j}) / \sigma\_{P_j}\\
+**T-value test:** The deviation of an individual price observation from
+the average price of the product, divided by the standard deviation of
+the product. An observed price passes this test if the ratio is between
+-2 and 2; values outside this range fall outside the 95 percent
+confidence interval: \\t-val = (p\_{ij} - \mu\_{j}) / \sigma\_{j}\\ If
+all prices in a group are identical, the t-value is set to 0 and the
+price quotes are not flagged.
 
 ## References
 
-European Union/OECD, Hearne D, Bailey D (2024). *Eurostat-OECD
-Methodological Manual on Purchasing Power Parities (2023 Edition)*,
-volume 12(1). OECD Publishing, Paris.
-[doi:10.2785/384854](https://doi.org/10.2785/384854) .
-<https://doi.org/10.1080/21681376.2025.2475115>.  
-  
-ICP (2021). “A Guide to the Compilation of Subnational Purchasing Power
-Parities (PPPs).” International Comparison Program.
+Biggeri L, Rao DSP (2021). “A Guide to the Compilation of Subnational
+Purchasing Power Parities (PPPs).” World Bank, International Comparison
+Program.
 <https://thedocs.worldbank.org/en/doc/5064f2288436664bc8f9811c8a5b8c55-0050022021/original/Guide-Subnational-PPPs.pdf>.  
+  
+European Union/OECD (2024). *Eurostat-OECD Methodological Manual on
+Purchasing Power Parities (2023 Edition)*. OECD Publishing, Paris.
+[doi:10.2785/384854](https://doi.org/10.2785/384854) .  
   
 World Bank (2013). *Measuring the Real Size of the World Economy: The
 Framework, Methodology, and Results of the International Comparison
@@ -84,26 +98,32 @@ Program (ICP)*. World Bank, Washington DC.
 .
 <https://thedocs.worldbank.org/en/doc/927971487091799574-0050022017/original/ICPBookeBookFINAL.pdf>.
 
+## See also
+
+[`valid_apt()`](https://amannj.github.io/OECDsppps/reference/valid_apt.md)
+for tests of the average prices
+
 ## Examples
 
 ``` r
-suppressPackageStartupMessages(library(dplyr))
-library(OECDsppps)
+library(dplyr, warn.conflicts = FALSE)
 uk_cpi |>
-  select(Year, `Product code`, `Reference quantity price`) |>
-  group_by(Year, `Product code`) |>
-  valid_pot(price_quote = "Reference quantity price") |>
-  head()
-#> # A tibble: 6 × 7
-#> # Groups:   Year, Product code [1]
-#>   Year  `Product code` `Reference quantity price` `Ratio-to-average price test`
-#>   <chr>          <dbl>                      <dbl>                         <dbl>
-#> 1 2018          210111                       1                            0.956
-#> 2 2018          210111                       1                            0.956
-#> 3 2018          210111                       1.45                         1.39 
-#> 4 2018          210111                       1.45                         1.39 
-#> 5 2018          210111                       1.05                         1.00 
-#> 6 2018          210111                       1.05                         1.00 
-#> # ℹ 3 more variables: `T-value test` <dbl>,
-#> #   `Ratio-to-average price test FLAG` <lgl>, `T-value test FLAG` <lgl>
+  select(product, region, price) |>
+  group_by(product) |>
+  valid_pot()
+#> # A tibble: 38,483 × 7
+#> # Groups:   product [57]
+#>    product region        price ratio_test  t_test ratio_test_flag t_test_flag
+#>      <dbl> <chr>         <dbl>      <dbl>   <dbl> <lgl>           <lgl>      
+#>  1  210201 East Midlands  0.69      0.781 -0.783  FALSE           FALSE      
+#>  2  210201 East Midlands  0.9       1.02   0.0665 FALSE           FALSE      
+#>  3  210201 East Midlands  1         1.13   0.471  FALSE           FALSE      
+#>  4  210201 East Midlands  0.69      0.781 -0.783  FALSE           FALSE      
+#>  5  210201 East Midlands  0.8       0.905 -0.338  FALSE           FALSE      
+#>  6  210201 East Midlands  1         1.13   0.471  FALSE           FALSE      
+#>  7  210201 East Midlands  0.79      0.894 -0.378  FALSE           FALSE      
+#>  8  210201 East Midlands  0.58      0.656 -1.23   FALSE           FALSE      
+#>  9  210201 East Midlands  0.8       0.905 -0.338  FALSE           FALSE      
+#> 10  210201 East Midlands  0.75      0.849 -0.540  FALSE           FALSE      
+#> # ℹ 38,473 more rows
 ```

@@ -1,4 +1,4 @@
-# Classification of Individual Consumption According to Purpose (ECOICOP 16)
+# ECOICOP 2016 Codes and Names
 
 COICOP is a reference classification published by the United Nations
 Statistics Division (UNSD) used in National accounts, Household Budget
@@ -33,11 +33,11 @@ e.g., `01.1.1.1 Rice`).
 
   Hierarchical level of ECOICOP classification, description
 
-- coicop_level:
+- coicop_level_code:
 
   Hierarchical level of ECOICOP classification, code
 
-- description:
+- name:
 
   ECOICOP description
 
@@ -45,7 +45,7 @@ e.g., `01.1.1.1 Rice`).
 
 [Classification of Individual Consumption According to Purpose
 1999](https://unstats.un.org/unsd/classifications/Family/Detail/5) and
-[eurostat Glossary:COICOP
+[Eurostat Glossary: COICOP
 HICP](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:COICOP_HICP)
 
 ## Examples

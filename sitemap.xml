@@ -1,8 +1,10 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://amannj.github.io/OECDsppps/404.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/LICENSE.html</loc></url>
+<url><loc>https://amannj.github.io/OECDsppps/articles/DuckDB.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/articles/Estimation.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/articles/Implementation.html</loc></url>
+<url><loc>https://amannj.github.io/OECDsppps/articles/UK-example.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/articles/Validation.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/articles/altSoftware.html</loc></url>
 <url><loc>https://amannj.github.io/OECDsppps/articles/index.html</loc></url>
